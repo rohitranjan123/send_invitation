@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { unlocksOf, type AddonId, type PlanId } from "@/lib/commerce/config";
+import { fetchJsonOnce } from "@/lib/client/fetch-once";
 
 type OrderInfo = { id: string; templateId: string; plan: PlanId; addons: AddonId[]; status: "created" | "paid" };
 
@@ -26,10 +27,7 @@ export function useOrder(templateId: string) {
     const id = readIds()[templateId];
     if (!id) return;
     let live = true;
-    fetch(`/api/orders/${id}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((o: OrderInfo | null) => live && o?.status === "paid" && setOrder(o))
-      .catch(() => {});
+    fetchJsonOnce<OrderInfo>(`/api/orders/${id}`).then((o) => live && o?.status === "paid" && setOrder(o));
     return () => {
       live = false;
     };

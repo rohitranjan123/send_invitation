@@ -15,7 +15,7 @@ import { Readable } from "node:stream";
 import { pathToFileURL } from "node:url";
 import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
-import Fastify, { type FastifyReply, type FastifyRequest } from "fastify";
+import Fastify, { LogController, type FastifyReply, type FastifyRequest } from "fastify";
 import { parseCookies, requestContext } from "./context";
 
 const PORT = Number(process.env.API_PORT ?? 4000);
@@ -102,8 +102,11 @@ async function run(handler: Handler, rel: string, req: FastifyRequest, reply: Fa
 }
 
 export async function buildServer() {
+  const dev = process.env.NODE_ENV !== "production";
   const app = Fastify({
     logger: { level: process.env.LOG_LEVEL ?? "info", redact: ["req.headers.cookie", "req.headers.authorization"] },
+    // Development: one short line per request (below). Production: Fastify's full JSON logs.
+    logController: new LogController({ disableRequestLogging: dev }),
     bodyLimit: 25 * 1024 * 1024, // photos and music uploads
     trustProxy: true, // behind Next.js locally, Cloudflare in production
   });
@@ -126,6 +129,19 @@ export async function buildServer() {
     timeWindow: "1 minute",
     keyGenerator: (req) => (req.headers["cf-connecting-ip"] as string) ?? req.ip,
   });
+
+  if (dev) {
+    app.addHook("onResponse", async (req, reply) => {
+      if (req.url === "/api/track") return; // analytics pings would drown out everything else
+      const ms = reply.elapsedTime.toFixed(0).padStart(4);
+      const mark = reply.statusCode >= 500 ? "✗" : reply.statusCode >= 400 ? "!" : " ";
+      console.log(`${mark} ${reply.statusCode} ${ms}ms  ${req.method.padEnd(6)} ${req.url.split("?")[0]}`);
+    });
+    // Request logging is off in development, so print errors ourselves.
+    app.addHook("onError", async (req, _reply, error) => {
+      console.error(`✗ ${req.method} ${req.url.split("?")[0]}\n`, error);
+    });
+  }
 
   app.get("/api/health", async () => ({ ok: true, uptime: Math.round(process.uptime()) }));
 

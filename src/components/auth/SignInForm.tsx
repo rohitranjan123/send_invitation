@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { syncLibraryAfterSignIn } from "@/lib/photo/library";
+import { forgetJson } from "@/lib/client/fetch-once";
 
 type Channel = "whatsapp" | "sms" | "email";
 type EmailMode = "code" | "password" | "signup" | "forgot";
@@ -50,6 +51,7 @@ export function SignInForm({ onDone }: { onDone: () => void }) {
   }
 
   const finish = async () => {
+    forgetJson("/api/auth/me");
     await syncLibraryAfterSignIn();
     onDone();
   };

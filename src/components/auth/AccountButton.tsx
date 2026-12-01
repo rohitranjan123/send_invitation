@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { LogOut, UserRound } from "lucide-react";
+import { fetchJsonOnce, forgetJson } from "@/lib/client/fetch-once";
 
 type Me = { name: string; email: string; phone: string } | null;
 
@@ -14,12 +15,13 @@ export function AccountButton({ compact = false }: { compact?: boolean }) {
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    fetch("/api/auth/me", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((b) => setMe(b.user))
-      .catch(() => setMe(null));
+    let live = true;
+    fetchJsonOnce<{ user: Me }>("/api/auth/me").then((b) => live && setMe(b?.user ?? null));
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL only exists in the browser
     setHere(window.location.pathname + window.location.search);
+    return () => {
+      live = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -64,6 +66,7 @@ export function AccountButton({ compact = false }: { compact?: boolean }) {
             type="button"
             onClick={async () => {
               await fetch("/api/auth/me", { method: "DELETE" });
+              forgetJson("/api/auth/me");
               window.location.reload();
             }}
             className="flex w-full items-center gap-2 px-3 py-2 text-left text-stone-700 hover:bg-stone-50"

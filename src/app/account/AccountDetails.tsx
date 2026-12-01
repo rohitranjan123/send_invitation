@@ -5,6 +5,7 @@ import { Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { forgetJson } from "@/lib/client/fetch-once";
 
 type Props = { name: string; email: string; phone: string; hasPassword: boolean; photos: { src: string; aspect: number; cutout: boolean; at: number }[] };
 
@@ -18,6 +19,7 @@ export function AccountDetails({ initial }: { initial: Props }) {
     setState({ busy: what });
     const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const b = await res.json().catch(() => ({}));
+    forgetJson("/api/auth/me");
     setState(res.ok ? { done: what } : { error: b.error ?? "Couldn't save" });
   };
 

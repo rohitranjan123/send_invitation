@@ -16,10 +16,17 @@ export function anonId(): string {
   }
 }
 
+const recent = new Map<string, number>();
+
 /** Record a funnel step (first-party only). Never blocks the page. */
 export function track(event: FunnelEvent, props: Record<string, string | number> = {}) {
   try {
     const body = JSON.stringify({ anonId: anonId(), event, props });
+    // The same step twice within a second (a double click, or React's
+    // development double-run of effects) counts once.
+    const now = Date.now();
+    if (now - (recent.get(body) ?? 0) < 1000) return;
+    recent.set(body, now);
     if (navigator.sendBeacon) navigator.sendBeacon("/api/track", new Blob([body], { type: "application/json" }));
     else fetch("/api/track", { method: "POST", body, headers: { "Content-Type": "application/json" }, keepalive: true });
   } catch {
