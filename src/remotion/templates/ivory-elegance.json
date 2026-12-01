@@ -1,0 +1,1703 @@
+{
+ "id": "ivory-elegance",
+ "name": "Ivory Elegance",
+ "description": "Cream and gold design with drawn frames and mandalas. Suits every occasion, as a video or a PDF.",
+ "category": "other",
+ "formats": [
+  "video",
+  "pdf"
+ ],
+ "occasions": [
+  "birthday",
+  "housewarming",
+  "inauguration",
+  "baby",
+  "religious",
+  "anniversary",
+  "farewell",
+  "festival",
+  "party",
+  "wedding",
+  "engagement"
+ ],
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "transitionFrames": 18,
+ "defaultMusic": {
+  "trackId": "import-lp-studio-music-sitar-serenity-255303",
+  "start": 0
+ },
+ "fields": [
+  {
+   "key": "bgLight",
+   "label": "Background",
+   "type": "color",
+   "default": "#FBF6EC",
+   "group": "Colours"
+  },
+  {
+   "key": "bgDeep",
+   "label": "Background edge",
+   "type": "color",
+   "default": "#EADBC0",
+   "group": "Colours"
+  },
+  {
+   "key": "ink",
+   "label": "Text",
+   "type": "color",
+   "default": "#5A1A1F",
+   "group": "Colours"
+  },
+  {
+   "key": "gold",
+   "label": "Gold accent",
+   "type": "color",
+   "default": "#B07D1A",
+   "group": "Colours"
+  },
+  {
+   "key": "rose",
+   "label": "Flowers",
+   "type": "color",
+   "default": "#C2185B",
+   "group": "Colours"
+  }
+ ],
+ "layouts": {
+  "invocation": {
+   "camera": {
+    "driftX": 0,
+    "driftY": -18,
+    "zoomFrom": 1.03,
+    "zoomTo": 1
+   },
+   "durationInFrames": 150,
+   "layers": [
+    {
+     "kind": "background",
+     "id": "bg",
+     "colors": [
+      "{{bgLight}}",
+      "{{bgLight}}",
+      "{{bgDeep}}"
+     ],
+     "style": "radial",
+     "texture": "dots",
+     "textureColor": "rgba(120,80,20,0.07)",
+     "vignette": false
+    },
+    {
+     "kind": "prop",
+     "id": "frame",
+     "query": {
+      "category": "frame",
+      "tags": [
+       "9:16"
+      ],
+      "seed": "ivory-frame-a"
+     },
+     "x": 50,
+     "y": 50,
+     "width": 95,
+     "depth": 0.1,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 0,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-tl",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 15,
+     "y": 8.5,
+     "width": 30,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 8,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-br",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 85,
+     "y": 91.5,
+     "width": 30,
+     "flipX": true,
+     "flipY": true,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 14,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "mandala",
+     "query": {
+      "category": "mandala",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-mandala"
+     },
+     "x": 50,
+     "y": 31,
+     "width": 42,
+     "depth": 0.3,
+     "opacity": 1,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "spinIn",
+      "delay": 6,
+      "duration": 50,
+      "loop": "rotate"
+     }
+    },
+    {
+     "kind": "text",
+     "id": "blessing",
+     "text": "{{blessing}}",
+     "x": 50,
+     "y": 52,
+     "font": "heading",
+     "size": 84,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "blurIn",
+      "delay": 34,
+      "duration": 36
+     },
+     "maxLines": 2
+    },
+    {
+     "kind": "prop",
+     "id": "divider",
+     "query": {
+      "category": "divider",
+      "tags": [
+       "centre-lotus"
+      ],
+      "seed": "ivory-divider"
+     },
+     "x": 50,
+     "y": 58.5,
+     "width": 44,
+     "depth": 0.4,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 58,
+      "duration": 34
+     }
+    },
+    {
+     "kind": "text",
+     "id": "message",
+     "text": "{{message}}",
+     "x": 50,
+     "y": 64.5,
+     "font": "body",
+     "size": 46,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 74,
+      "duration": 28
+     },
+     "italic": true,
+     "maxLines": 2,
+     "width": 76
+    },
+    {
+     "kind": "particles",
+     "id": "sparkles",
+     "particle": "sparkle",
+     "count": 16,
+     "colors": [
+      "{{gold}}",
+      "#FFFFFF"
+     ],
+     "minSize": 8,
+     "maxSize": 20,
+     "seed": "ivory-inv",
+     "depth": 1.3,
+     "opacity": 0.8
+    }
+   ]
+  },
+  "couple": {
+   "camera": {
+    "driftX": 0,
+    "driftY": -24,
+    "zoomFrom": 1,
+    "zoomTo": 1.05
+   },
+   "durationInFrames": 190,
+   "layers": [
+    {
+     "kind": "background",
+     "id": "bg",
+     "colors": [
+      "{{bgLight}}",
+      "{{bgLight}}",
+      "{{bgDeep}}"
+     ],
+     "style": "radial",
+     "texture": "dots",
+     "textureColor": "rgba(120,80,20,0.07)",
+     "vignette": false
+    },
+    {
+     "kind": "prop",
+     "id": "frame",
+     "query": {
+      "category": "frame",
+      "tags": [
+       "9:16"
+      ],
+      "seed": "ivory-frame-b"
+     },
+     "x": 50,
+     "y": 50,
+     "width": 95,
+     "depth": 0.1,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 0,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-tl",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 15,
+     "y": 8.5,
+     "width": 30,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 8,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-br",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 85,
+     "y": 91.5,
+     "width": 30,
+     "flipX": true,
+     "flipY": true,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 14,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "text",
+     "id": "heading",
+     "text": "{{heading}}",
+     "x": 50,
+     "y": 27,
+     "font": "accent",
+     "size": 34,
+     "color": "{{gold}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 16,
+      "duration": 28
+     },
+     "uppercase": true,
+     "letterSpacing": 8,
+     "maxLines": 1
+    },
+    {
+     "kind": "text",
+     "id": "name1",
+     "text": "{{name1}}",
+     "x": 50,
+     "y": 38.5,
+     "font": "script",
+     "size": 150,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "letterStagger",
+      "delay": 30,
+      "duration": 40
+     },
+     "maxLines": 1,
+     "lineHeight": 1
+    },
+    {
+     "kind": "text",
+     "id": "amp",
+     "text": "{{amp}}",
+     "x": 50,
+     "y": 48,
+     "font": "script",
+     "size": 90,
+     "color": "{{gold}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "scaleIn",
+      "delay": 64,
+      "duration": 28
+     }
+    },
+    {
+     "kind": "text",
+     "id": "name2",
+     "text": "{{name2}}",
+     "x": 50,
+     "y": 57,
+     "font": "script",
+     "size": 130,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "letterStagger",
+      "delay": 78,
+      "duration": 40
+     },
+     "maxLines": 1,
+     "lineHeight": 1
+    },
+    {
+     "kind": "prop",
+     "id": "divider",
+     "query": {
+      "category": "divider",
+      "tags": [
+       "centre-lotus"
+      ],
+      "seed": "ivory-divider"
+     },
+     "x": 50,
+     "y": 66,
+     "width": 44,
+     "depth": 0.4,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 104,
+      "duration": 34
+     }
+    },
+    {
+     "kind": "text",
+     "id": "message",
+     "text": "{{message}}",
+     "x": 50,
+     "y": 72.5,
+     "font": "body",
+     "size": 44,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 118,
+      "duration": 28
+     },
+     "italic": true,
+     "maxLines": 2,
+     "width": 72
+    },
+    {
+     "kind": "particles",
+     "id": "sparkles",
+     "particle": "sparkle",
+     "count": 16,
+     "colors": [
+      "{{gold}}",
+      "#FFFFFF"
+     ],
+     "minSize": 8,
+     "maxSize": 20,
+     "seed": "ivory-names",
+     "depth": 1.3,
+     "opacity": 0.8
+    }
+   ]
+  },
+  "photo": {
+   "camera": {
+    "driftX": 0,
+    "driftY": -24,
+    "zoomFrom": 1,
+    "zoomTo": 1.05
+   },
+   "durationInFrames": 160,
+   "layers": [
+    {
+     "kind": "background",
+     "id": "bg",
+     "colors": [
+      "{{bgLight}}",
+      "{{bgLight}}",
+      "{{bgDeep}}"
+     ],
+     "style": "radial",
+     "texture": "dots",
+     "textureColor": "rgba(120,80,20,0.07)",
+     "vignette": false
+    },
+    {
+     "kind": "prop",
+     "id": "frame",
+     "query": {
+      "category": "frame",
+      "tags": [
+       "9:16"
+      ],
+      "seed": "ivory-frame-b"
+     },
+     "x": 50,
+     "y": 50,
+     "width": 95,
+     "depth": 0.1,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 0,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-tl",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 15,
+     "y": 8.5,
+     "width": 30,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 8,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-br",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 85,
+     "y": 91.5,
+     "width": 30,
+     "flipX": true,
+     "flipY": true,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 14,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "photo",
+     "id": "photo",
+     "src": "{{photo}}",
+     "x": 50,
+     "depth": 0.4,
+     "y": 43,
+     "width": 58,
+     "aspect": 1.25,
+     "shape": "arch",
+     "ringColor": "{{gold}}",
+     "animation": {
+      "type": "scaleIn",
+      "delay": 14,
+      "duration": 40,
+      "loop": "none"
+     }
+    },
+    {
+     "kind": "text",
+     "id": "names",
+     "text": "{{names}}",
+     "x": 50,
+     "y": 74,
+     "font": "script",
+     "size": 110,
+     "color": "{{ink}}",
+     "maxLines": 1,
+     "depth": 0.5,
+     "animation": {
+      "type": "letterStagger",
+      "delay": 50,
+      "duration": 36
+     }
+    },
+    {
+     "kind": "text",
+     "id": "caption",
+     "text": "{{caption}}",
+     "x": 50,
+     "y": 80.5,
+     "width": 76,
+     "font": "body",
+     "size": 40,
+     "italic": true,
+     "color": "{{gold}}",
+     "maxLines": 2,
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 80,
+      "duration": 28
+     }
+    },
+    {
+     "kind": "particles",
+     "id": "sparkles",
+     "particle": "sparkle",
+     "count": 16,
+     "colors": [
+      "{{gold}}",
+      "#FFFFFF"
+     ],
+     "minSize": 8,
+     "maxSize": 20,
+     "seed": "ivory-names",
+     "depth": 1.3,
+     "opacity": 0.8
+    }
+   ]
+  },
+  "event": {
+   "camera": {
+    "driftX": 0,
+    "driftY": -16,
+    "zoomFrom": 1.03,
+    "zoomTo": 1
+   },
+   "durationInFrames": 190,
+   "layers": [
+    {
+     "kind": "background",
+     "id": "bg",
+     "colors": [
+      "{{bgLight}}",
+      "{{bgLight}}",
+      "{{bgDeep}}"
+     ],
+     "style": "radial",
+     "texture": "dots",
+     "textureColor": "rgba(120,80,20,0.07)",
+     "vignette": false
+    },
+    {
+     "kind": "prop",
+     "id": "frame",
+     "query": {
+      "category": "frame",
+      "tags": [
+       "9:16"
+      ],
+      "seed": "ivory-frame-c"
+     },
+     "x": 50,
+     "y": 50,
+     "width": 95,
+     "depth": 0.1,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 0,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-tl",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 15,
+     "y": 8.5,
+     "width": 30,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 8,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-br",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 85,
+     "y": 91.5,
+     "width": 30,
+     "flipX": true,
+     "flipY": true,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 14,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "text",
+     "id": "title",
+     "text": "{{title}}",
+     "x": 50,
+     "y": 21,
+     "font": "script",
+     "size": 130,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "letterStagger",
+      "delay": 10,
+      "duration": 34
+     },
+     "maxLines": 1
+    },
+    {
+     "kind": "text",
+     "id": "date",
+     "text": "{{date|dotDate}}",
+     "x": 50,
+     "y": 31,
+     "font": "heading",
+     "size": 74,
+     "color": "{{gold}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "scaleIn",
+      "delay": 34,
+      "duration": 30
+     },
+     "maxLines": 1,
+     "weight": 700
+    },
+    {
+     "kind": "text",
+     "id": "longdate",
+     "text": "{{date|longDate}}",
+     "x": 50,
+     "y": 36.5,
+     "font": "body",
+     "size": 40,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 50,
+      "duration": 28
+     },
+     "italic": true,
+     "maxLines": 1
+    },
+    {
+     "kind": "prop",
+     "id": "divider",
+     "query": {
+      "category": "divider",
+      "tags": [
+       "centre-diamond"
+      ],
+      "seed": "ivory-divider"
+     },
+     "x": 50,
+     "y": 42,
+     "width": 44,
+     "depth": 0.4,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 62,
+      "duration": 34
+     }
+    },
+    {
+     "kind": "text",
+     "id": "time",
+     "text": "{{time|time12}}",
+     "x": 50,
+     "y": 47.5,
+     "font": "body",
+     "size": 46,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 74,
+      "duration": 28
+     },
+     "maxLines": 1,
+     "weight": 600
+    },
+    {
+     "kind": "text",
+     "id": "venue",
+     "text": "{{venue}}",
+     "x": 50,
+     "y": 55,
+     "font": "heading",
+     "size": 54,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 88,
+      "duration": 28
+     },
+     "maxLines": 2,
+     "width": 80
+    },
+    {
+     "kind": "text",
+     "id": "address",
+     "text": "{{address}}",
+     "x": 50,
+     "y": 62,
+     "font": "body",
+     "size": 38,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 98,
+      "duration": 28
+     },
+     "maxLines": 2,
+     "width": 72,
+     "lineHeight": 1.3
+    },
+    {
+     "kind": "text",
+     "id": "message",
+     "text": "{{message}}",
+     "x": 50,
+     "y": 71,
+     "font": "body",
+     "size": 42,
+     "color": "{{gold}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 112,
+      "duration": 28
+     },
+     "italic": true,
+     "maxLines": 2,
+     "width": 76
+    },
+    {
+     "kind": "text",
+     "id": "note",
+     "text": "{{note}}",
+     "x": 50,
+     "y": 78.5,
+     "font": "accent",
+     "size": 30,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 124,
+      "duration": 28
+     },
+     "maxLines": 1,
+     "uppercase": true,
+     "letterSpacing": 3
+    },
+    {
+     "kind": "particles",
+     "id": "sparkles",
+     "particle": "sparkle",
+     "count": 16,
+     "colors": [
+      "{{gold}}",
+      "#FFFFFF"
+     ],
+     "minSize": 8,
+     "maxSize": 20,
+     "seed": "ivory-event",
+     "depth": 1.3,
+     "opacity": 0.8
+    }
+   ]
+  },
+  "saveTheDate": {
+   "camera": {
+    "driftX": 0,
+    "driftY": -20,
+    "zoomFrom": 1,
+    "zoomTo": 1.05
+   },
+   "durationInFrames": 160,
+   "layers": [
+    {
+     "kind": "background",
+     "id": "bg",
+     "colors": [
+      "{{bgLight}}",
+      "{{bgLight}}",
+      "{{bgDeep}}"
+     ],
+     "style": "radial",
+     "texture": "dots",
+     "textureColor": "rgba(120,80,20,0.07)",
+     "vignette": false
+    },
+    {
+     "kind": "prop",
+     "id": "frame",
+     "query": {
+      "category": "frame",
+      "tags": [
+       "9:16"
+      ],
+      "seed": "ivory-frame-d"
+     },
+     "x": 50,
+     "y": 50,
+     "width": 95,
+     "depth": 0.1,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 0,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-tl",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 15,
+     "y": 8.5,
+     "width": 30,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 8,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-br",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 85,
+     "y": 91.5,
+     "width": 30,
+     "flipX": true,
+     "flipY": true,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 14,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "text",
+     "id": "heading",
+     "text": "{{heading}}",
+     "x": 50,
+     "y": 28,
+     "font": "accent",
+     "size": 38,
+     "color": "{{gold}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 14,
+      "duration": 28
+     },
+     "uppercase": true,
+     "letterSpacing": 10,
+     "maxLines": 1
+    },
+    {
+     "kind": "text",
+     "id": "day",
+     "text": "{{date|day}}",
+     "x": 50,
+     "y": 42,
+     "font": "heading",
+     "size": 280,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "scaleIn",
+      "delay": 30,
+      "duration": 34
+     },
+     "maxLines": 1,
+     "lineHeight": 1
+    },
+    {
+     "kind": "text",
+     "id": "month",
+     "text": "{{date|month}}",
+     "x": 50,
+     "y": 53,
+     "font": "script",
+     "size": 120,
+     "color": "{{gold}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "blurIn",
+      "delay": 54,
+      "duration": 34
+     },
+     "maxLines": 1
+    },
+    {
+     "kind": "text",
+     "id": "longdate",
+     "text": "{{date|longDate}}",
+     "x": 50,
+     "y": 60,
+     "font": "body",
+     "size": 40,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 70,
+      "duration": 28
+     },
+     "italic": true,
+     "maxLines": 1
+    },
+    {
+     "kind": "prop",
+     "id": "divider",
+     "query": {
+      "category": "divider",
+      "tags": [
+       "centre-lotus"
+      ],
+      "seed": "ivory-divider"
+     },
+     "x": 50,
+     "y": 66,
+     "width": 44,
+     "depth": 0.4,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 82,
+      "duration": 34
+     }
+    },
+    {
+     "kind": "text",
+     "id": "message",
+     "text": "{{message}}",
+     "x": 50,
+     "y": 72,
+     "font": "body",
+     "size": 44,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 94,
+      "duration": 28
+     },
+     "italic": true,
+     "maxLines": 2,
+     "width": 74
+    },
+    {
+     "kind": "particles",
+     "id": "sparkles",
+     "particle": "sparkle",
+     "count": 16,
+     "colors": [
+      "{{gold}}",
+      "#FFFFFF"
+     ],
+     "minSize": 8,
+     "maxSize": 20,
+     "seed": "ivory-std",
+     "depth": 1.3,
+     "opacity": 0.8
+    }
+   ]
+  },
+  "blessings": {
+   "camera": {
+    "driftX": 0,
+    "driftY": -22,
+    "zoomFrom": 1,
+    "zoomTo": 1.06
+   },
+   "durationInFrames": 170,
+   "layers": [
+    {
+     "kind": "background",
+     "id": "bg",
+     "colors": [
+      "{{bgLight}}",
+      "{{bgLight}}",
+      "{{bgDeep}}"
+     ],
+     "style": "radial",
+     "texture": "dots",
+     "textureColor": "rgba(120,80,20,0.07)",
+     "vignette": false
+    },
+    {
+     "kind": "prop",
+     "id": "frame",
+     "query": {
+      "category": "frame",
+      "tags": [
+       "9:16"
+      ],
+      "seed": "ivory-frame-e"
+     },
+     "x": 50,
+     "y": 50,
+     "width": 95,
+     "depth": 0.1,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 0,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-tl",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 15,
+     "y": 8.5,
+     "width": 30,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 8,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-br",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 85,
+     "y": 91.5,
+     "width": 30,
+     "flipX": true,
+     "flipY": true,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 14,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "mandala",
+     "query": {
+      "category": "mandala",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-mandala"
+     },
+     "x": 50,
+     "y": 19,
+     "width": 30,
+     "depth": 0.3,
+     "opacity": 0.9,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "spinIn",
+      "delay": 6,
+      "duration": 50,
+      "loop": "rotate"
+     }
+    },
+    {
+     "kind": "text",
+     "id": "heading",
+     "text": "{{heading}}",
+     "x": 50,
+     "y": 32,
+     "font": "body",
+     "size": 50,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 16,
+      "duration": 28
+     },
+     "italic": true,
+     "maxLines": 1
+    },
+    {
+     "kind": "text",
+     "id": "families",
+     "text": "{{families}}",
+     "x": 50,
+     "y": 42,
+     "font": "heading",
+     "size": 52,
+     "color": "{{gold}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 32,
+      "duration": 28
+     },
+     "maxLines": 2,
+     "width": 80,
+     "lineHeight": 1.45
+    },
+    {
+     "kind": "prop",
+     "id": "divider",
+     "query": {
+      "category": "divider",
+      "tags": [
+       "centre-lotus"
+      ],
+      "seed": "ivory-divider"
+     },
+     "x": 50,
+     "y": 52,
+     "width": 44,
+     "depth": 0.4,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 54,
+      "duration": 34
+     }
+    },
+    {
+     "kind": "text",
+     "id": "message",
+     "text": "{{message}}",
+     "x": 50,
+     "y": 61,
+     "font": "script",
+     "size": 92,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "blurIn",
+      "delay": 70,
+      "duration": 40
+     },
+     "maxLines": 2,
+     "width": 84,
+     "lineHeight": 1.1
+    },
+    {
+     "kind": "particles",
+     "id": "sparkles",
+     "particle": "sparkle",
+     "count": 16,
+     "colors": [
+      "{{gold}}",
+      "#FFFFFF"
+     ],
+     "minSize": 8,
+     "maxSize": 20,
+     "seed": "ivory-bless",
+     "depth": 1.3,
+     "opacity": 0.8
+    }
+   ]
+  },
+  "closing": {
+   "camera": {
+    "driftX": 0,
+    "driftY": -18,
+    "zoomFrom": 1.04,
+    "zoomTo": 1
+   },
+   "durationInFrames": 160,
+   "layers": [
+    {
+     "kind": "background",
+     "id": "bg",
+     "colors": [
+      "{{bgLight}}",
+      "{{bgLight}}",
+      "{{bgDeep}}"
+     ],
+     "style": "radial",
+     "texture": "dots",
+     "textureColor": "rgba(120,80,20,0.07)",
+     "vignette": false
+    },
+    {
+     "kind": "prop",
+     "id": "frame",
+     "query": {
+      "category": "frame",
+      "tags": [
+       "9:16"
+      ],
+      "seed": "ivory-frame-f"
+     },
+     "x": 50,
+     "y": 50,
+     "width": 95,
+     "depth": 0.1,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 0,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-tl",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 15,
+     "y": 8.5,
+     "width": 30,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 8,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "prop",
+     "id": "c-br",
+     "query": {
+      "category": "corner",
+      "tags": [
+       "filled"
+      ],
+      "seed": "ivory-corner"
+     },
+     "x": 85,
+     "y": 91.5,
+     "width": 30,
+     "flipX": true,
+     "flipY": true,
+     "depth": 0.6,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 14,
+      "duration": 50
+     }
+    },
+    {
+     "kind": "text",
+     "id": "message",
+     "text": "{{message}}",
+     "x": 50,
+     "y": 36,
+     "font": "script",
+     "size": 100,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "blurIn",
+      "delay": 16,
+      "duration": 40
+     },
+     "maxLines": 3,
+     "width": 84,
+     "lineHeight": 1.1
+    },
+    {
+     "kind": "prop",
+     "id": "divider",
+     "query": {
+      "category": "divider",
+      "tags": [
+       "centre-lotus"
+      ],
+      "seed": "ivory-divider"
+     },
+     "x": 50,
+     "y": 47,
+     "width": 44,
+     "depth": 0.4,
+     "colors": {
+      "metal": "{{gold}}",
+      "primary": "{{ink}}",
+      "accent": "{{rose}}",
+      "soft": "{{bgLight}}"
+     },
+     "animation": {
+      "type": "draw",
+      "delay": 44,
+      "duration": 34
+     }
+    },
+    {
+     "kind": "text",
+     "id": "rsvp",
+     "text": "{{t.rsvp}}",
+     "x": 50,
+     "y": 53,
+     "font": "accent",
+     "size": 36,
+     "color": "{{gold}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 58,
+      "duration": 28
+     },
+     "uppercase": true,
+     "letterSpacing": 8,
+     "maxLines": 1
+    },
+    {
+     "kind": "text",
+     "id": "contact",
+     "text": "{{contact}}",
+     "x": 50,
+     "y": 59,
+     "font": "heading",
+     "size": 52,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 70,
+      "duration": 28
+     },
+     "maxLines": 1
+    },
+    {
+     "kind": "text",
+     "id": "contact2",
+     "text": "{{contact2}}",
+     "x": 50,
+     "y": 64.5,
+     "font": "heading",
+     "size": 52,
+     "color": "{{ink}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "fadeUp",
+      "delay": 80,
+      "duration": 28
+     },
+     "maxLines": 1
+    },
+    {
+     "kind": "text",
+     "id": "names",
+     "text": "{{names}}",
+     "x": 50,
+     "y": 77,
+     "font": "script",
+     "size": 100,
+     "color": "{{gold}}",
+     "depth": 0.5,
+     "animation": {
+      "type": "letterStagger",
+      "delay": 96,
+      "duration": 36
+     },
+     "maxLines": 1
+    },
+    {
+     "kind": "particles",
+     "id": "sparkles",
+     "particle": "sparkle",
+     "count": 16,
+     "colors": [
+      "{{gold}}",
+      "#FFFFFF"
+     ],
+     "minSize": 8,
+     "maxSize": 20,
+     "seed": "ivory-close",
+     "depth": 1.3,
+     "opacity": 0.8
+    }
+   ]
+  }
+ },
+ "defaultSlides": [
+  {
+   "id": "s1",
+   "type": "invocation",
+   "eventType": "birthday",
+   "values": {}
+  },
+  {
+   "id": "s2",
+   "type": "couple",
+   "eventType": "birthday",
+   "values": {}
+  },
+  {
+   "id": "s3",
+   "type": "event",
+   "eventType": "birthday",
+   "values": {}
+  },
+  {
+   "id": "s4",
+   "type": "closing",
+   "eventType": "birthday",
+   "values": {}
+  }
+ ]
+}

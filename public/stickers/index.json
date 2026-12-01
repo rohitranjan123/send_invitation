@@ -1,0 +1,13 @@
+[
+ {"src":"stickers/pin-red.svg","name":"Red pin","aspect":0.714},
+ {"src":"stickers/pin-gold.svg","name":"Gold pin","aspect":0.714},
+ {"src":"stickers/tape-rose.svg","name":"Rose tape","aspect":3.4375},
+ {"src":"stickers/tape-gold.svg","name":"Gold tape","aspect":3.4375},
+ {"src":"stickers/tape-mint.svg","name":"Mint tape","aspect":3.4375},
+ {"src":"stickers/paperclip.svg","name":"Paperclip","aspect":0.375},
+ {"src":"stickers/heart.svg","name":"Heart","aspect":1.087},
+ {"src":"stickers/sparkle.svg","name":"Sparkle","aspect":1},
+ {"src":"stickers/marigold.svg","name":"Marigold","aspect":1},
+ {"src":"stickers/ribbon.svg","name":"Ribbon","aspect":3.75},
+ {"src":"stickers/polaroid.svg","name":"Polaroid frame","aspect":0.857}
+]

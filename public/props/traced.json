@@ -1,0 +1,252 @@
+[
+ {
+  "id": "traced-rang-mahal-toran",
+  "category": "toran",
+  "subcategory": "traced",
+  "file": "props/svg/traced/traced-rang-mahal-toran.svg",
+  "width": 1172,
+  "height": 426,
+  "bytes": 105589,
+  "tags": [
+   "toran",
+   "traced",
+   "illustration"
+  ],
+  "events": [
+   "wedding",
+   "engagement",
+   "haldi",
+   "mehendi",
+   "sangeet",
+   "reception"
+  ],
+  "density": "medium",
+  "orientation": "horizontal",
+  "layerRole": "middle",
+  "anchor": "center",
+  "colorRoles": [
+   "accent",
+   "primary",
+   "metal",
+   "soft"
+  ],
+  "recolourable": true,
+  "animatable": true,
+  "source": {
+   "type": "traced",
+   "generator": "src/lib/vectorize",
+   "params": {
+    "from": "wedding/f1-toran.png"
+   }
+  },
+  "licence": "Own artwork (AI-assisted); check the generator's terms before commercial use"
+ },
+ {
+  "id": "traced-rang-mahal-mandap-arch",
+  "category": "frame",
+  "subcategory": "traced",
+  "file": "props/svg/traced/traced-rang-mahal-mandap-arch.svg",
+  "width": 670,
+  "height": 1009,
+  "bytes": 191506,
+  "tags": [
+   "frame",
+   "traced",
+   "illustration"
+  ],
+  "events": [
+   "wedding",
+   "engagement",
+   "haldi",
+   "mehendi",
+   "sangeet",
+   "reception"
+  ],
+  "density": "medium",
+  "orientation": "vertical",
+  "layerRole": "middle",
+  "anchor": "center",
+  "colorRoles": [
+   "metal",
+   "primary",
+   "accent",
+   "soft"
+  ],
+  "recolourable": true,
+  "animatable": true,
+  "source": {
+   "type": "traced",
+   "generator": "src/lib/vectorize",
+   "params": {
+    "from": "wedding/f2-mandap-frame.png"
+   }
+  },
+  "licence": "Own artwork (AI-assisted); check the generator's terms before commercial use"
+ },
+ {
+  "id": "traced-rang-mahal-kalash",
+  "category": "icon",
+  "subcategory": "traced",
+  "file": "props/svg/traced/traced-rang-mahal-kalash.svg",
+  "width": 655,
+  "height": 917,
+  "bytes": 39094,
+  "tags": [
+   "icon",
+   "traced",
+   "illustration"
+  ],
+  "events": [
+   "wedding",
+   "engagement",
+   "haldi",
+   "mehendi",
+   "sangeet",
+   "reception"
+  ],
+  "density": "light",
+  "orientation": "vertical",
+  "layerRole": "middle",
+  "anchor": "center",
+  "colorRoles": [
+   "metal",
+   "soft",
+   "accent"
+  ],
+  "recolourable": true,
+  "animatable": true,
+  "source": {
+   "type": "traced",
+   "generator": "src/lib/vectorize",
+   "params": {
+    "from": "wedding/f3-kalash.png"
+   }
+  },
+  "licence": "Own artwork (AI-assisted); check the generator's terms before commercial use"
+ },
+ {
+  "id": "traced-rang-mahal-diyas",
+  "category": "icon",
+  "subcategory": "traced",
+  "file": "props/svg/traced/traced-rang-mahal-diyas.svg",
+  "width": 1128,
+  "height": 501,
+  "bytes": 27066,
+  "tags": [
+   "icon",
+   "traced",
+   "illustration"
+  ],
+  "events": [
+   "wedding",
+   "engagement",
+   "haldi",
+   "mehendi",
+   "sangeet",
+   "reception"
+  ],
+  "density": "light",
+  "orientation": "horizontal",
+  "layerRole": "middle",
+  "anchor": "center",
+  "colorRoles": [
+   "primary",
+   "accent",
+   "soft",
+   "metal"
+  ],
+  "recolourable": true,
+  "animatable": true,
+  "source": {
+   "type": "traced",
+   "generator": "src/lib/vectorize",
+   "params": {
+    "from": "wedding/f4-diyas.png"
+   }
+  },
+  "licence": "Own artwork (AI-assisted); check the generator's terms before commercial use"
+ },
+ {
+  "id": "traced-rang-mahal-floral-corner",
+  "category": "corner",
+  "subcategory": "traced",
+  "file": "props/svg/traced/traced-rang-mahal-floral-corner.svg",
+  "width": 1172,
+  "height": 1172,
+  "bytes": 131267,
+  "tags": [
+   "corner",
+   "traced",
+   "illustration"
+  ],
+  "events": [
+   "wedding",
+   "engagement",
+   "haldi",
+   "mehendi",
+   "sangeet",
+   "reception"
+  ],
+  "density": "medium",
+  "orientation": "square",
+  "layerRole": "middle",
+  "anchor": "center",
+  "colorRoles": [
+   "metal",
+   "primary",
+   "soft",
+   "accent"
+  ],
+  "recolourable": true,
+  "animatable": true,
+  "source": {
+   "type": "traced",
+   "generator": "src/lib/vectorize",
+   "params": {
+    "from": "wedding/f5-corner.png"
+   }
+  },
+  "licence": "Own artwork (AI-assisted); check the generator's terms before commercial use"
+ },
+ {
+  "id": "traced-rang-mahal-ganesha",
+  "category": "deity",
+  "subcategory": "traced",
+  "file": "props/svg/traced/traced-rang-mahal-ganesha.svg",
+  "width": 814,
+  "height": 1085,
+  "bytes": 100053,
+  "tags": [
+   "deity",
+   "traced",
+   "illustration"
+  ],
+  "events": [
+   "wedding",
+   "engagement",
+   "haldi",
+   "mehendi",
+   "sangeet",
+   "reception"
+  ],
+  "density": "medium",
+  "orientation": "vertical",
+  "layerRole": "foreground",
+  "anchor": "center",
+  "colorRoles": [
+   "primary",
+   "metal",
+   "accent"
+  ],
+  "recolourable": true,
+  "animatable": true,
+  "source": {
+   "type": "traced",
+   "generator": "src/lib/vectorize",
+   "params": {
+    "from": "wedding/f6-ganesha.png"
+   }
+  },
+  "licence": "Own artwork (AI-assisted); check the generator's terms before commercial use"
+ }
+]

@@ -1,0 +1,157 @@
+import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { markLeadConverted } from "@/lib/growth/store";
+import { ADDONS, PLANS, unlocksOf, type AddonId, type PlanId } from "./config";
+import { holdCredit, quote, releaseHolds, settle } from "./referrals";
+
+/**
+ * Orders, stored in data/orders.json for now (swap for a database before
+ * launch). An order unlocks watermark-free exports of one template.
+ */
+export type Order = {
+  id: string;
+  templateId: string;
+  plan: PlanId;
+  addons: AddonId[];
+  amount: number; // rupees, GST included, after discount and credit
+  /** List price before referral discount and credit. */
+  price?: number;
+  /** Referral code that gave a discount, and the amount. */
+  ref?: string;
+  discount?: number;
+  /** The buyer's own wallet, and credit spent from it. */
+  creditCode?: string;
+  credit?: number;
+  status: "created" | "paid";
+  /** The signed-in buyer, if any. */
+  userId?: string;
+  /** The server draft this purchase came from, for funnel attribution. */
+  draftId?: string;
+  provider: "razorpay" | "test" | "credit";
+  providerOrderId?: string;
+  paymentId?: string;
+  createdAt: number;
+  paidAt?: number;
+};
+
+const FILE = path.join(/* turbopackIgnore: true */ process.cwd(), "data/orders.json");
+
+function readAll(): Record<string, Order> {
+  try {
+    return JSON.parse(readFileSync(FILE, "utf8"));
+  } catch {
+    return {};
+  }
+}
+function writeAll(all: Record<string, Order>) {
+  mkdirSync(path.dirname(FILE), { recursive: true });
+  writeFileSync(`${FILE}.tmp`, JSON.stringify(all, null, 1));
+  renameSync(`${FILE}.tmp`, FILE);
+}
+
+export const razorpayConfigured = () => !!(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
+/** Test checkout (no money moves) only in development and only without real keys. */
+export const testModeAllowed = () => process.env.NODE_ENV !== "production" && !razorpayConfigured();
+
+export function priceOf(plan: PlanId, addons: AddonId[]) {
+  return PLANS[plan].price + addons.reduce((s, a) => s + ADDONS[a].price, 0);
+}
+
+export async function createOrder(
+  templateId: string,
+  plan: PlanId,
+  addons: AddonId[],
+  draftId?: string,
+  extras: { ref?: string | null; creditKey?: string | null; userId?: string } = {},
+): Promise<Order> {
+  const price = priceOf(plan, addons);
+  releaseHolds(extras.creditKey);
+  const q = quote(price, extras.ref, extras.creditKey);
+  const order: Order = {
+    id: randomUUID(),
+    templateId,
+    plan,
+    addons,
+    amount: q.amount,
+    price,
+    ...(q.ref ? { ref: q.ref, discount: q.discount } : {}),
+    ...(q.creditCode ? { creditCode: q.creditCode, credit: q.credit } : {}),
+    status: "created",
+    // Fully covered by credit: nothing to pay.
+    provider: q.amount === 0 ? "credit" : razorpayConfigured() ? "razorpay" : "test",
+    draftId,
+    ...(extras.userId ? { userId: extras.userId } : {}),
+    createdAt: Date.now(),
+  };
+  if (order.provider === "razorpay") {
+    // https://razorpay.com/docs/api/orders/create/
+    const auth = Buffer.from(`${process.env.RAZORPAY_KEY_ID}:${process.env.RAZORPAY_KEY_SECRET}`).toString("base64");
+    const res = await fetch("https://api.razorpay.com/v1/orders", {
+      method: "POST",
+      headers: { Authorization: `Basic ${auth}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ amount: order.amount * 100, currency: "INR", receipt: order.id.slice(0, 40), notes: { templateId, plan } }),
+    });
+    if (!res.ok) throw new Error(`Payment provider error (${res.status})`);
+    order.providerOrderId = (await res.json()).id;
+  }
+  if (order.creditCode && order.credit) holdCredit(order.creditCode, order.id, order.credit);
+  if (order.provider === "credit") {
+    order.status = "paid";
+    order.paidAt = Date.now();
+  }
+  const all = readAll();
+  all[order.id] = order;
+  writeAll(all);
+  if (order.status === "paid") afterPaid(order);
+  return order;
+}
+
+function afterPaid(order: Order) {
+  if (order.draftId) markLeadConverted(order.draftId); // stop reminder messages
+  settle(order);
+}
+
+export function ordersForUser(userId: string): Order[] {
+  return Object.values(readAll())
+    .filter((o) => o.userId === userId && o.status === "paid")
+    .sort((a, b) => (b.paidAt ?? 0) - (a.paidAt ?? 0));
+}
+
+export function getOrder(id: string | undefined | null): Order | undefined {
+  if (!id || !/^[0-9a-f-]{36}$/.test(id)) return undefined;
+  return readAll()[id];
+}
+
+/** Check Razorpay's signature (order_id|payment_id, HMAC-SHA256 with the key secret). */
+function validSignature(providerOrderId: string, paymentId: string, signature: string) {
+  const expected = createHmac("sha256", process.env.RAZORPAY_KEY_SECRET!).update(`${providerOrderId}|${paymentId}`).digest("hex");
+  const a = Buffer.from(expected);
+  const b = Buffer.from(signature);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+export function markPaid(id: string, proof: { test: true } | { paymentId: string; signature: string }): Order {
+  const all = readAll();
+  const order = all[id];
+  if (!order) throw new Error("Order not found");
+  if (order.status === "paid") return order;
+  if ("test" in proof) {
+    if (!testModeAllowed() || order.provider !== "test") throw new Error("Test payments are disabled");
+  } else {
+    if (order.provider !== "razorpay" || !order.providerOrderId || !validSignature(order.providerOrderId, proof.paymentId, proof.signature)) {
+      throw new Error("Payment could not be verified");
+    }
+    order.paymentId = proof.paymentId;
+  }
+  order.status = "paid";
+  order.paidAt = Date.now();
+  writeAll(all);
+  afterPaid(order);
+  return order;
+}
+
+/** Does this order remove the watermark for this template and format? */
+export function orderUnlocks(order: Order | undefined, templateId: string, format: "video" | "pdf") {
+  return !!order && order.status === "paid" && order.templateId === templateId && unlocksOf(order.plan, order.addons).includes(format);
+}

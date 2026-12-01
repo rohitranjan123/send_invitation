@@ -1,0 +1,232 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Check, Loader2, Lock, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ADDONS, inr, PLANS, type AddonId, type PlanId } from "@/lib/commerce/config";
+import { storedCredit, storedRef } from "@/lib/commerce/refClient";
+
+type Paid = { id: string; templateId: string; plan: PlanId; addons: AddonId[]; status: "paid" };
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => { open: () => void; on: (e: string, cb: (r: unknown) => void) => void };
+  }
+}
+
+function loadRazorpay(): Promise<boolean> {
+  if (window.Razorpay) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    const s = document.createElement("script");
+    s.src = "https://checkout.razorpay.com/v1/checkout.js";
+    s.onload = () => resolve(true);
+    s.onerror = () => resolve(false);
+    document.body.appendChild(s);
+  });
+}
+
+/**
+ * Choose a plan and pay. Prices include GST. Shows exactly what is bought:
+ * the same invite, without the watermark.
+ */
+export function CheckoutView({
+  templateId,
+  format,
+  eventCount,
+  onPaid,
+  onFreePreview,
+  draftId,
+}: {
+  templateId: string;
+  format: "video" | "pdf";
+  eventCount: number;
+  onPaid: (order: Paid) => void;
+  onFreePreview: () => void;
+  draftId?: string;
+}) {
+  const options: PlanId[] = format === "video" ? ["video", "eventPack"] : ["pdf", "eventPack"];
+  const [plan, setPlan] = useState<PlanId>(eventCount > 1 ? "eventPack" : options[0]);
+  const [bump, setBump] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [testOrder, setTestOrder] = useState<{ id: string; amount: number } | null>(null);
+
+  const addons: AddonId[] = bump && plan === "video" ? ["matchingPdf"] : [];
+  const price = PLANS[plan].price + addons.reduce((s, a) => s + ADDONS[a].price, 0);
+  const [codes, setCodes] = useState<{ ref: string | null; credit: string | null }>({ ref: null, credit: null });
+  const [q, setQ] = useState<{ price: number; discount: number; credit: number } | null>(null);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- codes live in browser storage
+    setCodes({ ref: storedRef(), credit: storedCredit() });
+  }, []);
+  useEffect(() => {
+    if (!codes.ref && !codes.credit) return;
+    const p = new URLSearchParams({ price: String(price), ...(codes.ref ? { ref: codes.ref } : {}), ...(codes.credit ? { credit: codes.credit } : {}) });
+    fetch(`/api/referrals/quote?${p}`)
+      .then((r) => r.json())
+      .then((b) => setQ({ price, discount: b.discount ?? 0, credit: b.credit ?? 0 }))
+      .catch(() => {});
+  }, [price, codes]);
+  // Only trust a quote for the price on screen.
+  const discount = q?.price === price ? q.discount : 0;
+  const credit = q?.price === price ? q.credit : 0;
+  const total = price - discount - credit;
+
+  async function verify(body: Record<string, unknown>) {
+    const res = await fetch("/api/checkout/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error ?? "Payment could not be confirmed");
+    onPaid({ id: data.orderId, templateId, plan: data.plan, addons: data.addons, status: "paid" });
+  }
+
+  async function pay() {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ templateId, plan, addons, draftId, ref: codes.ref, creditKey: codes.credit }) });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error ?? "Could not start payment");
+      if (data.status === "paid") {
+        // Covered by credit
+        onPaid({ id: data.orderId, templateId, plan: data.plan, addons: data.addons, status: "paid" });
+        return;
+      }
+      if (data.mode === "test") {
+        setTestOrder({ id: data.orderId, amount: data.amount });
+        setBusy(false);
+        return;
+      }
+      if (!(await loadRazorpay()) || !window.Razorpay) throw new Error("Couldn't load the payment window. Check your connection.");
+      const rzp = new window.Razorpay({
+        key: data.razorpay.key,
+        order_id: data.razorpay.orderId,
+        amount: data.razorpay.amountPaise,
+        currency: "INR",
+        name: "Invite Studio",
+        description: PLANS[plan].name,
+        theme: { color: "#7a1230" },
+        handler: (r: { razorpay_payment_id: string; razorpay_signature: string }) =>
+          verify({ orderId: data.orderId, paymentId: r.razorpay_payment_id, signature: r.razorpay_signature }).catch((e) => setError(e.message)),
+        modal: { ondismiss: () => setBusy(false) },
+      });
+      rzp.open();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Payment failed");
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div role="radiogroup" aria-label="Choose a plan" className="grid gap-2 sm:grid-cols-2">
+        {options.map((id) => {
+          const p = PLANS[id];
+          const active = plan === id;
+          return (
+            <button
+              key={id}
+              role="radio"
+              aria-checked={active}
+              onClick={() => setPlan(id)}
+              className={`relative flex flex-col gap-1 rounded-xl p-4 text-left ring-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b] ${
+                active ? "bg-[#7a1230]/5 ring-2 ring-[#7a1230]" : "bg-white ring-stone-200 hover:ring-stone-300"
+              }`}
+            >
+              {p.highlight && eventCount > 1 && (
+                <span className="absolute -top-2.5 right-3 rounded-full bg-[#b8860b] px-2 py-0.5 text-[10px] font-semibold text-white">Best for {eventCount} events</span>
+              )}
+              <span className="flex items-baseline justify-between gap-2">
+                <span className="font-medium">{p.name}</span>
+                <span className="text-lg font-semibold tabular-nums">{inr(p.price)}</span>
+              </span>
+              <span className="text-xs text-stone-500">{p.blurb}</span>
+              <ul className="mt-1 flex flex-col gap-0.5">
+                {p.features.map((f) => (
+                  <li key={f} className="flex items-center gap-1.5 text-xs text-stone-600">
+                    <Check className="size-3 text-emerald-700" aria-hidden /> {f}
+                  </li>
+                ))}
+              </ul>
+            </button>
+          );
+        })}
+      </div>
+
+      {plan === "video" && (
+        <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-amber-50 p-3 ring-1 ring-amber-200">
+          <input type="checkbox" checked={bump} onChange={(e) => setBump(e.target.checked)} className="mt-1 size-4 accent-[#7a1230]" />
+          <span className="text-sm">
+            <span className="font-medium">Add {ADDONS.matchingPdf.name} for {inr(ADDONS.matchingPdf.price)}</span>
+            <span className="block text-xs text-stone-600">{ADDONS.matchingPdf.blurb}</span>
+          </span>
+        </label>
+      )}
+
+      {(discount > 0 || credit > 0) && (
+        <dl className="flex flex-col gap-1 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-950 ring-1 ring-emerald-200">
+          <div className="flex justify-between">
+            <dt>Price</dt>
+            <dd className="tabular-nums">{inr(price)}</dd>
+          </div>
+          {discount > 0 && (
+            <div className="flex justify-between">
+              <dt>Friend&apos;s link discount</dt>
+              <dd className="tabular-nums">−{inr(discount)}</dd>
+            </div>
+          )}
+          {credit > 0 && (
+            <div className="flex justify-between">
+              <dt>Your credit</dt>
+              <dd className="tabular-nums">−{inr(credit)}</dd>
+            </div>
+          )}
+          <div className="flex justify-between border-t border-emerald-200 pt-1 font-medium">
+            <dt>You pay</dt>
+            <dd className="tabular-nums">{inr(total)}</dd>
+          </div>
+        </dl>
+      )}
+
+      {testOrder ? (
+        <div className="flex flex-col gap-2 rounded-xl bg-stone-900 p-4 text-white">
+          <p className="text-sm font-medium">Test mode: no payment gateway is connected yet</p>
+          <p className="text-xs text-stone-300">This simulates a successful payment so you can try the paid flow. It only works in development.</p>
+          <Button
+            variant="secondary"
+            onClick={() => verify({ orderId: testOrder.id, test: true }).catch((e) => setError(e.message))}
+          >
+            Simulate paying {inr(testOrder.amount)}
+          </Button>
+        </div>
+      ) : (
+        <Button size="lg" className="h-12 bg-gradient-to-br from-[#9b2335] to-[#6b1020] text-base text-amber-50 hover:brightness-110" onClick={pay} disabled={busy}>
+          {busy ? <Loader2 className="animate-spin" /> : <Lock />}
+          {total === 0 ? "Get it with your credit" : `Pay ${inr(total)} with UPI or card`}
+        </Button>
+      )}
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
+
+      <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-stone-500">
+        <li className="flex items-center gap-1">
+          <ShieldCheck className="size-3.5" aria-hidden /> Secure payment
+        </li>
+        <li className="flex items-center gap-1">
+          <Zap className="size-3.5" aria-hidden /> Instant download
+        </li>
+        <li className="flex items-center gap-1">
+          <Sparkles className="size-3.5" aria-hidden /> Price includes GST
+        </li>
+      </ul>
+
+      <div className="border-t border-stone-200 pt-3 text-center">
+        <button onClick={onFreePreview} className="text-sm text-stone-600 underline-offset-4 hover:text-stone-900 hover:underline">
+          Not ready to buy? Download the free preview (with watermark) to share with family
+        </button>
+      </div>
+    </div>
+  );
+}

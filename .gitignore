@@ -46,3 +46,46 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# local renders
+/.renders
+/.remotion-cache
+
+# generated prop library (rebuild with npm run props:build)
+/public/props/svg/*
+/public/props/manifest.json
+
+# generated music (rebuild with npm run music:build); imported tracks are kept in music-inbox/done
+/public/music/tracks/*
+!/public/music/tracks/import-*
+/public/music/uploads
+/music-inbox/done
+/data/uploads
+
+# customer data (never commit)
+/data/orders.json
+/data/reviews.json
+/.renders/print
+/data/leads.json
+/data/outbox.json
+/data/events.jsonl
+/data/drafts
+/data/uploads
+/data/invites
+/data/rsvps
+/data/feedback
+/data/albums
+/data/reminders.json
+/data/requests.json
+/data/referrals.json
+/art-inbox/**/*.png
+/art-inbox/**/*.jpg
+/art-inbox/**/*.jpeg
+/art-inbox/**/*.webp
+/.next-check/
+/.next-alt/
+/data/users.json
+/data/sessions.json
+/data/otps.json
+/data/dev-inbox.json
+!/public/props/svg/traced/
