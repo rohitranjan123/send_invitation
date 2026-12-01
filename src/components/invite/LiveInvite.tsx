@@ -345,6 +345,15 @@ export function LiveInvite({
           Make your own invitation
         </Link>
         <span className="mt-1 block text-xs text-stone-500">₹{friendDiscount} off for friends of the family, through this link.</span>
+        <span className="mt-3 block text-xs text-stone-400">
+          <Link href="/privacy" className="hover:text-stone-700">
+            Privacy
+          </Link>{" "}
+          ·{" "}
+          <Link href="/terms" className="hover:text-stone-700">
+            Terms
+          </Link>
+        </span>
       </footer>
     </div>
   );

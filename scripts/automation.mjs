@@ -101,6 +101,13 @@ function scheduleReminders(outbox, keys, now) {
   return changed;
 }
 
+/** Development inbox (same file the app writes; see src/lib/dev/inbox.ts). */
+function devInbox(msg) {
+  const all = read("dev-inbox.json", []);
+  all.unshift({ ...msg, id: randomUUID().slice(0, 12), at: Date.now() });
+  write("dev-inbox.json", all.slice(0, 500));
+}
+
 export async function runAutomation(now = Date.now()) {
   const leads = read("leads.json", []);
   const outbox = read("outbox.json", []);
@@ -140,6 +147,12 @@ export async function runAutomation(now = Date.now()) {
         await sendEmail(m.to, m.text);
         m.status = "sent";
         m.sentAt = now;
+      } else if (process.env.NODE_ENV !== "production") {
+        // Development: deliver to the local inbox at /dev/inbox instead.
+        devInbox({ channel: m.channel, to: m.channel === "whatsapp" ? `+${m.to}` : m.to, kind: m.step.replace(/_/g, " "), text: m.text });
+        m.status = "sent";
+        m.sentAt = now;
+        m.mock = true;
       } else {
         m.status = "needs_provider";
       }

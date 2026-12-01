@@ -2,18 +2,38 @@
 
 Animated video invitations (like myinvitation.io), built from free, code-generated layers.
 
-## Run it
+## Run it locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-`npm run dev` starts two processes: the Next.js app on http://localhost:3000 and the **render worker**
-that turns exports into MP4s. To run them separately: `npm run dev:web` and `npm run worker`.
+`npm run dev` starts three processes:
 
-The first export downloads Chrome Headless Shell (~90 MB) into `node_modules/.remotion`. Finished videos
-land in `.renders/` (git-ignored). `npm run remotion:studio` opens Remotion Studio for frame-by-frame work.
+| Process | Address | What it is |
+| --- | --- | --- |
+| Website (Next.js) | http://localhost:3000 | Pages and the editor; forwards every `/api/*` request to the API |
+| API (Fastify) | http://127.0.0.1:4000 | All backend routes, in `src/server/routes` (one file per path) |
+| Render worker | none | Turns exports into MP4s and PDFs (`scripts/render-worker.mjs`) |
+
+Run them separately with `npm run dev:web`, `npm run api` and `npm run worker`.
+
+**Nothing needs buying to run locally.** Without keys in `.env.local` (see `.env.example`):
+
+- **Payments** open a mock payment sheet (UPI, card, netbanking, wallet, success or failure). No money moves.
+- **WhatsApp, SMS and email** messages (sign-in codes, receipts, reminders, RSVP alerts) go to the development inbox at http://localhost:3000/dev/inbox.
+- **Data** is stored in `data/` (JSON files, git-ignored) and files in `data/uploads`.
+
+**End-to-end test:** with `npm run dev` running, `npm run e2e` signs in, edits, pays, renders and downloads a video, publishes the live invite, RSVPs as a guest and checks the host dashboard and inbox, using your installed Chrome. Add `SHOTS=./e2e-shots` to save a screenshot of every step, or `HEADED=1` to watch it.
+
+**Checks:** `npm run check` runs the type check, lint and a production build (in `.next-check`, so it never disturbs a running dev server).
+
+The first export downloads Chrome Headless Shell (~90 MB) into `node_modules/.remotion`. Finished videos land in `.renders/` (git-ignored). `npm run remotion:studio` opens Remotion Studio for frame-by-frame work.
+
+## Legal pages
+
+`/terms`, `/privacy` and `/refunds` use the business details in `src/lib/legal.ts`. Replace the bracketed placeholders and have a lawyer review before launch.
 
 ## How it fits together
 

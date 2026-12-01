@@ -113,6 +113,17 @@ export default function Home() {
             Invite <em>Studio</em>
           </span>
           <span>Original designs · licensed music · no film songs</span>
+          <nav aria-label="Legal" className="flex gap-4">
+            <Link href="/terms" className="hover:text-stone-900">
+              Terms
+            </Link>
+            <Link href="/privacy" className="hover:text-stone-900">
+              Privacy
+            </Link>
+            <Link href="/refunds" className="hover:text-stone-900">
+              Refunds
+            </Link>
+          </nav>
         </div>
       </footer>
       <WhatsAppHelp context="home page" />

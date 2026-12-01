@@ -1,3 +1,4 @@
+import { addDevMessage } from "@/lib/dev/inbox";
 import type { Channel } from "./store";
 
 /**
@@ -22,6 +23,13 @@ export async function sendCode(channel: Channel, to: string, code: string): Prom
   if (!providerReady(channel)) {
     if (!devCodesAllowed()) throw new Error("This sign-in method isn't available yet");
     console.log(`[auth] ${channel} code for ${to}: ${code} (development only; no provider configured)`);
+    addDevMessage({
+      channel,
+      to: channel === "email" ? to : `+${to}`,
+      kind: "Sign-in code",
+      subject: channel === "email" ? `Your sign-in code: ${code}` : undefined,
+      text: `${code} is your Invite Studio code. It expires in 10 minutes. Don't share it with anyone.`,
+    });
     return { dev: true };
   }
   if (channel === "whatsapp") {

@@ -5,6 +5,7 @@ import { Check, Loader2, Lock, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ADDONS, inr, PLANS, type AddonId, type PlanId } from "@/lib/commerce/config";
 import { storedCredit, storedRef } from "@/lib/commerce/refClient";
+import { MockPaySheet } from "./MockPaySheet";
 
 type Paid = { id: string; templateId: string; plan: PlanId; addons: AddonId[]; status: "paid" };
 
@@ -72,12 +73,17 @@ export function CheckoutView({
   const credit = q?.price === price ? q.credit : 0;
   const total = price - discount - credit;
 
-  async function verify(body: Record<string, unknown>) {
+  async function confirm(body: Record<string, unknown>): Promise<Paid> {
     const res = await fetch("/api/checkout/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error ?? "Payment could not be confirmed");
-    onPaid({ id: data.orderId, templateId, plan: data.plan, addons: data.addons, status: "paid" });
+    return { id: data.orderId, templateId, plan: data.plan, addons: data.addons, status: "paid" };
   }
+  async function verify(body: Record<string, unknown>) {
+    onPaid(await confirm(body));
+  }
+  // Test mode: the paid order waits until the payment sheet is closed, so its success screen shows.
+  const [mockPaid, setMockPaid] = useState<Paid | null>(null);
 
   async function pay() {
     setBusy(true);
@@ -188,16 +194,16 @@ export function CheckoutView({
       )}
 
       {testOrder ? (
-        <div className="flex flex-col gap-2 rounded-xl bg-stone-900 p-4 text-white">
-          <p className="text-sm font-medium">Test mode: no payment gateway is connected yet</p>
-          <p className="text-xs text-stone-300">This simulates a successful payment so you can try the paid flow. It only works in development.</p>
-          <Button
-            variant="secondary"
-            onClick={() => verify({ orderId: testOrder.id, test: true }).catch((e) => setError(e.message))}
-          >
-            Simulate paying {inr(testOrder.amount)}
-          </Button>
-        </div>
+        <MockPaySheet
+          amount={testOrder.amount}
+          description={`${PLANS[plan].name}${addons.length ? " + PDF card" : ""}`}
+          onSuccess={async () => setMockPaid(await confirm({ orderId: testOrder.id, test: true }))}
+          onClose={() => {
+            setTestOrder(null);
+            setBusy(false);
+            if (mockPaid) onPaid(mockPaid);
+          }}
+        />
       ) : (
         <Button size="lg" className="h-12 bg-gradient-to-br from-[#9b2335] to-[#6b1020] text-base text-amber-50 hover:brightness-110" onClick={pay} disabled={busy}>
           {busy ? <Loader2 className="animate-spin" /> : <Lock />}
@@ -221,6 +227,17 @@ export function CheckoutView({
           <Sparkles className="size-3.5" aria-hidden /> Price includes GST
         </li>
       </ul>
+      <p className="text-center text-[11px] text-stone-500">
+        By paying you agree to our{" "}
+        <a href="/terms" target="_blank" className="underline underline-offset-2">
+          Terms
+        </a>{" "}
+        and{" "}
+        <a href="/refunds" target="_blank" className="underline underline-offset-2">
+          Refund policy
+        </a>
+        . Digital purchases unlock instantly and are final, so please check your preview.
+      </p>
 
       <div className="border-t border-stone-200 pt-3 text-center">
         <button onClick={onFreePreview} className="text-sm text-stone-600 underline-offset-4 hover:text-stone-900 hover:underline">

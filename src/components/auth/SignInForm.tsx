@@ -185,7 +185,10 @@ export function SignInForm({ onDone }: { onDone: () => void }) {
             {sent.devCode && (
               <p className="rounded-lg bg-amber-50 p-2.5 text-xs text-amber-900 ring-1 ring-amber-200">
                 Test mode (no {channel === "email" ? "email" : channel === "sms" ? "SMS" : "WhatsApp"} provider connected yet): your code is{" "}
-                <span className="font-mono font-semibold tracking-widest">{sent.devCode}</span>
+                <span className="font-mono font-semibold tracking-widest">{sent.devCode}</span>. It&apos;s also in the{" "}
+                <a href="/dev/inbox" target="_blank" className="underline underline-offset-2">
+                  development inbox
+                </a>
               </p>
             )}
             <div className="flex flex-col gap-1.5">
@@ -227,7 +230,15 @@ export function SignInForm({ onDone }: { onDone: () => void }) {
         )}
       </form>
       <p className="text-xs text-stone-500">
-        Your number or email is used only to sign you in and to send messages about your invites. Signing in keeps your invites and photos on every device.
+        Your number or email is used only to sign you in and to send messages about your invites. By continuing you agree to our{" "}
+        <a href="/terms" className="underline underline-offset-2">
+          Terms
+        </a>{" "}
+        and{" "}
+        <a href="/privacy" className="underline underline-offset-2">
+          Privacy policy
+        </a>
+        .
       </p>
     </div>
   );

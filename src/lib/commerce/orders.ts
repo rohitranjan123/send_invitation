@@ -4,6 +4,8 @@ import path from "node:path";
 import { markLeadConverted } from "@/lib/growth/store";
 import { ADDONS, PLANS, unlocksOf, type AddonId, type PlanId } from "./config";
 import { holdCredit, quote, releaseHolds, settle } from "./referrals";
+import { findUser } from "@/lib/auth/store";
+import { addDevMessage } from "@/lib/dev/inbox";
 
 /**
  * Orders, stored in data/orders.json for now (swap for a database before
@@ -110,6 +112,13 @@ export async function createOrder(
 function afterPaid(order: Order) {
   if (order.draftId) markLeadConverted(order.draftId); // stop reminder messages
   settle(order);
+  // Receipt to a signed-in buyer (development: to the local inbox; live: the email/WhatsApp provider).
+  const user = order.userId ? findUser({ id: order.userId }) : undefined;
+  if (user) {
+    const text = `Thank you! Payment of ₹${order.amount} received for ${PLANS[order.plan].name} (order ${order.id.slice(0, 8)}). Download any time from My account. GST included.`;
+    if (user.phone) addDevMessage({ channel: "whatsapp", to: `+${user.phone}`, kind: "Payment receipt", text });
+    if (user.email) addDevMessage({ channel: "email", to: user.email, kind: "Payment receipt", subject: "Your Invite Studio receipt", text });
+  }
 }
 
 export function ordersForUser(userId: string): Order[] {
