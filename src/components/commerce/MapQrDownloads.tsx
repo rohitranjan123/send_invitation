@@ -4,15 +4,14 @@ import { useMemo } from "react";
 import { Download, MapPin } from "lucide-react";
 import { toString as qrSvg } from "qrcode";
 import { inviteDetails, mapUrl } from "@/lib/invites/details";
-import { getTemplate } from "@/remotion/templates";
+import type { Template } from "@/remotion/schema";
 import type { Project } from "@/remotion/slides";
 
 /** Print-ready QR codes (SVG) for each function's venue: part of the map add-on. */
-export function MapQrDownloads({ templateId, project }: { templateId: string; project: Project }) {
+export function MapQrDownloads({ template, project }: { template: Template; project: Project }) {
   const events = useMemo(() => {
-    const t = getTemplate(templateId);
-    return t ? inviteDetails(t, project).events.filter((e) => e.venue || e.address || e.mapLink) : [];
-  }, [templateId, project]);
+    return inviteDetails(template, project).events.filter((e) => e.venue || e.address || e.mapLink);
+  }, [template, project]);
   if (!events.length) return null;
 
   const download = async (title: string, url: string) => {

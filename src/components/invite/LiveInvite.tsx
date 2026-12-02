@@ -411,7 +411,7 @@ export function LiveInvite({
 
       <footer className="border-t border-stone-900/5 px-5 py-8 text-center text-sm text-stone-600">
         Made with <span className="font-display text-base text-stone-800">Invite Studio</span> ·{" "}
-        <Link href={`/?start=1&from=invite&ref=${refCode}`} className="font-medium text-[#7a1230] underline underline-offset-4">
+        <Link href={`/?start=1&ref=${refCode}&utm_source=invite-page&utm_medium=footer`} className="font-medium text-[#7a1230] underline underline-offset-4">
           Make your own invitation
         </Link>
         <span className="mt-1 block text-xs text-stone-500">₹{friendDiscount} off for friends of the family, through this link.</span>

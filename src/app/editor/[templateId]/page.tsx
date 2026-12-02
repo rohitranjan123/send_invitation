@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import { Editor } from "@/components/editor/Editor";
 import { resolveTemplateProps } from "@/lib/props/resolve";
 import { OCCASION_IDS, type OccasionId } from "@/remotion/occasions";
-import { getTemplate, TEMPLATES } from "@/remotion/templates";
+import { getTemplate, listTemplates } from "@/lib/templates/registry";
 
 export function generateStaticParams() {
-  return TEMPLATES.map((t) => ({ templateId: t.id }));
+  return listTemplates().map((t) => ({ templateId: t.id }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/editor/[templateId]">) {

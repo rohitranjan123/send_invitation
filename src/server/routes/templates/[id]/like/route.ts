@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { toggleLike } from "@/lib/catalog/stats";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 import { currentUser } from "@/server/session";
 
 /** Like a design, or take the like back. One like per account, or per browser when signed out. */

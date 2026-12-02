@@ -1,6 +1,8 @@
 import { Check, FileText, Film, Gift, Globe, MapPin, PenTool, Sparkles } from "lucide-react";
-import { DONE_FOR_YOU, FREE_EDITS } from "@/lib/commerce/config";
+import { DONE_FOR_YOU, LIMITS } from "@/lib/commerce/config";
 import { StartButton } from "@/components/start/StartModal";
+import { FEATURES } from "@/lib/settings/live";
+import { ensureSettings } from "@/lib/settings/store";
 
 const OFFERS = [
   {
@@ -29,12 +31,15 @@ const OFFERS = [
 const EXTRAS = [
   { icon: Sparkles, title: "Event pack", text: "The video and the website invite of a design together, for every function, with the map QR included. The best value for a wedding." },
   { icon: MapPin, title: "Map location and QR code", text: "A scannable code on every function that opens Google Maps to the venue, plus print-ready QR images." },
-  { icon: Gift, title: `${FREE_EDITS} rounds of changes`, text: "Included with every purchase: fix a spelling, move a date, swap a photo and download again." },
+  { icon: Gift, title: `${LIMITS.freeEdits} rounds of changes`, text: "Included with every purchase: fix a spelling, move a date, swap a photo and download again." },
   { icon: PenTool, title: "Made for you", text: `Too busy? Our designers make it in your language, first draft in ${DONE_FOR_YOU.firstDraftDays} days.` },
 ];
 
 /** What customers can get. Each design shows its own price, so this section shows what's included, not prices. */
 export function Offerings() {
+  ensureSettings();
+  const offers = OFFERS.filter((o) => o.format !== "website" || FEATURES.websiteInvites);
+  const extras = EXTRAS.filter((e) => (e.title === "Map location and QR code" ? FEATURES.mapQr : e.title === "Made for you" ? FEATURES.madeForYou : true));
   return (
     <section id="offer" aria-labelledby="offer-title" className="scroll-mt-20 border-t border-stone-900/5">
       <div className="mx-auto max-w-7xl px-5 py-20">
@@ -45,8 +50,8 @@ export function Offerings() {
           </h2>
           <p className="max-w-xl text-stone-600">Video designs also work as a website invite; PDF cards are their own designs, made for print and sharing. Try everything free; each design shows its price, with GST included.</p>
         </div>
-        <ul className="grid gap-5 md:grid-cols-3">
-          {OFFERS.map(({ icon: Icon, format, title, text, points }) => (
+        <ul className={`grid gap-5 ${offers.length === 3 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+          {offers.map(({ icon: Icon, format, title, text, points }) => (
             <li key={title} className="group flex flex-col gap-4 rounded-3xl bg-white p-7 ring-1 ring-stone-900/10 transition hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(60,30,10,0.5)]">
               <span className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#9b2335] to-[#6b1020] text-amber-50">
                 <Icon className="size-6" strokeWidth={1.6} aria-hidden />
@@ -70,7 +75,7 @@ export function Offerings() {
           ))}
         </ul>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {EXTRAS.map(({ icon: Icon, title, text }) => (
+          {extras.map(({ icon: Icon, title, text }) => (
             <li key={title} className="flex flex-col gap-2 rounded-2xl bg-[#fbf7f1] p-5 ring-1 ring-stone-900/5">
               <Icon className="size-5 text-[#9b2335]" strokeWidth={1.75} aria-hidden />
               <h3 className="font-medium text-stone-900">{title}</h3>

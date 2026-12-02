@@ -3,7 +3,7 @@ import { Check, MessageCircle, Palette, Send } from "lucide-react";
 import { DoneForYouForm } from "@/components/service/DoneForYouForm";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { DONE_FOR_YOU, inr } from "@/lib/commerce/config";
-import { TEMPLATES } from "@/remotion/templates";
+import { listTemplates } from "@/lib/templates/registry";
 
 export const metadata: Metadata = {
   title: "We'll make it for you · Invite Studio",
@@ -74,7 +74,7 @@ export default function DoneForYouPage() {
           </section>
         </div>
 
-        <DoneForYouForm templates={TEMPLATES.map((t) => ({ id: t.id, name: t.name }))} firstDraftDays={DONE_FOR_YOU.firstDraftDays} />
+        <DoneForYouForm templates={listTemplates().map((t) => ({ id: t.id, name: t.name }))} firstDraftDays={DONE_FOR_YOU.firstDraftDays} />
       </main>
     </div>
   );

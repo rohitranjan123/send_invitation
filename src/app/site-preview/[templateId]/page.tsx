@@ -3,13 +3,13 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { REFERRAL } from "@/lib/commerce/config";
 import { resolveTemplateProps } from "@/lib/props/resolve";
-import { getTemplate, TEMPLATES } from "@/remotion/templates";
+import { getTemplate, listTemplates } from "@/lib/templates/registry";
 import { SitePreview } from "./SitePreview";
 
 export const metadata: Metadata = { title: "Website invite preview", robots: { index: false } };
 
 export function generateStaticParams() {
-  return TEMPLATES.map((t) => ({ templateId: t.id }));
+  return listTemplates().map((t) => ({ templateId: t.id }));
 }
 
 async function Preview({ params }: { params: Promise<{ templateId: string }> }) {

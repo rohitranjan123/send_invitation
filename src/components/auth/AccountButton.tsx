@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { LogOut, UserRound } from "lucide-react";
 import { fetchJsonOnce, forgetJson } from "@/lib/client/fetch-once";
 
-type Me = { name: string; email: string; phone: string } | null;
+type Me = { name: string; email: string; phone: string; admin?: boolean } | null;
 
 /** "Sign in" for guests; an initial with a small menu for signed-in users. */
 export function AccountButton({ compact = false }: { compact?: boolean }) {
@@ -58,6 +58,11 @@ export function AccountButton({ compact = false }: { compact?: boolean }) {
       {open && (
         <div role="menu" className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-xl bg-white text-sm shadow-xl ring-1 ring-stone-200">
           <p className="truncate border-b border-stone-100 px-3 py-2 text-stone-600">{label}</p>
+          {me.admin && (
+            <Link role="menuitem" href="/admin" className="block px-3 py-2 font-medium text-[#7a1230] hover:bg-stone-50">
+              Control panel
+            </Link>
+          )}
           <Link role="menuitem" href="/account" className="block px-3 py-2 hover:bg-stone-50">
             My invites and photos
           </Link>

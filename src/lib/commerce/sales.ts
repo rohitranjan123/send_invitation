@@ -56,7 +56,9 @@ function candidates(templateId: string, at: number): Sale[] {
 
 /** The best sale on a design at a moment (sales don't stack), capped at 30%. */
 export function activeSale(templateId: string, at = Date.now()): Sale | null {
-  const best = candidates(templateId, at).sort((a, b) => b.pct - a.pct)[0];
+  const best = candidates(templateId, at)
+    .filter((c) => c.pct > 0)
+    .sort((a, b) => b.pct - a.pct)[0];
   return best ? { ...best, pct: Math.min(best.pct, MAX_SALE) } : null;
 }
 

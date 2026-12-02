@@ -1,5 +1,5 @@
 import { countShare } from "@/lib/catalog/stats";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 
 /** Count a share of a design (WhatsApp, copy link or the phone's share sheet). */
 export async function POST(_req: Request, ctx: RouteCtx) {

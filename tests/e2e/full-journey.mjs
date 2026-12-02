@@ -276,6 +276,69 @@ try {
     await page.goto(`${BASE}/about`);
     await page.getByRole("heading", { name: /What we stand for/ }).waitFor();
   }, page);
+  await check("Cart: two PDF cards, one payment, both unlocked", async () => {
+    await page.goto(`${BASE}/templates?format=pdf`);
+    for (const name of ["Gulabi Bagh", "Panna"]) {
+      await page.locator("article").filter({ hasText: name }).getByRole("button", { name: "Preview", exact: true }).click();
+      await page.getByRole("heading", { name: `Preview of ${name}` }).waitFor();
+      await page.getByRole("button", { name: "Add to cart" }).click();
+      await page.getByRole("link", { name: /In cart/ }).waitFor();
+      await page.keyboard.press("Escape");
+    }
+    await page.getByRole("link", { name: /Cart, 2 items/ }).click();
+    await page.getByRole("heading", { name: /Your cart/ }).waitFor();
+    await page.getByText("You pay").waitFor();
+    await page.getByRole("button", { name: /Pay ₹\d+ with UPI or card/ }).click();
+    await page.getByRole("region", { name: "Payment" }).waitFor();
+    await page.getByRole("button", { name: /^Pay ₹/ }).click();
+    await page.getByText("Payment successful").waitFor({ timeout: 30_000 });
+    await page.getByRole("button", { name: "Continue" }).click();
+    await page.getByRole("heading", { name: /Your designs are unlocked/ }).waitFor();
+    await page.getByRole("link", { name: /Open/ }).first().click();
+    await page.waitForURL("**/editor/**format=pdf");
+    await page.getByRole("button", { name: /Download PDF/ }).first().waitFor({ timeout: 30_000 });
+  }, page);
+
+  await check("SEO: robots, sitemap, llms.txt, share image, occasion page", async () => {
+    const robots = await (await page.request.get(`${BASE}/robots.txt`)).text();
+    if (!robots.includes("Disallow: /admin") || !robots.includes("Sitemap:")) throw new Error("robots.txt incomplete");
+    const sitemap = await (await page.request.get(`${BASE}/sitemap.xml`)).text();
+    if (!sitemap.includes("/templates/panna") || !sitemap.includes("/invitations/wedding")) throw new Error("sitemap incomplete");
+    const llms = await (await page.request.get(`${BASE}/llms.txt`)).text();
+    if (!llms.includes("## What we sell")) throw new Error("llms.txt incomplete");
+    const og = await page.request.get(`${BASE}/opengraph-image`);
+    if (og.headers()["content-type"] !== "image/png") throw new Error("no share image");
+    await page.goto(`${BASE}/invitations/wedding`);
+    await page.getByRole("heading", { name: /Wedding invitation maker/ }).waitFor();
+    const ld = await page.locator('script[type="application/ld+json"]').count();
+    if (ld < 2) throw new Error("structured data missing");
+  }, page);
+
+  const admin = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+  await check("Control panel: admins only; a price change goes live, then reset", async () => {
+    const denied = await admin.request.get(`${BASE}/api/admin/settings`);
+    if (denied.status() !== 403) throw new Error("admin API open to visitors");
+    await admin.goto(`${BASE}/login?next=/admin`);
+    await admin.locator("#si-to").fill("9569114916");
+    await admin.getByRole("button", { name: "Send code" }).click();
+    await admin.getByText("We sent a 6-digit code").waitFor();
+    const [msg] = await inbox(admin, (m) => m.kind === "Sign-in code" && m.to.endsWith("9569114916"));
+    await admin.locator("#si-code").fill(msg.text.slice(0, 6));
+    await admin.getByRole("button", { name: "Verify and continue" }).click();
+    await admin.getByRole("heading", { name: "Dashboard" }).waitFor();
+    await admin.goto(`${BASE}/admin/pricing`);
+    await admin.getByLabel("Gulabi Bagh pdf price").fill("211");
+    await admin.getByRole("button", { name: "Save changes" }).click();
+    await admin.getByText("Live on the site now.").waitFor();
+    const q = await (await admin.request.post(`${BASE}/api/checkout/quote`, { data: { templateId: "gulabi-bagh", plan: "pdf" } })).json();
+    if (q.regular !== 211) throw new Error(`price didn't change (${q.regular})`);
+    await admin.goto(`${BASE}/admin/features`);
+    await admin.getByRole("heading", { name: "Features" }).waitFor();
+    await admin.goto(`${BASE}/admin/templates`);
+    await admin.getByText("Gulabi Bagh").first().waitFor();
+    const reset = await admin.request.post(`${BASE}/api/admin/settings/reset`, { data: { section: "commerce" } });
+    if (!reset.ok()) throw new Error("reset failed");
+  }, admin);
 } finally {
   const ok = results.filter((r) => r.ok).length;
   console.log(`\n${ok} of ${results.length} steps passed`);

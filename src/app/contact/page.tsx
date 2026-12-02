@@ -5,6 +5,8 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { CONTACT, socialLinks, whatsappLink } from "@/lib/site/contact";
 import { ContactForm } from "./ContactForm";
+import { FEATURES } from "@/lib/settings/live";
+import { ensureSettings } from "@/lib/settings/store";
 
 export const metadata: Metadata = {
   title: "Contact us · Invite Studio",
@@ -12,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  ensureSettings();
   const social = socialLinks();
   const card = "flex items-start gap-4 rounded-3xl bg-white p-5 ring-1 ring-stone-900/5 transition hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-22px_rgba(60,30,10,0.45)]";
   return (
@@ -72,12 +75,14 @@ export default function ContactPage() {
               Quick answers are in our <Link href="/faq" className="font-medium text-[#7a1230] underline underline-offset-4">FAQ</Link>.
             </p>
           </div>
+          {FEATURES.contactForm && (
           <section aria-labelledby="form-title" className="flex flex-col gap-3">
             <h2 id="form-title" className="font-display text-3xl">
               Send us a message
             </h2>
             <ContactForm />
           </section>
+          )}
         </div>
       </main>
       <SiteFooter />

@@ -2,8 +2,9 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { paidCountsByTemplate } from "@/lib/commerce/orders";
 import { pricesFor } from "@/lib/commerce/prices";
-import { TEMPLATES } from "@/remotion/templates";
+import { listTemplates } from "@/lib/templates/registry";
 import { readJson } from "@/lib/growth/store";
+import { ensureSettings } from "@/lib/settings/store";
 
 /**
  * The template catalogue: light metadata for every design (no layouts), the
@@ -22,6 +23,7 @@ const PREMIUM_FROM = { video: 599, pdf: 249, website: 549, eventPack: 1199 } as 
 const posterOf = (id: string) => (existsSync(path.join(/* turbopackIgnore: true */ process.cwd(), "public/thumbs", `${id}.webp`)) ? `/thumbs/${id}.webp` : null);
 
 export function catalog(now = Date.now()): CatalogItem[] {
+  ensureSettings();
   const sales = paidCountsByTemplate(now - 60 * 86_400_000);
   const top = Object.entries(sales)
     .filter(([, n]) => n >= BESTSELLER_MIN)
@@ -29,7 +31,7 @@ export function catalog(now = Date.now()): CatalogItem[] {
     .slice(0, 3)
     .map(([id]) => id);
   const stats = readJson<Record<string, { likes: string[] }>>("template-stats.json", {});
-  return TEMPLATES.map((t) => {
+  return listTemplates().map((t) => {
     const prices = pricesFor(t.id);
     const badges: Badge[] = [];
     if (t.featured) badges.push("featured");

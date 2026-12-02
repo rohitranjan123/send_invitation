@@ -28,6 +28,7 @@ import {
 import { inr } from "@/lib/commerce/config";
 import { lowestPrice } from "@/lib/commerce/prices";
 import { DONE_FOR_YOU } from "@/lib/commerce/config";
+import { FEATURES } from "@/lib/settings/live";
 import { PriceTag, useClock } from "@/components/commerce/PriceTag";
 import { DoneForYouForm } from "@/components/service/DoneForYouForm";
 import { track } from "@/lib/growth/client";
@@ -205,7 +206,7 @@ export function StartFlow({ catalog: templates, preset = {}, onNavigate }: { cat
             <p className="text-stone-500">Free to try with your own names. Pay only when you download.</p>
           </div>
           <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2" role="list">
-            {KINDS.map(({ id, title, text, icon: Icon }) => (
+            {KINDS.filter((k) => (k.id === "website" ? FEATURES.websiteInvites : k.id === "custom" ? FEATURES.madeForYou : true)).map(({ id, title, text, icon: Icon }) => (
               <button
                 key={id}
                 role="listitem"
@@ -371,7 +372,7 @@ export function StartFlow({ catalog: templates, preset = {}, onNavigate }: { cat
                   ["pdf", "PDF card", FileText],
                   ["website", "Website", Globe],
                 ] as const
-              ).map(([id, label, Icon]) => (
+              ).filter(([id]) => id !== "website" || FEATURES.websiteInvites).map(([id, label, Icon]) => (
                 <button
                   key={id}
                   role="radio"

@@ -8,7 +8,8 @@ import type { Quote } from "@/lib/commerce/quote";
 import { saleEndsLabel } from "@/lib/commerce/sales";
 import { anonId } from "@/lib/growth/client";
 import { PriceTag } from "./PriceTag";
-import { storedCredit, storedRef } from "@/lib/commerce/refClient";
+import { FEATURES } from "@/lib/settings/live";
+import { readAttribution, storedCredit, storedRef } from "@/lib/commerce/refClient";
 import { MockPaySheet } from "./MockPaySheet";
 import { SignInForm } from "@/components/auth/SignInForm";
 import { fetchJsonOnce, forgetJson } from "@/lib/client/fetch-once";
@@ -128,7 +129,7 @@ export function CheckoutView({
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ templateId, plan, addons, draftId, ref: codes.ref, creditKey: codes.credit, code, anonId: codes.anon }) });
+      const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ templateId, plan, addons, draftId, ref: codes.ref, creditKey: codes.credit, code, anonId: codes.anon, attribution: readAttribution() }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Could not start payment");
       if (data.status === "paid") {
@@ -209,7 +210,7 @@ export function CheckoutView({
             </span>
           </label>
         )}
-        {plan !== "eventPack" ? (
+        {!FEATURES.mapQr ? null : plan !== "eventPack" ? (
           <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-sky-50 p-3 ring-1 ring-sky-200">
             <input type="checkbox" checked={mapBump} onChange={(e) => setMapBump(e.target.checked)} className="mt-1 size-4 accent-[#7a1230]" />
             <span className="text-sm">
@@ -224,6 +225,7 @@ export function CheckoutView({
         )}
       </div>
 
+      {(FEATURES.coupons || FEATURES.referrals) && (
       <form
         className="flex items-start gap-2"
         onSubmit={(e) => {
@@ -255,6 +257,7 @@ export function CheckoutView({
           Apply
         </Button>
       </form>
+      )}
 
       {q && (
         <dl className="flex flex-col gap-1 rounded-xl bg-stone-50 p-3 text-sm ring-1 ring-stone-200" aria-live="polite">

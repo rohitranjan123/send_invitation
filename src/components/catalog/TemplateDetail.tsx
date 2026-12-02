@@ -7,6 +7,7 @@ import { PriceTag } from "@/components/commerce/PriceTag";
 import { formatFor } from "./TemplateCard";
 import { openTemplatePreview } from "./TemplatePreview";
 import { useTemplateStats } from "./useTemplateStats";
+import { AddToCart } from "@/components/cart/CartButton";
 
 /** The top of a design's own page: poster, price per format, like, and preview. */
 export function TemplateDetail({ item }: { item: CatalogItem }) {
@@ -40,6 +41,7 @@ export function TemplateDetail({ item }: { item: CatalogItem }) {
                 <a href={`/editor/${item.id}?format=${x}`} className="inline-flex h-10 items-center rounded-full bg-gradient-to-br from-[#9b2335] to-[#6b1020] px-4 text-sm font-medium text-amber-50 hover:brightness-110">
                   Edit this
                 </a>
+                <AddToCart templateId={item.id} name={item.name} plan={x} className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm ring-1 ring-stone-900/15 hover:bg-stone-50" />
               </span>
             </li>
           ))}

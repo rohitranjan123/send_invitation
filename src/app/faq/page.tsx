@@ -4,7 +4,7 @@ import { MessageCircle } from "lucide-react";
 import { FaqList } from "@/components/site/FaqList";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { FAQ, faqJsonLd } from "@/lib/site/faq";
+import { faqGroups, faqJsonLd } from "@/lib/site/faq";
 import { whatsappLink } from "@/lib/site/contact";
 
 export const metadata: Metadata = {
@@ -30,10 +30,10 @@ export default function FaqPage() {
             </Link>
           </div>
         </header>
-        <FaqList groups={FAQ} />
+        <FaqList groups={faqGroups()} />
       </main>
       <SiteFooter />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(FAQ.flatMap((g) => g.items))) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faqGroups().flatMap((g) => g.items))) }} />
     </div>
   );
 }

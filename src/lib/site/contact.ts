@@ -19,7 +19,7 @@ export const CONTACT = {
     { name: "X (Twitter)", url: "" },
     { name: "LinkedIn", url: "" },
   ],
-} as const;
+};
 
 export const whatsappLink = (text = "Hi! I need help with an invitation.") => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
 export const socialLinks = () => CONTACT.social.filter((s) => s.url.startsWith("https://"));

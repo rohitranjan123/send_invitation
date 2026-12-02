@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { HostDashboard } from "@/components/invite/HostDashboard";
 import { getInvite } from "@/lib/invites/store";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 
 export const metadata: Metadata = { title: "Manage your invite · Invite Studio", robots: { index: false, follow: false } };
 

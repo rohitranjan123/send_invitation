@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { currentUser, signOut } from "@/server/session";
 import { publicUser, updateUser } from "@/lib/auth/store";
+import { isAdmin } from "@/lib/admin/auth";
 
 /** Who is signed in (null if nobody), with their saved photos. */
 export async function GET() {
   const user = await currentUser();
-  return Response.json({ user: user ? { ...publicUser(user), photos: user.photos } : null }, { headers: { "Cache-Control": "no-store" } });
+  return Response.json({ user: user ? { ...publicUser(user), photos: user.photos, admin: isAdmin(user) } : null }, { headers: { "Cache-Control": "no-store" } });
 }
 
 const patchSchema = z.object({

@@ -5,6 +5,7 @@ import type { AddonId, PlanId } from "@/lib/commerce/config";
 import { inr } from "@/lib/commerce/config";
 import { lowestPrice, shownPrice } from "@/lib/commerce/prices";
 import { saleEndsLabel } from "@/lib/commerce/sales";
+import { useSettingsReady } from "@/lib/settings/client";
 
 /** The current time, after mount (so server and browser markup match), refreshed every minute. */
 export function useClock(everyMs = 60_000) {
@@ -36,6 +37,7 @@ export function PriceTag({
   showEnds?: boolean;
 }) {
   const now = useClock();
+  useSettingsReady();
   if (now === null) return <span className="inline-block h-[1em] w-12 animate-pulse rounded bg-current/10 align-middle" aria-hidden />;
   const p = shownPrice(templateId, item, now);
   const big = size === "lg" ? "text-lg font-semibold" : "font-medium";
@@ -56,6 +58,7 @@ export function PriceTag({
 /** "₹349": the lowest price paid right now across designs (sales included). */
 export function FromPrice({ item, templateIds }: { item: PlanId; templateIds: string[] }) {
   const now = useClock();
+  useSettingsReady();
   if (now === null) return <span className="inline-block h-[1em] w-10 animate-pulse rounded bg-current/10 align-middle" aria-hidden />;
   return <span className="tabular-nums">{inr(lowestPrice(item, templateIds, now))}</span>;
 }

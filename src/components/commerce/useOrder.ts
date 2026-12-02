@@ -19,6 +19,17 @@ function readIds(): Record<string, string[]> {
   }
 }
 
+/** Remember a paid order in this browser (also used by the cart). */
+export function rememberOrderId(templateId: string, id: string) {
+  try {
+    const all = readIds();
+    all[templateId] = [...(all[templateId] ?? []).filter((x) => x !== id), id];
+    localStorage.setItem(KEY, JSON.stringify(all));
+  } catch {
+    // Private mode
+  }
+}
+
 /**
  * The paid orders for a design, remembered in this browser. A design can
  * have several (say a video, then a website added later); what they unlock
@@ -30,10 +41,14 @@ export function useOrder(templateId: string) {
 
   useEffect(() => {
     const ids = readIds()[templateId] ?? [];
-    if (!ids.length) return;
     let live = true;
-    Promise.all(ids.map((id) => fetchJsonOnce<OrderInfo>(`/api/orders/${id}`))).then((list) => {
-      if (live) setOrders(list.filter((o): o is OrderInfo => o?.status === "paid"));
+    // This browser's orders, plus the account's (bought on another device, or from the cart).
+    Promise.all([...ids.map((id) => fetchJsonOnce<OrderInfo>(`/api/orders/${id}`)), fetchJsonOnce<OrderInfo[]>(`/api/orders/mine?templateId=${encodeURIComponent(templateId)}`)]).then((res) => {
+      if (!live) return;
+      const mine = (res.pop() as OrderInfo[] | null) ?? [];
+      const list = [...(res as (OrderInfo | null)[]), ...mine].filter((o): o is OrderInfo => o?.status === "paid");
+      const seen = new Set<string>();
+      setOrders(list.filter((o) => (seen.has(o.id) ? false : (seen.add(o.id), true))));
     });
     return () => {
       live = false;

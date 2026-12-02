@@ -1,5 +1,5 @@
 import { resolveTemplateProps } from "@/lib/props/resolve";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 
 /** One design in full, for the preview window. */
 export async function GET(_req: Request, ctx: RouteCtx) {

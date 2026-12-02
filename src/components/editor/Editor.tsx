@@ -659,7 +659,7 @@ export function Editor({
                 : `${project.slides.length} slides, ${videoSeconds.toFixed(1)} seconds, in ${lang.name}${music ? `, with "${music.title}"` : ", no music"}.`}
             </DialogDescription>
           </DialogHeader>
-          <ExportPanel key={String(paid)} templateId={template.id} formats={template.formats} project={project} music={musicSettings} format={isSite ? "website" : isPdf ? "pdf" : "mp4"} orderState={orderState} draftId={serverDraftId} />
+          <ExportPanel key={String(paid)} templateId={template.id} template={template} formats={template.formats} project={project} music={musicSettings} format={isSite ? "website" : isPdf ? "pdf" : "mp4"} orderState={orderState} draftId={serverDraftId} />
         </DialogContent>
       </Dialog>
     </div>

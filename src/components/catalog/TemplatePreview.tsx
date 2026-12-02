@@ -7,10 +7,13 @@ import { Check, Copy, FileText, Film, Globe, Heart, Loader2, MessageCircle, Shar
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { PriceTag } from "@/components/commerce/PriceTag";
 import { FORMAT_LABEL, type Format } from "@/lib/catalog/shared";
-import { FREE_EDITS } from "@/lib/commerce/config";
+import { LIMITS } from "@/lib/commerce/config";
+import { FEATURES as SWITCHES } from "@/lib/settings/live";
 import { defaultProject } from "@/remotion/build";
 import type { Template } from "@/remotion/schema";
 import { useTemplateStats } from "./useTemplateStats";
+import { AddToCart } from "@/components/cart/CartButton";
+import { shareLink } from "@/lib/commerce/refClient";
 
 const VideoPreview = dynamic(() => import("@/components/start/StartPreview"), { ssr: false, loading: () => <div className="aspect-[9/16] w-full animate-pulse bg-stone-200" /> });
 const SlideThumb = dynamic(() => import("@/components/editor/SlideThumb"), { ssr: false, loading: () => <div className="aspect-[5/7] w-full animate-pulse bg-stone-200" /> });
@@ -24,8 +27,8 @@ export function openTemplatePreview(id: string, format: Format) {
 }
 
 const FEATURES: Record<Format, string[]> = {
-  video: ["Edit online and preview free", "HD and WhatsApp-size video", `${FREE_EDITS} rounds of changes after purchase`, "Music you can trim"],
-  pdf: ["Edit online and preview free", "Print-ready and image PDF", `${FREE_EDITS} rounds of changes after purchase`, "Share on WhatsApp or print"],
+  video: ["Edit online and preview free", "HD and WhatsApp-size video", `${LIMITS.freeEdits} rounds of changes after purchase`, "Music you can trim"],
+  pdf: ["Edit online and preview free", "Print-ready and image PDF", `${LIMITS.freeEdits} rounds of changes after purchase`, "Share on WhatsApp or print"],
   website: ["Opening doors, scroll effects, music", "RSVPs, maps and calendar", "Personal links for each guest", "Update details any time"],
 };
 
@@ -52,23 +55,26 @@ export function TemplatePreviewHost() {
 
   const s = open ? stats[open.id] : undefined;
   const pageUrl = open ? `${typeof window !== "undefined" ? window.location.origin : ""}/templates/${open.id}` : "";
+  // Shared links are tagged, so the dashboard shows which shares bring visitors and buyers.
+  const tagged = (source: string) => (open && typeof window !== "undefined" ? shareLink(pageUrl, source, "share", `template-${open.id}`) : pageUrl);
 
   const share = useCallback(async () => {
     if (!open || !template) return;
     const text = `${template.name}: an invitation design on Invite Studio`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: template.name, text, url: pageUrl });
+        await navigator.share({ title: template.name, text, url: tagged("native-share") });
         shared(open.id);
         return;
       }
     } catch {
       return; // cancelled
     }
-    await navigator.clipboard.writeText(pageUrl);
+    await navigator.clipboard.writeText(tagged("copy-link"));
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
     shared(open.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- tagged follows open
   }, [open, template, pageUrl, shared]);
 
   const project = template ? defaultProject(template, template.occasions[0]) : null;
@@ -114,7 +120,7 @@ export function TemplatePreviewHost() {
                   <p className="text-xs font-semibold tracking-[0.2em] text-[#9b2335] uppercase">{FORMAT_LABEL[f]} invitation</p>
                   <h2 className="font-display text-4xl text-stone-900">{template.name}</h2>
                 </div>
-                <div className="flex gap-2">
+                <div className={`flex gap-2 ${SWITCHES.likes ? "" : "hidden"}`}>
                   <button
                     onClick={() => like(open.id)}
                     aria-pressed={!!s?.liked}
@@ -164,13 +170,14 @@ export function TemplatePreviewHost() {
                 >
                   Edit this template
                 </Link>
-                <Link href={`/templates/${template.id}`} className="inline-flex h-12 items-center justify-center rounded-full bg-white px-5 font-medium text-stone-800 ring-1 ring-stone-900/15 hover:bg-stone-50">
+<AddToCart templateId={template.id} name={template.name} plan={f} className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-5 font-medium text-stone-800 ring-1 ring-stone-900/15 hover:bg-stone-50" />
+                <Link href={`/templates/${template.id}`} className="inline-flex h-12 items-center justify-center rounded-full px-3 font-medium text-stone-600 underline-offset-4 hover:underline">
                   View details
                 </Link>
               </div>
               <div className="flex flex-wrap gap-2 text-sm">
                 <a
-                  href={`https://wa.me/?text=${encodeURIComponent(`Look at this invitation design: ${template.name} ${pageUrl}`)}`}
+                  href={`https://wa.me/?text=${encodeURIComponent(`Look at this invitation design: ${template.name} ${tagged("whatsapp")}`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => shared(open.id)}
@@ -180,7 +187,7 @@ export function TemplatePreviewHost() {
                 </a>
                 <button
                   onClick={async () => {
-                    await navigator.clipboard.writeText(pageUrl);
+                    await navigator.clipboard.writeText(tagged("copy-link"));
                     setCopied(true);
                     setTimeout(() => setCopied(false), 1500);
                     shared(open.id);

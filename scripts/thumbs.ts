@@ -12,7 +12,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright-core";
 import sharp from "sharp";
-import { TEMPLATES } from "../src/remotion/templates";
+import { listTemplates } from "../src/lib/templates/registry";
+const TEMPLATES = listTemplates();
 
 const ROOT = path.resolve(__dirname, "..");
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";

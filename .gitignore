@@ -89,3 +89,8 @@ next-env.d.ts
 /data/otps.json
 /data/dev-inbox.json
 !/public/props/svg/traced/
+
+# Everything the running app writes to data/ is customer, test or settings
+# data and stays out of git. Only the prop review decisions are shared.
+/data/*
+!/data/props-review.json

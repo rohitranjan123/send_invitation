@@ -140,3 +140,8 @@ export function endSession(token: string | undefined) {
 
 /** What the browser may see about a user. */
 export const publicUser = (u: User) => ({ id: u.id, name: u.name, email: u.email, phone: u.phone, hasPassword: !!u.passwordHash });
+
+/** Every account, newest first (control panel). */
+export function allUsers(): User[] {
+  return [...users()].sort((a, b) => b.createdAt - a.createdAt);
+}

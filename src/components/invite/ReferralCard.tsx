@@ -9,7 +9,7 @@ export type ReferralInfo = { code: string; creditKey: string; friends: number; b
 
 /** The family's referral link and the credit they have earned. */
 export function ReferralCard({ r, origin }: { r: ReferralInfo; origin: string }) {
-  const link = `${origin}/?start=1&ref=${r.code}`;
+  const link = `${origin}/?start=1&ref=${r.code}&utm_source=referral&utm_medium=share`;
   const [copied, setCopied] = useState(false);
   const text = `We made our invitation with Invite Studio. If you're planning something, you get ₹${r.friendDiscount} off with our link: ${link}`;
 

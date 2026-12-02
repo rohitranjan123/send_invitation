@@ -6,6 +6,8 @@ import { activeSale, saleEndsLabel, type Sale } from "@/lib/commerce/sales";
 import { anonId } from "@/lib/growth/client";
 import { ROTATION } from "@/lib/commerce/sales";
 import { openStart } from "@/components/start/StartModal";
+import { CONTENT, FEATURES } from "@/lib/settings/live";
+import { useSettingsReady } from "@/lib/settings/client";
 
 const DISMISS = "offer-bar-dismissed";
 const two = (n: number) => String(n).padStart(2, "0");
@@ -41,10 +43,11 @@ export function OfferBar() {
     return () => clearInterval(t);
   }, []);
 
-  if (hidden || now === null) return null;
-  const left = welcome ? welcome.expiresAt - now : 0;
+  useSettingsReady();
+  if (hidden || now === null || !FEATURES.offerBar) return null;
+  const left = welcome && FEATURES.welcomeOffer ? welcome.expiresAt - now : 0;
   const sale = bestSale(now);
-  if (left <= 0 && !sale) return null;
+  if (left <= 0 && !sale && !CONTENT.announcement) return null;
 
   let content: React.ReactNode;
   if (left > 0 && welcome) {
@@ -61,6 +64,8 @@ export function OfferBar() {
         </span>
       </>
     );
+  } else if (!sale) {
+    content = <span className="font-semibold">{CONTENT.announcement}</span>;
   } else {
     content = (
       <span>
@@ -71,7 +76,7 @@ export function OfferBar() {
 
   return (
     <div className="relative bg-gradient-to-r from-[#6b1020] via-[#8f1d33] to-[#6b1020] text-amber-50">
-      <button onClick={() => openStart()} className="mx-auto flex min-h-10 max-w-7xl flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-12 py-2 text-center text-sm hover:underline">
+      <button onClick={() => (CONTENT.announcementLink && left <= 0 && !sale ? window.location.assign(CONTENT.announcementLink) : openStart())} className="mx-auto flex min-h-10 max-w-7xl flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-12 py-2 text-center text-sm hover:underline">
         <Gift className="size-4 shrink-0 text-amber-300" aria-hidden />
         {content}
       </button>

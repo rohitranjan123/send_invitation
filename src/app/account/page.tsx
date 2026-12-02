@@ -9,7 +9,7 @@ import { currentUser } from "@/lib/auth/session";
 import { inr, PLANS } from "@/lib/commerce/config";
 import { ordersForUser } from "@/lib/commerce/orders";
 import { invitesForUser } from "@/lib/invites/store";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 import { AccountDetails } from "./AccountDetails";
 import { headers } from "next/headers";
 import { ReferralCard } from "@/components/invite/ReferralCard";

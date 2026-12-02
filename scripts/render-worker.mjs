@@ -11,7 +11,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { runAutomation } from "./automation.mjs";
-import { renderInvitation, renderPdf, renderVectorPdf, ROOT } from "./render-lib.mjs";
+import { renderInvitation, renderPdf, renderPoster, renderVectorPdf, ROOT } from "./render-lib.mjs";
 
 const DIR = path.join(ROOT, ".renders");
 const QUEUE = path.join(DIR, "queue");
@@ -49,8 +49,9 @@ async function loop() {
     // Report straight away, so the job is never invisible between queue and first progress
     writeStatus(id, { stage: "preparing", progress: 0, templateId: props.template.id, format });
 
-    const outPath = path.join(DIR, `${id}.${format === "mp4" ? "mp4" : "pdf"}`);
-    const render = format === "pdf" ? renderPdf : format === "pdf-vector" ? renderVectorPdf : renderInvitation;
+    // Posters (catalogue images) go straight to public/thumbs; exports stay in .renders.
+    const outPath = format === "poster" ? path.join(ROOT, "public/thumbs", `${props.template.id}.webp`) : path.join(DIR, `${id}.${format === "mp4" ? "mp4" : "pdf"}`);
+    const render = format === "poster" ? renderPoster : format === "pdf" ? renderPdf : format === "pdf-vector" ? renderVectorPdf : renderInvitation;
     console.log(`[worker] rendering ${id}`);
     let last = 0;
     try {

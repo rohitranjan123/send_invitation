@@ -13,6 +13,6 @@ export async function POST(request: Request) {
   if (!parsed.success) return Response.json({ error: "Invalid request" }, { status: 400 });
   const user = await currentUser();
   const w = welcomeWindow(parsed.data.anonId);
-  const eligible = !!w?.active && isFirstOrder(user?.id);
+  const eligible = WELCOME.pct > 0 && !!w?.active && isFirstOrder(user?.id);
   return Response.json({ eligible, expiresAt: w?.expiresAt ?? null, pct: WELCOME.pct }, { headers: { "Cache-Control": "no-store" } });
 }

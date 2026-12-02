@@ -2,7 +2,7 @@ import { z } from "zod";
 import { saveDraft } from "@/lib/growth/store";
 import { musicSchema } from "@/remotion/schema";
 import { projectSchema } from "@/remotion/slides";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 
 const bodySchema = z.object({
   id: z.string().optional(),

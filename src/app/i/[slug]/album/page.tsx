@@ -6,7 +6,7 @@ import { AlbumView } from "@/components/invite/AlbumView";
 import { inviteDetails } from "@/lib/invites/details";
 import { getInvite } from "@/lib/invites/store";
 import { projectSchema } from "@/remotion/slides";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 
 type Props = PageProps<"/i/[slug]/album">;
 

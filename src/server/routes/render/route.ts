@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { checkVersion, getOrder, orderUnlocks } from "@/lib/commerce/orders";
 import { resolveTemplateProps } from "@/lib/props/resolve";
 import { enqueueRender, workerIsRunning } from "@/lib/render/jobs";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 
 const bodySchema = z.object({
   templateId: z.string(),

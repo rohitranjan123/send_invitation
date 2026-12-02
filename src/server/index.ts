@@ -17,6 +17,8 @@ import helmet from "@fastify/helmet";
 import rateLimit from "@fastify/rate-limit";
 import Fastify, { LogController, type FastifyReply, type FastifyRequest } from "fastify";
 import { parseCookies, requestContext } from "./context";
+import { ensureSettings } from "@/lib/settings/store";
+import { adminFromCookieHeader } from "@/lib/admin/auth";
 
 const PORT = Number(process.env.API_PORT ?? 4000);
 const HOST = process.env.API_HOST ?? "127.0.0.1";
@@ -142,6 +144,15 @@ export async function buildServer() {
       console.error(`✗ ${req.method} ${req.url.split("?")[0]}\n`, error);
     });
   }
+
+  // Control-panel settings: re-read when the file changes, before any route uses prices or content.
+  app.addHook("onRequest", async (req, reply) => {
+    ensureSettings();
+    // The control panel's API is for admins only.
+    if (req.url.startsWith("/api/admin/") && !adminFromCookieHeader(req.headers.cookie)) {
+      return reply.code(403).send({ error: "Admins only. Sign in with an admin account." });
+    }
+  });
 
   app.get("/api/health", async () => ({ ok: true, uptime: Math.round(process.uptime()) }));
 

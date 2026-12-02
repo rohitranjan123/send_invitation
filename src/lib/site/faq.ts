@@ -1,4 +1,4 @@
-import { ADDONS, DONE_FOR_YOU, FREE_EDITS, PLANS, REFERRAL, WELCOME, MAX_SALE } from "@/lib/commerce/config";
+import { ADDONS, DONE_FOR_YOU, LIMITS, PLANS, REFERRAL, WELCOME, MAX_SALE } from "@/lib/commerce/config";
 import { CONTACT } from "./contact";
 
 /**
@@ -11,6 +11,12 @@ export type FaqGroup = { id: string; title: string; items: Faq[] };
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 
+/**
+ * Answers can use {tokens} that are filled in from the current settings when
+ * shown, so changing a price in the control panel updates the answers too:
+ * {mapQrPrice} {maxSale} {welcomePct} {welcomeHours} {friendDiscount} {referrerCredit}
+ * {freeEdits} {dfyPrice} {dfyDays} {dfyRevisions} {whatsappHours} {phone} {email} {callHours}
+ */
 export const FAQ: FaqGroup[] = [
   {
     id: "start",
@@ -47,7 +53,7 @@ export const FAQ: FaqGroup[] = [
       { q: "Can I add more functions, like haldi, mehendi and sangeet?", a: "Yes. Add a slide for each function with its own date, time, venue and note. The Event pack is the best value when you have several functions: the video and website invite of a design together, with the map QR." },
       {
         q: "What is the Map location and QR code add-on?",
-        a: `For ${"₹"}${ADDONS.mapQr.price} (included in the Event pack), every function in your video and PDF shows a QR code that opens Google Maps directions to the venue, the website invite shows it too, and you get print-ready QR images for cards, standees or the venue gate. Paste your venue's Google Maps link in the event slide, or we search for the venue and address you typed.`,
+        a: `For {mapQrPrice} (included in the Event pack), every function in your video and PDF shows a QR code that opens Google Maps directions to the venue, the website invite shows it too, and you get print-ready QR images for cards, standees or the venue gate. Paste your venue's Google Maps link in the event slide, or we search for the venue and address you typed.`,
       },
     ],
   },
@@ -70,9 +76,9 @@ export const FAQ: FaqGroup[] = [
         a: "Each design has its own price, shown on the design and at checkout, with separate prices for video, PDF card, website invite and the Event pack. Prices include GST. Editing and watermarked previews are free.",
         top: true,
       },
-      { q: "How do sales work?", a: `We run real, time-limited sales: seasonal sales, weekend sales and a Design of the week. During a sale the regular price is shown struck through and you pay the lower price, up to ${pct(MAX_SALE)} off. Every sale shows when it ends, and the regular price applies again afterwards.` },
-      { q: "Is there an offer on my first invite?", a: `Yes. New visitors get ${pct(WELCOME.pct)} off their first purchase for ${WELCOME.hours} hours from their first visit; the banner at the top shows the time left. It's applied automatically at checkout.` },
-      { q: "How do coupon and referral codes work?", a: `Enter a coupon or a friend's referral code at checkout. One code applies per order, and if you qualify for more than one offer, we automatically apply the biggest. A friend's referral code takes ₹${REFERRAL.friendDiscount} off, and when someone buys with your code you earn ₹${REFERRAL.referrerCredit} credit for your next purchase. Your code is in My account.` },
+      { q: "How do sales work?", a: `We run real, time-limited sales: seasonal sales, weekend sales and a Design of the week. During a sale the regular price is shown struck through and you pay the lower price, up to {maxSale} off. Every sale shows when it ends, and the regular price applies again afterwards.` },
+      { q: "Is there an offer on my first invite?", a: `Yes. New visitors get {welcomePct} off their first purchase for {welcomeHours} hours from their first visit; the banner at the top shows the time left. It's applied automatically at checkout.` },
+      { q: "How do coupon and referral codes work?", a: `Enter a coupon or a friend's referral code at checkout. One code applies per order, and if you qualify for more than one offer, we automatically apply the biggest. A friend's referral code takes {friendDiscount} off, and when someone buys with your code you earn {referrerCredit} credit for your next purchase. Your code is in My account.` },
       { q: "How can I pay?", a: "UPI, debit and credit cards, netbanking and wallets, through our payment partner Razorpay. We never see or store your card or bank details." },
       { q: "Will I get a receipt?", a: "Yes. A receipt is sent to your WhatsApp or email straight after payment, and every purchase is listed in My account." },
     ],
@@ -83,7 +89,7 @@ export const FAQ: FaqGroup[] = [
     items: [
       {
         q: "Can I make changes after I pay?",
-        a: `Yes. Every purchase includes ${FREE_EDITS} rounds of changes: change names, dates, text, photos or slides and download a new version, up to ${FREE_EDITS} times. Downloading a version you already made is always free, and changing only the music or file type doesn't count. We ask you to confirm before a change is used.`,
+        a: `Yes. Every purchase includes {freeEdits} rounds of changes: change names, dates, text, photos or slides and download a new version, up to {freeEdits} times. Downloading a version you already made is always free, and changing only the music or file type doesn't count. We ask you to confirm before a change is used.`,
         top: true,
       },
       { q: "Can I update the venue or time on my website invite?", a: "Yes, any time. Guests see the change straight away, and you can post an announcement at the top of the page (for example, a change of time)." },
@@ -107,7 +113,7 @@ export const FAQ: FaqGroup[] = [
     id: "custom",
     title: "Made for you",
     items: [
-      { q: "Can your team make the invite for me?", a: `Yes. Send us the details and photos and a designer makes it in your language for ₹${DONE_FOR_YOU.price.toLocaleString("en-IN")} including GST. The first draft arrives in ${DONE_FOR_YOU.firstDraftDays} days, with ${DONE_FOR_YOU.revisions} rounds of changes. You pay after we confirm the details.` },
+      { q: "Can your team make the invite for me?", a: `Yes. Send us the details and photos and a designer makes it in your language for {dfyPrice} including GST. The first draft arrives in {dfyDays} days, with {dfyRevisions} rounds of changes. You pay after we confirm the details.` },
     ],
   },
   {
@@ -118,14 +124,39 @@ export const FAQ: FaqGroup[] = [
       { q: "Why do you need my number or email?", a: "To sign you in with a one-time code and to send messages about your own invite, such as your receipt and new RSVPs. We don't send marketing without your permission." },
       {
         q: "How do I contact you?",
-        a: `WhatsApp us ${CONTACT.whatsappHours} on ${CONTACT.phone}, email ${CONTACT.email}, or use the form on our Contact page. Calls are answered ${CONTACT.callHours}.`,
+        a: `WhatsApp us {whatsappHours} on {phone}, email {email}, or use the form on our Contact page. Calls are answered {callHours}.`,
         top: true,
       },
     ],
   },
 ];
 
-export const topFaqs = () => FAQ.flatMap((g) => g.items).filter((f) => f.top);
+/** Fill in the {tokens} from the current settings. */
+export function faqText(text: string) {
+  const inrs = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+  const values: Record<string, string> = {
+    mapQrPrice: inrs(ADDONS.mapQr.price),
+    maxSale: pct(MAX_SALE),
+    welcomePct: pct(WELCOME.pct),
+    welcomeHours: String(WELCOME.hours),
+    friendDiscount: inrs(REFERRAL.friendDiscount),
+    referrerCredit: inrs(REFERRAL.referrerCredit),
+    freeEdits: String(LIMITS.freeEdits),
+    dfyPrice: inrs(DONE_FOR_YOU.price),
+    dfyDays: String(DONE_FOR_YOU.firstDraftDays),
+    dfyRevisions: String(DONE_FOR_YOU.revisions),
+    whatsappHours: CONTACT.whatsappHours,
+    phone: CONTACT.phone,
+    email: CONTACT.email,
+    callHours: CONTACT.callHours,
+  };
+  return text.replace(/\{(\w+)\}/g, (m, k) => values[k] ?? m);
+}
+
+/** The FAQ as shown: tokens filled in. */
+export const faqGroups = (): FaqGroup[] => FAQ.map((g) => ({ ...g, items: g.items.map((f) => ({ ...f, q: faqText(f.q), a: faqText(f.a) })) }));
+
+export const topFaqs = () => faqGroups().flatMap((g) => g.items).filter((f) => f.top);
 
 /** FAQPage structured data for search engines. */
 export function faqJsonLd(items: Faq[]) {

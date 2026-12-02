@@ -1,6 +1,6 @@
 import { catalog } from "@/lib/catalog/catalog";
 import { resolveTemplateProps } from "@/lib/props/resolve";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 
 const cache = new Map<string, unknown>();
 const full = (id: string) => {

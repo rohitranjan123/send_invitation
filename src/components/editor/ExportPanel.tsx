@@ -12,6 +12,7 @@ import { Progress } from "@/components/ui/progress";
 import { track } from "@/lib/growth/client";
 import type { MusicSettings } from "@/remotion/schema";
 import type { Project } from "@/remotion/slides";
+import type { Template } from "@/remotion/schema";
 
 type Status = {
   stage: string;
@@ -38,6 +39,7 @@ const STAGE_LABEL: Record<string, string> = {
  */
 export function ExportPanel({
   templateId,
+  template,
   formats,
   project,
   music,
@@ -46,6 +48,7 @@ export function ExportPanel({
   draftId,
 }: {
   templateId: string;
+  template: Template;
   /** What the design comes as. */
   formats?: ("video" | "pdf" | "website")[];
   project: Project;
@@ -170,7 +173,7 @@ export function ExportPanel({
         <p className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-200">
           <CheckCircle2 className="size-4 shrink-0" aria-hidden /> Paid. Publish your website invite, and update it whenever plans change.
         </p>
-        {orderState.unlocks("mapQr") && <MapQrDownloads templateId={templateId} project={project} />}
+        {orderState.unlocks("mapQr") && <MapQrDownloads template={template} project={project} />}
         {order && <PublishLive templateId={templateId} orderId={order.id} orderIds={orderState.orders.map((o) => o.id)} project={project} music={music} />}
       </div>
     );
@@ -315,7 +318,7 @@ export function ExportPanel({
         </section>
       )}
 
-      {unlocked && orderState.unlocks("mapQr") && <MapQrDownloads templateId={templateId} project={project} />}
+      {unlocked && orderState.unlocks("mapQr") && <MapQrDownloads template={template} project={project} />}
 
       {status?.stage === "done" && unlocked && order && <ReviewPrompt orderId={order.id} occasion={project.occasion} />}
     </div>

@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import { MessageCircle, X } from "lucide-react";
-import { BRAND, DONE_FOR_YOU_PRICE, inr, WHATSAPP_NUMBER } from "@/lib/commerce/config";
+import { BRAND, DONE_FOR_YOU, inr } from "@/lib/commerce/config";
+import { FEATURES } from "@/lib/settings/live";
+import { useSettingsReady } from "@/lib/settings/client";
+import { CONTACT } from "@/lib/site/contact";
 
 const TOPICS = [
   { label: "Help me choose a design", text: "Hi! Can you help me choose an invitation design?" },
-  { label: `Make it for me (${inr(DONE_FOR_YOU_PRICE)})`, text: "Hi! I'd like your team to make my invitation for me." },
+  { label: `Make it for me (${inr(DONE_FOR_YOU.price)})`, text: "Hi! I'd like your team to make my invitation for me." },
   { label: "Question about payment or download", text: "Hi! I have a question about my payment or download." },
 ];
 
@@ -16,9 +19,11 @@ const TOPICS = [
  */
 export function WhatsAppHelp({ context }: { context?: string }) {
   const [open, setOpen] = useState(false);
-  const configured = WHATSAPP_NUMBER.length > 6;
+  useSettingsReady();
+  const configured = CONTACT.whatsapp.length > 6;
+  if (!FEATURES.whatsappHelp) return null;
   if (!configured && process.env.NODE_ENV === "production") return null;
-  const link = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(context ? `${text} (${context})` : text)}`;
+  const link = (text: string) => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(context ? `${text} (${context})` : text)}`;
 
   return (
     <div className="fixed right-4 bottom-4 z-50 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">

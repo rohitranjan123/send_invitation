@@ -2,7 +2,7 @@ import { z } from "zod";
 import { ADDONS, PLANS, type AddonId, type PlanId } from "@/lib/commerce/config";
 import { isFirstOrder } from "@/lib/commerce/orders";
 import { priceQuote } from "@/lib/commerce/quote";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 import { currentUser } from "@/server/session";
 
 const bodySchema = z.object({

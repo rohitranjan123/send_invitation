@@ -11,7 +11,7 @@ import type { InvitationProps } from "@/remotion/schema";
  * Swappable for Redis/BullMQ later without touching the API routes.
  */
 
-export type ExportFormat = "mp4" | "pdf" | "pdf-vector";
+export type ExportFormat = "mp4" | "pdf" | "pdf-vector" | "poster";
 
 export type RenderStage = "queued" | "bundling" | "downloading-browser" | "preparing" | "rendering" | "done" | "error";
 

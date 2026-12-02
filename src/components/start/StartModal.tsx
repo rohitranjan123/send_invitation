@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { OCCASION_IDS, type OccasionId } from "@/remotion/occasions";
 import { LANGUAGE_CODES, type LanguageCode } from "@/remotion/i18n";
 import type { CatalogItem } from "@/lib/catalog/shared";
+import { FEATURES } from "@/lib/settings/live";
 import type { StartPreset } from "./StartFlow";
 
 const StartFlow = dynamic(() => import("./StartFlow").then((m) => m.StartFlow), { ssr: false, loading: () => <Loading /> });
@@ -91,7 +92,7 @@ export function StartModal() {
 
   // The occasional nudge for readers.
   useEffect(() => {
-    if (!NUDGE_PAGES.includes(pathname)) return;
+    if (!NUDGE_PAGES.includes(pathname) || !FEATURES.scrollNudge) return;
     let last = 0;
     try {
       last = Number(localStorage.getItem(NUDGE_KEY) ?? 0);

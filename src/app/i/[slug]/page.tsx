@@ -11,7 +11,7 @@ import { getOrder, orderUnlocks } from "@/lib/commerce/orders";
 import { resolveTemplateProps } from "@/lib/props/resolve";
 import type { MusicSettings } from "@/remotion/schema";
 import { projectSchema } from "@/remotion/slides";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 
 type Props = PageProps<"/i/[slug]">;
 

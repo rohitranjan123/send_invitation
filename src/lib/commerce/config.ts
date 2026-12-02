@@ -61,7 +61,11 @@ export const PLANS: Record<PlanId, Plan> = {
   },
 };
 
-export const ADDONS = {
+export type AddonId = "matchingPdf" | "mapQr";
+export type Addon = { id: AddonId; name: string; price: number; blurb: string };
+
+/** Add-ons. Like every value in this file, the control panel can change these (src/lib/settings). */
+export const ADDONS: Record<AddonId, Addon> = {
   matchingPdf: { id: "matchingPdf", name: "Matching PDF card", price: 149, blurb: "The same design as a PDF, for printing or WhatsApp" },
   mapQr: {
     id: "mapQr",
@@ -69,26 +73,24 @@ export const ADDONS = {
     price: 99,
     blurb: "A scannable QR code on every function, opening Google Maps directions to the venue, plus print-ready QR images",
   },
-} as const;
-export type AddonId = keyof typeof ADDONS;
+};
 
 /**
  * Rounds of changes included after purchase. The version first downloaded is
  * free; each new version after that (different names, dates, text, photos,
  * slides) uses one edit. Downloading a version again never does.
  */
-export const FREE_EDITS = 3;
+export const LIMITS = { freeEdits: 3 };
 
-export const DONE_FOR_YOU_PRICE = 2499;
 /** What the made-for-you service promises (placeholders until confirmed). */
-export const DONE_FOR_YOU = { price: DONE_FOR_YOU_PRICE, firstDraftDays: 2, revisions: 2 } as const;
+export const DONE_FOR_YOU = { price: 2499, firstDraftDays: 2, revisions: 2 };
 
 /**
  * Referrals: a family's link gives friends money off, and the family earns
  * credit for each friend who buys. Amounts in rupees (placeholders until
  * confirmed). Credit never expires and has no cash value.
  */
-export const REFERRAL = { friendDiscount: 100, referrerCredit: 100 } as const;
+export const REFERRAL = { friendDiscount: 100, referrerCredit: 100 };
 
 export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
@@ -103,4 +105,4 @@ export function unlocksOf(plan: PlanId, addons: AddonId[]): Unlock[] {
 /** Discounts never go deeper than this off the regular price (sales). */
 export const MAX_SALE = 0.3;
 /** First-visit offer: this much off a first purchase, for this long after the first visit. */
-export const WELCOME = { pct: 0.1, hours: 48 } as const;
+export const WELCOME = { pct: 0.1, hours: 48 };

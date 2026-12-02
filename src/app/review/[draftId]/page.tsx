@@ -7,7 +7,7 @@ import { getDraft } from "@/lib/growth/store";
 import { inviteDetails } from "@/lib/invites/details";
 import { resolveTemplateProps } from "@/lib/props/resolve";
 import { projectSchema } from "@/remotion/slides";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 
 export const metadata: Metadata = { title: "Review the invite · Invite Studio", robots: { index: false, follow: false } };
 

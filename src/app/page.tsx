@@ -15,7 +15,7 @@ import { FeaturedTemplates } from "@/components/home/FeaturedTemplates";
 import { FromPrice } from "@/components/commerce/PriceTag";
 import { resolveTemplateProps } from "@/lib/props/resolve";
 import { OCCASIONS, type OccasionId } from "@/remotion/occasions";
-import { TEMPLATES } from "@/remotion/templates";
+import { listTemplates } from "@/lib/templates/registry";
 
 /** One tap from the home page straight to "whose is it?" for the most common occasions. */
 const QUICK_OCCASIONS: OccasionId[] = ["wedding", "engagement", "birthday", "housewarming", "religious", "baby"];
@@ -30,8 +30,8 @@ const FEATURES = [
 
 export default function Home() {
   // Only the three designs in the hero are sent in full; the rest of the page uses posters.
-  const templates = TEMPLATES;
-  const hero = TEMPLATES.filter((t) => t.formats.includes("video"))
+  const templates = listTemplates();
+  const hero = listTemplates().filter((t) => t.formats.includes("video"))
     .slice(0, 3)
     .map((t) => resolveTemplateProps(t));
   return (

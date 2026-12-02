@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { resolveTemplateProps } from "@/lib/props/resolve";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 import { Poster } from "./Poster";
 
 /** One design's poster at full size, for `npm run thumbs` to photograph. Development only. */

@@ -6,7 +6,7 @@ import { inviteDetails } from "@/lib/invites/details";
 import { checkKey, createInvite, getInvite, saveInvite } from "@/lib/invites/store";
 import { musicSchema } from "@/remotion/schema";
 import { projectSchema } from "@/remotion/slides";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 
 const bodySchema = z.object({
   orderId: z.string(),

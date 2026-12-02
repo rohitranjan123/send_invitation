@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { AccountButton } from "@/components/auth/AccountButton";
 import { StartButton } from "@/components/start/StartModal";
 import { OfferBar } from "./OfferBar";
+import { CartButton } from "@/components/cart/CartButton";
 
 /** Top bar shared by the marketing pages. */
 export function SiteHeader({ cta = true }: { cta?: boolean }) {
@@ -49,6 +50,7 @@ export function SiteHeader({ cta = true }: { cta?: boolean }) {
         <div
           className={`flex items-center gap-3 ${cta ? "" : "ml-auto sm:ml-0"}`}
         >
+          <CartButton />
           <AccountButton />
           {cta && (
             <StartButton

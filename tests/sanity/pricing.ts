@@ -5,11 +5,13 @@
  */
 import assert from "node:assert/strict";
 import { ADDONS, MAX_SALE, PLANS, type PlanId } from "../../src/lib/commerce/config";
-import { couponDiscount, findCoupon } from "../../src/lib/commerce/coupons";
+import { findCoupon } from "../../src/lib/commerce/coupons";
+import { couponDiscount } from "../../src/lib/commerce/coupon-usage";
 import { pricesFor, shownPrice } from "../../src/lib/commerce/prices";
 import { priceQuote } from "../../src/lib/commerce/quote";
 import { activeSale, ROTATION } from "../../src/lib/commerce/sales";
-import { TEMPLATES } from "../../src/remotion/templates";
+import { listTemplates } from "../../src/lib/templates/registry";
+const TEMPLATES = listTemplates({ all: true });
 import { catalog, filterCatalog } from "../../src/lib/catalog/catalog";
 import { slideTypesOf } from "../../src/remotion/schema";
 import { existsSync } from "node:fs";

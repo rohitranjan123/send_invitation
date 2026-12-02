@@ -3,7 +3,7 @@ import { inviteDetails } from "@/lib/invites/details";
 import { cancelReminder, getReminder, REMINDER_CONSENT, saveReminder } from "@/lib/invites/reminders";
 import { checkKey, getInvite } from "@/lib/invites/store";
 import { projectSchema } from "@/remotion/slides";
-import { getTemplate } from "@/remotion/templates";
+import { getTemplate } from "@/lib/templates/registry";
 
 const bodySchema = z
   .object({

@@ -178,3 +178,23 @@ export async function renderVectorPdf(inputProps, outPath, onProgress) {
   }
   onProgress({ stage: "done", progress: 1 });
 }
+
+/**
+ * A catalogue poster: one still of the design (video: the first slide given,
+ * PDF: the cover), 600 px wide, as WebP for the templates page.
+ */
+export async function renderPoster(inputProps, outPath, onProgress) {
+  const { renderStill } = await import("@remotion/renderer");
+  const { default: sharp } = await import("sharp");
+  const { mkdirSync, unlinkSync } = await import("node:fs");
+  const serveUrl = await ensureBundle(onProgress);
+  onProgress({ stage: "rendering", progress: 0.2 });
+  const props = { ...inputProps, music: null, watermark: false };
+  const composition = await selectComposition({ serveUrl, id: "Invitation", inputProps: props, logLevel });
+  const tmp = `${outPath}.tmp.jpg`;
+  mkdirSync(path.dirname(outPath), { recursive: true });
+  await renderStill({ composition, serveUrl, inputProps: props, output: tmp, frame: Math.round(composition.durationInFrames * 0.82), imageFormat: "jpeg", jpegQuality: 90, logLevel });
+  await sharp(tmp).resize({ width: 600 }).webp({ quality: 82 }).toFile(outPath);
+  unlinkSync(tmp);
+  onProgress({ stage: "done", progress: 1 });
+}
