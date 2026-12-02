@@ -91,6 +91,8 @@ export async function POST(request: Request) {
       project,
       music,
       watermark: !clean,
+      // Map QR: in paid files only with the add-on (or Event pack); free previews show it, labelled as an add-on.
+      mapQr: clean ? (orderUnlocks(order, template.id, "mapQr") ? "on" : null) : "preview",
     },
     parsed.data.format,
   );

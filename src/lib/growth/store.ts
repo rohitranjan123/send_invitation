@@ -34,7 +34,7 @@ export function shortId(len = 10) {
 export type Draft = {
   id: string;
   templateId: string;
-  format: "video" | "pdf";
+  format: "video" | "pdf" | "website";
   project: unknown;
   music: unknown;
   createdAt: number;

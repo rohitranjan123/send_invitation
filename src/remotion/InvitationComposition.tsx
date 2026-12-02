@@ -1,11 +1,13 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, Easing, interpolate, Sequence, useCurrentFrame, useVideoConfig } from "remotion";
-import { buildScenes } from "./build";
+import { buildScenes, slideValues } from "./build";
 import { TypographyContext } from "./context";
 import { ensureFonts } from "./fonts";
 import { Music } from "./Music";
 import { GuestGreeting } from "./GuestGreeting";
 import { UserPhotoLayer } from "./UserPhotoLayer";
+import { QrCode } from "./QrCode";
+import { directionsUrl } from "./maps";
 import { Watermark } from "./Watermark";
 import {
   BackgroundLayerView,
@@ -89,12 +91,61 @@ const SceneView: React.FC<{ scene: Scene; fadeIn: number; fadeOut: number }> = (
   );
 };
 
-export const InvitationComposition: React.FC<InvitationProps> = ({ template, project, music, watermark, guestName }) => {
+/** "Scan for directions": the map QR add-on, on a function's slide. */
+const MapQrCard: React.FC<{ url: string; preview: boolean }> = ({ url, preview }) => {
+  const frame = useCurrentFrame();
+  const { width } = useVideoConfig();
+  const size = Math.round(width * 0.17);
+  const opacity = interpolate(frame, [20, 40], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.quad) });
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <div
+        style={{
+          position: "absolute",
+          right: width * 0.05,
+          bottom: width * 0.05,
+          opacity,
+          background: "#fff",
+          borderRadius: width * 0.02,
+          padding: width * 0.012,
+          boxShadow: "0 10px 30px rgba(0,0,0,0.35)",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: width * 0.006,
+          fontFamily: "system-ui, sans-serif",
+        }}
+      >
+        <QrCode value={url} size={size} />
+        <div style={{ fontSize: width * 0.018, color: "#1c1917", fontWeight: 600 }}>Scan for directions</div>
+        {preview && <div style={{ fontSize: width * 0.014, color: "#9b2335" }}>Add-on</div>}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const InvitationComposition: React.FC<InvitationProps> = ({ template, project, music, watermark, guestName, mapQr }) => {
   // Build and resolve scenes once per edit, not every frame.
   const { scenes, fontSet, dir } = useMemo(() => buildScenes(template, project), [template, project]);
   useMemo(() => ensureFonts(fontSet), [fontSet]);
   const typography = useMemo(() => ({ fontSet, dir }), [fontSet, dir]);
   const overlap = template.transitionFrames;
+
+  // Directions link per function slide, for the map QR add-on.
+  const maps = useMemo(
+    () =>
+      mapQr
+        ? new Map(
+            project.slides
+              .filter((sl) => sl.type === "event")
+              .map((sl) => {
+                const v = slideValues(template, project, sl);
+                return [sl.id, v.venue || v.address || v.mapLink ? directionsUrl(v) : ""] as const;
+              }),
+          )
+        : null,
+    [mapQr, template, project],
+  );
 
   const starts = scenes.map((_, i) =>
     scenes.slice(0, i).reduce((acc, s) => acc + s.durationInFrames - overlap, 0),
@@ -111,6 +162,7 @@ export const InvitationComposition: React.FC<InvitationProps> = ({ template, pro
               // The incoming scene fades in on top, so the outgoing one stays opaque.
               fadeOut={i === scenes.length - 1 ? 20 : 0}
             />
+            {maps?.get(scene.id) && <MapQrCard url={maps.get(scene.id)!} preview={mapQr === "preview"} />}
           </Sequence>
         ))}
         {guestName && <GuestGreeting name={guestName} />}

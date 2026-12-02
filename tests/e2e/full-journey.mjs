@@ -61,13 +61,29 @@ try {
     if (!r.ok()) throw new Error(`health ${r.status()}`);
   });
 
-  await check("Guided start: occasion, names, pick a design", async () => {
-    await page.goto(`${BASE}/start?occasion=wedding&utm_source=e2e`);
+  await check("Home: offer bar with a real countdown, no pricing section", async () => {
+    await page.goto(`${BASE}/?utm_source=e2e`);
+    await page.getByRole("timer").waitFor();
+    const t1 = await page.getByRole("timer").innerText();
+    await page.reload();
+    const t2 = await page.getByRole("timer").innerText();
+    // Reloading must not restart the countdown (48:00:00 again).
+    if (t2 === "48:00:00" && t1 !== "48:00:00") throw new Error("countdown restarted");
+    if (await page.locator("#pricing").count()) throw new Error("pricing section still on the home page");
+    await page.locator("#offer").waitFor();
+    await page.locator("#faq").waitFor();
+  }, page);
+
+  await check("Start window: video, occasion, names, pick a design", async () => {
+    await page.getByRole("link", { name: /Start free/ }).first().click();
+    await page.getByRole("heading", { name: "What would you like to make?" }).waitFor();
+    await page.getByRole("listitem").filter({ hasText: "Video invite" }).click();
+    await page.getByRole("radio", { name: "Wedding" }).click();
     await page.getByLabel("Bride's name").fill("Meera");
     await page.getByLabel("Groom's name").fill("Kabir");
     await page.getByRole("button", { name: /See my invites/ }).click();
     await page.getByRole("heading", { name: /Your invite is ready/ }).waitFor();
-    await page.getByRole("button", { name: /Choose this design · ₹\d+/ }).first().click();
+    await page.getByRole("button", { name: /Choose this design/ }).first().click();
     await page.waitForURL(`**/editor/${TEMPLATE}?**`);
     await page.getByRole("heading", { name: "Your invite is ready" }).waitFor();
   }, page);
@@ -90,9 +106,17 @@ try {
     await page.getByText("Photos and stickers").waitFor();
   }, page);
 
-  await check("Checkout: create an account with a WhatsApp code, then pay", async () => {
+  let shownTotal = "";
+  await check("Checkout: sale, coupon, account by WhatsApp code, pay the Event pack", async () => {
     await page.getByRole("button", { name: /Get it without watermark/ }).click();
-    await page.getByRole("radio", { name: /Video invite/ }).click();
+    await page.getByRole("radio", { name: /Event pack/ }).click();
+    await page.getByText("You pay").waitFor();
+    // A sale is running in this period (see sales.ts), so the regular price is struck through.
+    await page.getByText(/sale|Design of the week/i).first().waitFor();
+    await page.locator("#co-code").fill("SHAADI15");
+    await page.getByRole("button", { name: "Apply" }).click();
+    await page.getByText(/Code applied: −₹\d+|A bigger offer is already applied/).waitFor();
+    shownTotal = (await page.locator("dl").filter({ hasText: "You pay" }).locator("dd").last().innerText()).trim();
     await page.getByRole("button", { name: /Continue to pay ₹\d+/ }).click();
     await page.getByRole("heading", { name: /save this purchase to your account/ }).waitFor();
     await page.getByRole("tab", { name: "WhatsApp" }).click();
@@ -105,10 +129,13 @@ try {
     await page.locator("#si-name").fill("Test Host");
     await page.getByRole("button", { name: /Continue to pay ₹\d+/ }).click();
     await page.getByRole("region", { name: "Payment" }).waitFor();
+    const sheet = await page.getByRole("button", { name: /^Pay ₹/ }).innerText();
+    if (!sheet.includes(shownTotal)) throw new Error(`payment sheet "${sheet}" != shown total ${shownTotal}`);
     await page.getByRole("button", { name: /^Pay ₹/ }).click();
     await page.getByText("Payment successful").waitFor({ timeout: 30_000 });
     await page.getByRole("button", { name: "Continue" }).click();
     await page.getByText(/Paid\. Your video downloads without a watermark/).waitFor();
+    await page.getByRole("heading", { name: "Map QR codes" }).waitFor();
   }, page);
 
   let downloadPath = "";
@@ -133,9 +160,11 @@ try {
   }, page);
 
   const guest = await context.newPage();
-  await check("A guest opens a personal link and RSVPs", async () => {
+  await check("A guest opens the website invite (doors, QR) and RSVPs", async () => {
     await guest.goto(`${live.url}?to=${encodeURIComponent("Sharma Family")}`);
+    await guest.getByRole("button", { name: /Tap to open/ }).click();
     await guest.getByText("Dear Sharma Family,").first().waitFor();
+    await guest.getByText("Scan for directions").first().waitFor(); // map QR (in the Event pack)
     await guest.getByText("Will you join us?").scrollIntoViewIfNeeded();
     await guest.getByLabel("Phone").fill("9876511122");
     await guest.getByRole("button", { name: /Yes, I.ll be there/ }).click();
@@ -151,6 +180,7 @@ try {
     const receipt = await inbox(page, (m) => m.kind === "Payment receipt" && m.to.endsWith(PHONE));
     const alert = await inbox(page, (m) => m.kind === "New RSVP" && m.to.endsWith(PHONE));
     if (!receipt.length) throw new Error("No payment receipt");
+    if (!receipt[0].text.includes(`Payment of ${shownTotal}`)) throw new Error(`receipt "${receipt[0].text.slice(0, 60)}" doesn't match ${shownTotal}`);
     if (!alert.length) throw new Error("No RSVP alert");
     await page.goto(`${BASE}/dev/inbox`);
     await page.getByText("Payment receipt").first().waitFor();
@@ -161,6 +191,7 @@ try {
     await page.getByRole("link", { name: /RSVPs and guest links/ }).first().waitFor();
     await page.getByText("Purchases").waitFor();
     await page.getByRole("link", { name: /Create a new invitation/ }).waitFor();
+    await page.getByText("Your referral code:").waitFor();
   }, page);
 
   await check("My photos: upload, rotate and delete", async () => {
@@ -190,6 +221,24 @@ try {
     await page.getByRole("button", { name: "Use 1 change and create" }).click();
     await page.getByText("Changes left: 2 of 3.").waitFor();
     await page.getByRole("link", { name: /Download HD video/ }).waitFor({ timeout: 8 * 60_000 });
+  }, page);
+  await check("Contact form reaches support, with a reference", async () => {
+    await page.goto(`${BASE}/contact`);
+    await page.locator("#ct-name").fill("E2E Tester");
+    await page.locator("#ct-phone").fill("9876500000");
+    await page.locator("#ct-message").fill("Testing the contact form end to end.");
+    await page.getByRole("button", { name: "Send message" }).click();
+    await page.getByText(/We got your message \(reference/).waitFor();
+    const [m] = await inbox(page, (x) => x.kind === "Contact form" && x.text.includes("Testing the contact form"));
+    if (!m) throw new Error("support didn't get the message");
+  }, page);
+
+  await check("FAQ search, About page", async () => {
+    await page.goto(`${BASE}/faq`);
+    await page.getByRole("searchbox").fill("refund");
+    await page.getByText("Can I get a refund?").waitFor();
+    await page.goto(`${BASE}/about`);
+    await page.getByRole("heading", { name: /What we stand for/ }).waitFor();
   }, page);
 } finally {
   const ok = results.filter((r) => r.ok).length;

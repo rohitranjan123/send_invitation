@@ -4,7 +4,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { PlayerRef } from "@remotion/player";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, Download, FileText, Film, Layers, Music2, Pencil, Settings2, Share2, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, Download, FileText, Film, Globe, Layers, Music2, Pencil, Settings2, Share2, X } from "lucide-react";
 import { MusicPanel, initialMusic, type MusicState } from "@/components/music/MusicPanel";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -28,6 +28,7 @@ import { track } from "@/lib/growth/client";
 import { ShareDialog } from "./ShareDialog";
 import { inr } from "@/lib/commerce/config";
 import { pricesFor } from "@/lib/commerce/prices";
+import { PriceTag } from "@/components/commerce/PriceTag";
 import { projectSchema } from "@/remotion/slides";
 import { ExportPanel } from "./ExportPanel";
 import { SetupPanel } from "./SetupPanel";
@@ -56,13 +57,15 @@ export function Editor({
   quick = false,
 }: {
   template: Template;
-  format?: "video" | "pdf";
+  format?: "video" | "pdf" | "website";
   occasion?: OccasionId;
   draftId?: string;
   quick?: boolean;
 }) {
   const isPdf = format === "pdf";
+  const isSite = format === "website";
   const noun = isPdf ? "Page" : "Slide";
+  const kindLabel = isPdf ? "PDF" : isSite ? "website invite" : "video";
   const [project, setProject] = useState<Project>(() => defaultProject(template, occasion));
   const [tab, setTab] = useState<Tab>("slides");
   const [activeId, setActiveId] = useState<string>(() => project.slides[0].id);
@@ -111,7 +114,7 @@ export function Editor({
 
   /* ---------------- purchase and drafts ---------------- */
   const orderState = useOrder(template.id);
-  const paid = orderState.unlocks(isPdf ? "pdf" : "video");
+  const paid = orderState.unlocks(isSite ? "website" : isPdf ? "pdf" : "video");
   const eventCount = new Set(project.slides.filter((s) => s.type === "event").map((s) => s.eventType)).size;
   const draftKey = `invite-draft:${template.id}:${format}`;
   const [draftLoaded, setDraftLoaded] = useState(false);
@@ -189,9 +192,19 @@ export function Editor({
     return () => clearTimeout(t);
   }, [project, draftKey, draftLoaded]);
 
+  // The website preview (another page) reads the chosen music from here.
+  useEffect(() => {
+    if (!isSite) return;
+    try {
+      localStorage.setItem(`${draftKey}:music`, JSON.stringify(musicSettings ?? null));
+    } catch {
+      // ignore
+    }
+  }, [isSite, draftKey, musicSettings]);
+
   const inputProps = useMemo<InvitationProps>(
-    () => ({ template, project: deferredProject, music: musicSettings, watermark: !paid }),
-    [template, deferredProject, musicSettings, paid],
+    () => ({ template, project: deferredProject, music: musicSettings, watermark: !paid, mapQr: orderState.unlocks("mapQr") ? "on" : paid ? null : "preview" }),
+    [template, deferredProject, musicSettings, paid, orderState],
   );
 
   /* ---------------- slides ---------------- */
@@ -288,7 +301,7 @@ export function Editor({
           <div className="min-w-0">
             <p className="truncate font-display text-xl leading-tight text-stone-900">{template.name}</p>
             <p className="flex items-center gap-1.5 truncate text-[11px] text-stone-500" aria-live="polite">
-              {isPdf ? "PDF" : "Video"} · {lang.nativeName}
+              {isPdf ? "PDF" : isSite ? "Website" : "Video"} · {lang.nativeName}
               {!isPdf && ` · ${videoSeconds.toFixed(0)}s`}
               {savedAt && (
                 <span className="inline-flex items-center gap-0.5 text-emerald-700">
@@ -343,7 +356,7 @@ export function Editor({
         <div className="flex items-center justify-end gap-2">
           {!paid && (
             <span className="hidden rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-amber-900 xl:inline">
-              Free preview · {inr(isPdf ? pricesFor(template.id).pdf : pricesFor(template.id).video)} to download
+              Free preview · <PriceTag templateId={template.id} item={format} /> to download
             </span>
           )}
           <Button variant="outline" onClick={() => setShareOpen(true)}>
@@ -351,7 +364,8 @@ export function Editor({
           </Button>
           <AccountButton compact />
           <Button onClick={openExport} className={paid ? "" : "bg-gradient-to-br from-[#9b2335] to-[#6b1020] text-amber-50 hover:brightness-110"}>
-            {isPdf ? <FileText /> : <Film />} <span className="hidden sm:inline">{paid ? `Download ${isPdf ? "PDF" : "video"}` : "Get it without watermark"}</span>
+            {isPdf ? <FileText /> : isSite ? <Globe /> : <Film />}{" "}
+            <span className="hidden sm:inline">{paid ? (isSite ? "Publish website" : `Download ${kindLabel}`) : isSite ? "Get the website invite" : "Get it without watermark"}</span>
           </Button>
         </div>
       </header>
@@ -422,12 +436,12 @@ export function Editor({
                     </h2>
                     <p className="text-sm text-amber-100/90">
                       Your names{project.slides.some((s) => s.values.date) ? " and date are" : " are"} in. Check the preview, then download it without the watermark for{" "}
-                      {inr(isPdf ? pricesFor(template.id).pdf : pricesFor(template.id).video)}, GST included.
+                      <PriceTag templateId={template.id} item={format} />, GST included.
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <Button onClick={openExport} className="h-11 bg-white px-5 text-stone-900 hover:bg-amber-50">
-                      <Download /> Download now · {inr(isPdf ? pricesFor(template.id).pdf : pricesFor(template.id).video)}
+                      <Download /> Download now · <PriceTag templateId={template.id} item={format} />
                     </Button>
                     <Button variant="ghost" onClick={() => setReadyBanner(false)} className="h-11 text-amber-50 hover:bg-white/10 hover:text-white">
                       Personalise more first
@@ -528,10 +542,15 @@ export function Editor({
         {/* Preview: stays mounted across tabs so it never reloads */}
         <aside className="hidden w-[400px] shrink-0 flex-col items-center gap-3 overflow-y-auto border-l border-stone-200 bg-[#ede6db]/40 p-6 lg:flex">
           <div className="w-full max-w-[330px]">
-            {isPdf ? (
+            {isSite ? (
+              // Website preview: the real page, fed from this draft as it autosaves
+              <div className="overflow-hidden rounded-[28px] bg-white shadow-2xl ring-8 ring-stone-900">
+                <iframe title="Website invite preview" src={`/site-preview/${template.id}?embed=1`} className="aspect-[9/17] w-full" />
+              </div>
+            ) : isPdf ? (
               // PDF preview: exactly the still that becomes this page
               <div className="overflow-hidden rounded-md bg-white shadow-2xl ring-1 ring-black/10">
-                <SlideThumb template={template} project={deferredProject} slide={tab === "slides" ? activeSlide : deferredProject.slides[0]} watermark={!paid} />
+                <SlideThumb template={template} project={deferredProject} slide={tab === "slides" ? activeSlide : deferredProject.slides[0]} watermark={!paid} mapQr={inputProps.mapQr} />
               </div>
             ) : (
               <div className="overflow-hidden rounded-[28px] bg-black shadow-2xl ring-8 ring-stone-900">
@@ -544,7 +563,12 @@ export function Editor({
               Page {tab === "slides" ? slideIndex + 1 : 1} of {project.slides.length}
             </p>
           )}
-          {!isPdf && tab === "slides" && (
+          {isSite && (
+            <a href={`/site-preview/${template.id}`} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-[#7a1230] underline underline-offset-4">
+              Open the full preview
+            </a>
+          )}
+          {!isPdf && !isSite && tab === "slides" && (
             <Tabs value={previewAll ? "all" : "slide"} onValueChange={(v) => setPreviewAll(v === "all")}>
               <TabsList>
                 <TabsTrigger value="slide" className="px-3 text-xs">
@@ -626,14 +650,14 @@ export function Editor({
       <Dialog open={exportOpen} onOpenChange={setExportOpen}>
         <DialogContent className="max-h-[92vh] overflow-y-auto sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle>{paid ? `Download your ${isPdf ? "PDF" : "video"}` : `Get your ${isPdf ? "PDF" : "video"} without the watermark`}</DialogTitle>
+            <DialogTitle>{isSite ? (paid ? "Publish your website invite" : "Get your website invite") : paid ? `Download your ${kindLabel}` : `Get your ${kindLabel} without the watermark`}</DialogTitle>
             <DialogDescription>
               {isPdf
                 ? `${project.slides.length} pages in ${lang.name}.`
                 : `${project.slides.length} slides, ${videoSeconds.toFixed(1)} seconds, in ${lang.name}${music ? `, with "${music.title}"` : ", no music"}.`}
             </DialogDescription>
           </DialogHeader>
-          <ExportPanel key={String(paid)} templateId={template.id} project={project} music={musicSettings} format={isPdf ? "pdf" : "mp4"} orderState={orderState} draftId={serverDraftId} />
+          <ExportPanel key={String(paid)} templateId={template.id} project={project} music={musicSettings} format={isSite ? "website" : isPdf ? "pdf" : "mp4"} orderState={orderState} draftId={serverDraftId} />
         </DialogContent>
       </Dialog>
     </div>

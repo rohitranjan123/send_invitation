@@ -22,8 +22,8 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { inr } from "@/lib/commerce/config";
-import { pricesFor } from "@/lib/commerce/prices";
+import { PriceTag } from "@/components/commerce/PriceTag";
+import { StartButton } from "@/components/start/StartModal";
 import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import { OCCASION_IDS, OCCASIONS, type OccasionId } from "@/remotion/occasions";
 import type { Template } from "@/remotion/schema";
@@ -136,10 +136,17 @@ function TemplateCard({ template, format, occasion, href }: { template: Template
       <div className="px-1">
         <h3 className="font-display text-xl leading-tight text-stone-900">{template.name}</h3>
         <p className="mt-0.5 truncate text-xs text-stone-600">{template.occasions.slice(0, 3).map((o) => SHORT[o]).join(" · ")}</p>
-        <p className="mt-1 text-xs text-stone-700">
-          Free preview · {template.formats.includes("video") ? `video ${inr(pricesFor(template.id).video)}` : ""}
-          {template.formats.length > 1 ? " · " : ""}
-          {template.formats.includes("pdf") ? `PDF ${inr(pricesFor(template.id).pdf)}` : ""}
+        <p className="mt-1 flex flex-wrap items-baseline gap-x-1 text-xs text-stone-700">
+          {template.formats.includes("video") ? (
+            <>
+              Video <PriceTag templateId={template.id} item="video" />
+            </>
+          ) : (
+            <>
+              PDF <PriceTag templateId={template.id} item="pdf" />
+            </>
+          )}
+          <span className="text-stone-400">·</span> Free preview
         </p>
       </div>
     </article>
@@ -175,7 +182,8 @@ export function TemplateGallery({ templates }: { templates: Template[] }) {
       <div className="mb-8 flex flex-col items-center gap-2 text-center">
         <p className="text-xs font-semibold tracking-[0.3em] text-[#9b2335] uppercase">Templates</p>
         <h2 className="font-display text-4xl text-stone-900 sm:text-5xl">Find the one that feels right</h2>
-        <p className="max-w-lg text-stone-600">Every design works in 12 languages. Hover a card to see it move, or <Link href="/start" className="font-medium text-stone-900 underline underline-offset-4">start with your names</Link>.</p>
+        <p className="max-w-lg text-stone-600">Every design works in 12 languages. Hover a card to see it move, or{" "}
+          <StartButton className="font-medium text-stone-900 underline underline-offset-4">start with your names</StartButton>.</p>
       </div>
 
       {/* Filter bar */}

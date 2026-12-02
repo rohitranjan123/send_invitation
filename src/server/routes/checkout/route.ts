@@ -11,6 +11,10 @@ const bodySchema = z.object({
   draftId: z.string().regex(/^[A-Za-z0-9]{10}$/).optional(),
   ref: z.string().max(12).nullish(),
   creditKey: z.string().max(40).nullish(),
+  /** A coupon or a friend's code typed at checkout. */
+  code: z.string().max(20).nullish(),
+  /** This browser's anonymous id, for the first-visit offer. */
+  anonId: z.string().max(40).nullish(),
 });
 
 /** Start a purchase. Prices come from the server, never from the browser. */
@@ -22,11 +26,11 @@ export async function POST(request: Request) {
     return Response.json({ error: "Payments are not set up yet." }, { status: 503 });
   }
   try {
-    const { templateId, plan, addons, draftId, ref, creditKey } = parsed.data;
+    const { templateId, plan, addons, draftId, ref, creditKey, code, anonId } = parsed.data;
     const user = await currentUser();
     // Buying needs an account (made at checkout), so the purchase can always be found again.
     if (!user) return Response.json({ error: "Please sign in or create an account to buy." }, { status: 401 });
-    const order = await createOrder(templateId, plan, addons, draftId, { ref, creditKey, userId: user?.id });
+    const order = await createOrder(templateId, plan, addons, draftId, { ref, code, creditKey, anonId, userId: user.id });
     return Response.json({
       orderId: order.id,
       amount: order.amount,

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { RefCapture } from "@/components/site/RefCapture";
+import { StartModal } from "@/components/start/StartModal";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 const geistSans = Geist({
@@ -35,6 +37,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <TooltipProvider>{children}</TooltipProvider>
         <RefCapture />
+        <Suspense fallback={null}>
+          <StartModal />
+        </Suspense>
       </body>
     </html>
   );

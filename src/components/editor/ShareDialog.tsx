@@ -30,7 +30,7 @@ export function ShareDialog({
   open: boolean;
   onOpenChange: (o: boolean) => void;
   templateId: string;
-  format: "video" | "pdf";
+  format: "video" | "pdf" | "website";
   project: Project;
   music: MusicSettings | null;
   draftId: string | null;

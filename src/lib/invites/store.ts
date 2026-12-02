@@ -32,6 +32,8 @@ export type Invite = {
   /** Secret for the host dashboard; never shown to guests. */
   manageKey: string;
   orderId: string;
+  /** Other paid orders for the same design (add-ons such as the map QR may be on them). */
+  orderIds?: string[];
   /** The signed-in owner, if any. */
   userId?: string;
   templateId: string;
@@ -75,12 +77,13 @@ function makeSlug(names: string) {
   }
 }
 
-export function createInvite(i: { orderId: string; templateId: string; project: unknown; music: unknown; names: string; userId?: string }): Invite {
+export function createInvite(i: { orderId: string; orderIds?: string[]; templateId: string; project: unknown; music: unknown; names: string; userId?: string }): Invite {
   const now = Date.now();
   const invite: Invite = {
     slug: makeSlug(i.names),
     manageKey: token(18),
     orderId: i.orderId,
+    ...(i.orderIds?.length ? { orderIds: i.orderIds } : {}),
     ...(i.userId ? { userId: i.userId } : {}),
     templateId: i.templateId,
     project: i.project,

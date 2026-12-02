@@ -1,16 +1,17 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, Clock, FileText, Languages, Music2, PartyPopper } from "lucide-react";
 import { HeroShowcase } from "@/components/home/HeroShowcase";
 import { HowItWorks } from "@/components/home/HowItWorks";
-import { Pricing } from "@/components/home/Pricing";
+import { FaqPreview } from "@/components/home/FaqPreview";
+import { Offerings } from "@/components/home/Offerings";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { StartButton } from "@/components/start/StartModal";
 import { Reviews } from "@/components/home/Reviews";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { TrackView } from "@/components/site/TrackView";
 import { WhatsAppHelp } from "@/components/site/WhatsAppHelp";
 import { TemplateGallery } from "@/components/TemplateGallery";
-import { inr } from "@/lib/commerce/config";
-import { lowestPrice } from "@/lib/commerce/prices";
+import { FromPrice } from "@/components/commerce/PriceTag";
 import { resolveTemplateProps } from "@/lib/props/resolve";
 import { OCCASIONS, type OccasionId } from "@/remotion/occasions";
 import { TEMPLATES } from "@/remotion/templates";
@@ -45,16 +46,15 @@ export default function Home() {
                 Invitations that feel like <em className="text-[#9b2335]">the occasion</em>.
               </h1>
               <p className="max-w-lg text-lg text-stone-700">
-                Animated video invites and elegant PDF cards for weddings, birthdays, griha pravesh, pujas and more. See your own names on real designs in
+                Animated video invites, elegant PDF cards and website invites for weddings, birthdays, griha pravesh, pujas and more. See your own names on real designs in
                 under a minute, in your language.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link
-                  href="/start"
+                <StartButton
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-[#9b2335] to-[#6b1020] px-6 py-3 font-medium text-amber-50 shadow-[0_12px_30px_-12px_rgba(107,16,32,0.7)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b]"
                 >
                   See your names on an invite <ArrowRight className="size-4" aria-hidden />
-                </Link>
+                </StartButton>
                 <a
                   href="#templates"
                   className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-stone-900 ring-1 ring-stone-900/10 transition hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b]"
@@ -67,18 +67,18 @@ export default function Home() {
                 <ul className="flex flex-wrap gap-2">
                   {QUICK_OCCASIONS.map((id) => (
                     <li key={id}>
-                      <Link
-                        href={`/start?occasion=${id}`}
+                      <StartButton
+                        preset={{ occasion: id }}
                         className="inline-flex h-9 items-center rounded-full bg-white/80 px-3.5 text-sm text-stone-800 ring-1 ring-stone-900/10 transition hover:bg-white hover:ring-[#9b2335]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b]"
                       >
                         {OCCASIONS[id].label}
-                      </Link>
+                      </StartButton>
                     </li>
                   ))}
                 </ul>
               </nav>
               <p className="text-sm text-stone-600">
-                Pay only to download: videos from {inr(lowestPrice("video", templates.map((t) => t.id)))}, PDFs from {inr(lowestPrice("pdf", templates.map((t) => t.id)))}, GST included.
+                Free to try. Pay only to download: videos from <FromPrice item="video" templateIds={templates.map((t) => t.id)} />, PDFs from <FromPrice item="pdf" templateIds={templates.map((t) => t.id)} />, website invites from <FromPrice item="website" templateIds={templates.map((t) => t.id)} />, GST included.
               </p>
             </div>
             <HeroShowcase templates={templates} />
@@ -110,42 +110,24 @@ export default function Home() {
         <Suspense fallback={null}>
           <Reviews />
         </Suspense>
-        <Pricing />
+        <Offerings />
+        <FaqPreview />
 
         {/* Final call to action */}
         <section className="px-5 pb-20">
           <div className="mx-auto flex max-w-5xl flex-col items-center gap-5 rounded-[2rem] bg-gradient-to-br from-[#7a1230] to-[#3f0918] px-6 py-14 text-center text-amber-50">
             <h2 className="font-display text-4xl sm:text-5xl">Your invite is a minute away</h2>
             <p className="max-w-md text-amber-100/90">Pick the occasion, type the names, and watch it come to life. Free until you download.</p>
-            <Link
-              href="/start"
+            <StartButton
               className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-stone-900 transition hover:bg-amber-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-200"
             >
               Start free <ArrowRight className="size-4" aria-hidden />
-            </Link>
+            </StartButton>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-stone-900/5">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-8 text-sm text-stone-600 sm:flex-row">
-          <span className="font-display text-lg text-stone-800">
-            Invite <em>Studio</em>
-          </span>
-          <span>Original designs · licensed music · no film songs</span>
-          <nav aria-label="Legal" className="flex gap-4">
-            <Link href="/terms" className="hover:text-stone-900">
-              Terms
-            </Link>
-            <Link href="/privacy" className="hover:text-stone-900">
-              Privacy
-            </Link>
-            <Link href="/refunds" className="hover:text-stone-900">
-              Refunds
-            </Link>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter />
       <WhatsAppHelp context="home page" />
       <TrackView event="home_view" />
     </div>

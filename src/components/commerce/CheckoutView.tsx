@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import { Check, Loader2, Lock, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ADDONS, inr, PLANS, type AddonId, type PlanId } from "@/lib/commerce/config";
-import { orderPrice, pricesFor } from "@/lib/commerce/prices";
+import type { Quote } from "@/lib/commerce/quote";
+import { saleEndsLabel } from "@/lib/commerce/sales";
+import { anonId } from "@/lib/growth/client";
+import { PriceTag } from "./PriceTag";
 import { storedCredit, storedRef } from "@/lib/commerce/refClient";
 import { MockPaySheet } from "./MockPaySheet";
 import { SignInForm } from "@/components/auth/SignInForm";
@@ -30,8 +33,8 @@ function loadRazorpay(): Promise<boolean> {
 }
 
 /**
- * Choose a plan and pay. Prices include GST. Shows exactly what is bought:
- * the same invite, without the watermark.
+ * Choose a plan and pay. Prices include GST. The breakdown (sale, code,
+ * credit, total) comes from the server, so it is exactly what is charged.
  */
 export function CheckoutView({
   templateId,
@@ -42,15 +45,16 @@ export function CheckoutView({
   draftId,
 }: {
   templateId: string;
-  format: "video" | "pdf";
+  format: "video" | "pdf" | "website";
   eventCount: number;
   onPaid: (order: Paid) => void;
   onFreePreview: () => void;
   draftId?: string;
 }) {
-  const options: PlanId[] = format === "video" ? ["video", "eventPack"] : ["pdf", "eventPack"];
+  const options: PlanId[] = [format, "eventPack"];
   const [plan, setPlan] = useState<PlanId>(eventCount > 1 ? "eventPack" : options[0]);
-  const [bump, setBump] = useState(false);
+  const [pdfBump, setPdfBump] = useState(false);
+  const [mapBump, setMapBump] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [testOrder, setTestOrder] = useState<{ id: string; amount: number } | null>(null);
@@ -63,29 +67,33 @@ export function CheckoutView({
     return () => {
       live = false;
     };
-  }, []);
+  }, [signedIn]);
 
-  const addons: AddonId[] = bump && plan === "video" ? ["matchingPdf"] : [];
-  const prices = pricesFor(templateId);
-  const price = orderPrice(templateId, plan, addons);
-  const [codes, setCodes] = useState<{ ref: string | null; credit: string | null }>({ ref: null, credit: null });
-  const [q, setQ] = useState<{ price: number; discount: number; credit: number } | null>(null);
+  const addons: AddonId[] = [...(pdfBump && plan === "video" ? (["matchingPdf"] as const) : []), ...(mapBump && plan !== "eventPack" ? (["mapQr"] as const) : [])];
+  const [codes, setCodes] = useState<{ ref: string | null; credit: string | null; anon: string | null }>({ ref: null, credit: null, anon: null });
+  const [codeInput, setCodeInput] = useState("");
+  const [code, setCode] = useState<string | null>(null);
+  const [q, setQ] = useState<Quote | null>(null);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- codes live in browser storage
-    setCodes({ ref: storedRef(), credit: storedCredit() });
+    setCodes({ ref: storedRef(), credit: storedCredit(), anon: anonId() });
   }, []);
+  const addonKey = addons.join(",");
   useEffect(() => {
-    if (!codes.ref && !codes.credit) return;
-    const p = new URLSearchParams({ price: String(price), ...(codes.ref ? { ref: codes.ref } : {}), ...(codes.credit ? { credit: codes.credit } : {}) });
-    fetch(`/api/referrals/quote?${p}`)
-      .then((r) => r.json())
-      .then((b) => setQ({ price, discount: b.discount ?? 0, credit: b.credit ?? 0 }))
+    let live = true;
+    fetch("/api/checkout/quote", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ templateId, plan, addons: addonKey ? addonKey.split(",") : [], code, ref: codes.ref, creditKey: codes.credit, anonId: codes.anon }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((b) => live && b && setQ(b))
       .catch(() => {});
-  }, [price, codes]);
-  // Only trust a quote for the price on screen.
-  const discount = q?.price === price ? q.discount : 0;
-  const credit = q?.price === price ? q.credit : 0;
-  const total = price - discount - credit;
+    return () => {
+      live = false;
+    };
+  }, [templateId, plan, addonKey, code, codes, signedIn]);
+  const total = q?.total ?? null;
 
   async function confirm(body: Record<string, unknown>): Promise<Paid> {
     const res = await fetch("/api/checkout/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -117,7 +125,7 @@ export function CheckoutView({
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ templateId, plan, addons, draftId, ref: codes.ref, creditKey: codes.credit }) });
+      const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ templateId, plan, addons, draftId, ref: codes.ref, creditKey: codes.credit, code, anonId: codes.anon }) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Could not start payment");
       if (data.status === "paid") {
@@ -171,7 +179,7 @@ export function CheckoutView({
               )}
               <span className="flex items-baseline justify-between gap-2">
                 <span className="font-medium">{p.name}</span>
-                <span className="text-lg font-semibold tabular-nums">{inr(prices[id])}</span>
+                <PriceTag templateId={templateId} item={id} size="lg" />
               </span>
               <span className="text-xs text-stone-500">{p.blurb}</span>
               <ul className="mt-1 flex flex-col gap-0.5">
@@ -186,38 +194,96 @@ export function CheckoutView({
         })}
       </div>
 
-      {plan === "video" && (
-        <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-amber-50 p-3 ring-1 ring-amber-200">
-          <input type="checkbox" checked={bump} onChange={(e) => setBump(e.target.checked)} className="mt-1 size-4 accent-[#7a1230]" />
-          <span className="text-sm">
-            <span className="font-medium">Add {ADDONS.matchingPdf.name} for {inr(prices.matchingPdf)}</span>
-            <span className="block text-xs text-stone-600">{ADDONS.matchingPdf.blurb}</span>
-          </span>
-        </label>
-      )}
+      <div className="flex flex-col gap-2">
+        {plan === "video" && (
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-amber-50 p-3 ring-1 ring-amber-200">
+            <input type="checkbox" checked={pdfBump} onChange={(e) => setPdfBump(e.target.checked)} className="mt-1 size-4 accent-[#7a1230]" />
+            <span className="text-sm">
+              <span className="font-medium">
+                Add {ADDONS.matchingPdf.name} for <PriceTag templateId={templateId} item="matchingPdf" />
+              </span>
+              <span className="block text-xs text-stone-600">{ADDONS.matchingPdf.blurb}</span>
+            </span>
+          </label>
+        )}
+        {plan !== "eventPack" ? (
+          <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-sky-50 p-3 ring-1 ring-sky-200">
+            <input type="checkbox" checked={mapBump} onChange={(e) => setMapBump(e.target.checked)} className="mt-1 size-4 accent-[#7a1230]" />
+            <span className="text-sm">
+              <span className="font-medium">
+                Add {ADDONS.mapQr.name} for <PriceTag templateId={templateId} item="mapQr" />
+              </span>
+              <span className="block text-xs text-stone-600">{ADDONS.mapQr.blurb}</span>
+            </span>
+          </label>
+        ) : (
+          <p className="rounded-xl bg-sky-50 p-3 text-sm text-sky-950 ring-1 ring-sky-200">Map location and QR code are included in the Event pack.</p>
+        )}
+      </div>
 
-      {(discount > 0 || credit > 0) && (
-        <dl className="flex flex-col gap-1 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-950 ring-1 ring-emerald-200">
+      <form
+        className="flex items-start gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          setCode(codeInput.trim() ? codeInput.trim().toUpperCase() : null);
+        }}
+      >
+        <div className="flex flex-1 flex-col gap-1">
+          <label htmlFor="co-code" className="sr-only">
+            Coupon or referral code
+          </label>
+          <input
+            id="co-code"
+            value={codeInput}
+            onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
+            placeholder="Coupon or referral code"
+            maxLength={20}
+            autoComplete="off"
+            className="h-10 rounded-lg bg-white px-3 text-sm uppercase ring-1 ring-stone-300 outline-none placeholder:normal-case focus:ring-2 focus:ring-[#b8860b]"
+          />
+          {code && q?.codeError && (
+            <p role="alert" className="text-xs text-destructive">
+              {q.codeError}
+            </p>
+          )}
+          {code && q && !q.codeError && q.discount?.code === code && <p className="text-xs text-emerald-800">Code applied: −{inr(q.discount.amount)}</p>}
+        </div>
+        <Button type="submit" variant="outline" className="h-10">
+          Apply
+        </Button>
+      </form>
+
+      {q && (
+        <dl className="flex flex-col gap-1 rounded-xl bg-stone-50 p-3 text-sm ring-1 ring-stone-200" aria-live="polite">
           <div className="flex justify-between">
             <dt>Price</dt>
-            <dd className="tabular-nums">{inr(price)}</dd>
+            <dd className={`tabular-nums ${q.sale ? "text-stone-500 line-through" : ""}`}>{inr(q.regular)}</dd>
           </div>
-          {discount > 0 && (
-            <div className="flex justify-between">
-              <dt>Friend&apos;s link discount</dt>
-              <dd className="tabular-nums">−{inr(discount)}</dd>
+          {q.sale && (
+            <div className="flex justify-between text-emerald-800">
+              <dt>
+                {q.sale.name} ({Math.round(q.sale.pct * 100)}% off, ends {saleEndsLabel({ ...q.sale, id: "", starts: 0 })})
+              </dt>
+              <dd className="tabular-nums">−{inr(q.sale.amount)}</dd>
             </div>
           )}
-          {credit > 0 && (
-            <div className="flex justify-between">
-              <dt>Your credit</dt>
-              <dd className="tabular-nums">−{inr(credit)}</dd>
+          {q.discount && (
+            <div className="flex justify-between text-emerald-800">
+              <dt>{q.discount.label}</dt>
+              <dd className="tabular-nums">−{inr(q.discount.amount)}</dd>
             </div>
           )}
-          <div className="flex justify-between border-t border-emerald-200 pt-1 font-medium">
+          {q.credit > 0 && (
+            <div className="flex justify-between text-emerald-800">
+              <dt>Your referral credit</dt>
+              <dd className="tabular-nums">−{inr(q.credit)}</dd>
+            </div>
+          )}
+          <div className="flex justify-between border-t border-stone-200 pt-1 text-base font-semibold">
             <dt>You pay</dt>
-            <dd className="tabular-nums">{inr(total)}</dd>
+            <dd className="tabular-nums">{inr(q.total)}</dd>
           </div>
+          {q.regular > q.total && <p className="text-right text-xs text-emerald-800">You save {inr(q.regular - q.total)}</p>}
         </dl>
       )}
 
@@ -230,7 +296,7 @@ export function CheckoutView({
             <p className="text-sm text-stone-600">So you can re-download your invite on any phone, any time. Takes about 20 seconds; your design stays as it is.</p>
           </div>
           <SignInForm
-            submitLabel={`Continue to pay ${inr(total)}`}
+            submitLabel={total !== null ? `Continue to pay ${inr(total)}` : "Continue to payment"}
             onDone={() => {
               forgetJson("/api/auth/me");
               setSignedIn(true);
@@ -242,7 +308,7 @@ export function CheckoutView({
       ) : testOrder ? (
         <MockPaySheet
           amount={testOrder.amount}
-          description={`${PLANS[plan].name}${addons.length ? " + PDF card" : ""}`}
+          description={[PLANS[plan].name, ...addons.map((a) => ADDONS[a].name)].join(" + ")}
           onSuccess={async () => setMockPaid(await confirm({ orderId: testOrder.id, test: true }))}
           onClose={() => {
             setTestOrder(null);
@@ -253,7 +319,7 @@ export function CheckoutView({
       ) : (
         <Button size="lg" className="h-12 bg-gradient-to-br from-[#9b2335] to-[#6b1020] text-base text-amber-50 hover:brightness-110" onClick={pay} disabled={busy}>
           {busy ? <Loader2 className="animate-spin" /> : <Lock />}
-          {total === 0 ? "Get it with your credit" : signedIn === false ? `Continue to pay ${inr(total)}` : `Pay ${inr(total)} with UPI or card`}
+          {total === null ? "Working out your price…" : total === 0 ? "Get it with your credit" : signedIn === false ? `Continue to pay ${inr(total)}` : `Pay ${inr(total)} with UPI or card`}
         </Button>
       )}
       {error && (

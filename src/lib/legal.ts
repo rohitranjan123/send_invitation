@@ -7,8 +7,8 @@ export const LEGAL = {
   brand: "Invite Studio",
   company: "[Legal business name]",
   address: "[Registered address, city, state, PIN]",
-  email: "[support@yourdomain.in]",
-  phone: "[+91 phone number]",
+  email: "rohit2020official@gmail.com",
+  phone: "+91 95691 14916",
   grievanceOfficer: "[Name, Designation]",
   grievanceEmail: "[grievance@yourdomain.in]",
   /** Courts with exclusive jurisdiction, and the seat of arbitration. */

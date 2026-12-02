@@ -2,9 +2,11 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { markLeadConverted } from "@/lib/growth/store";
-import { FREE_EDITS, PLANS, unlocksOf, type AddonId, type PlanId } from "./config";
+import { FREE_EDITS, PLANS, unlocksOf, type AddonId, type PlanId, type Unlock } from "./config";
 import { orderPrice } from "./prices";
-import { holdCredit, quote, releaseHolds, settle } from "./referrals";
+import { recordCouponUse } from "./coupons";
+import { priceQuote } from "./quote";
+import { holdCredit, releaseHolds, settle, walletForUser } from "./referrals";
 import { findUser } from "@/lib/auth/store";
 import { addDevMessage } from "@/lib/dev/inbox";
 
@@ -20,9 +22,16 @@ export type Order = {
   amount: number; // rupees, GST included, after discount and credit
   /** List price before referral discount and credit. */
   price?: number;
+  /** Sale applied (name and share off), and the price after it. */
+  saleName?: string;
+  salePct?: number;
+  subtotal?: number;
   /** Referral code that gave a discount, and the amount. */
   ref?: string;
   discount?: number;
+  /** Which discount applied: a coupon, a friend's code or link, or the first-visit offer. */
+  discountKind?: "coupon" | "referral" | "welcome";
+  couponCode?: string;
   /** The buyer's own wallet, and credit spent from it. */
   creditCode?: string;
   credit?: number;
@@ -69,23 +78,37 @@ export async function createOrder(
   plan: PlanId,
   addons: AddonId[],
   draftId?: string,
-  extras: { ref?: string | null; creditKey?: string | null; userId?: string } = {},
+  extras: { ref?: string | null; code?: string | null; creditKey?: string | null; userId?: string; anonId?: string | null } = {},
 ): Promise<Order> {
-  const price = priceOf(templateId, plan, addons);
-  releaseHolds(extras.creditKey);
-  const q = quote(price, extras.ref, extras.creditKey);
+  releaseHolds(extras.creditKey ?? (extras.userId ? walletForUser(extras.userId).creditKey : null));
+  const q = priceQuote({
+    templateId,
+    plan,
+    addons,
+    code: extras.code,
+    ref: extras.ref,
+    creditKey: extras.creditKey,
+    anonId: extras.anonId,
+    userId: extras.userId,
+    firstOrder: isFirstOrder(extras.userId),
+  });
+  const d = q.discount;
   const order: Order = {
     id: randomUUID(),
     templateId,
     plan,
     addons,
-    amount: q.amount,
-    price,
-    ...(q.ref ? { ref: q.ref, discount: q.discount } : {}),
+    amount: q.total,
+    price: q.regular,
+    subtotal: q.subtotal,
+    ...(q.sale ? { saleName: q.sale.name, salePct: q.sale.pct } : {}),
+    ...(d ? { discount: d.amount, discountKind: d.kind } : {}),
+    ...(d?.kind === "referral" ? { ref: d.code } : {}),
+    ...(d?.kind === "coupon" ? { couponCode: d.code } : {}),
     ...(q.creditCode ? { creditCode: q.creditCode, credit: q.credit } : {}),
     status: "created",
     // Fully covered by credit: nothing to pay.
-    provider: q.amount === 0 ? "credit" : razorpayConfigured() ? "razorpay" : "test",
+    provider: q.total === 0 ? "credit" : razorpayConfigured() ? "razorpay" : "test",
     draftId,
     ...(extras.userId ? { userId: extras.userId } : {}),
     createdAt: Date.now(),
@@ -113,8 +136,14 @@ export async function createOrder(
   return order;
 }
 
+/** No paid order yet for this account (a signed-out buyer counts as new). */
+export function isFirstOrder(userId?: string | null) {
+  return !userId || !Object.values(readAll()).some((o) => o.userId === userId && o.status === "paid");
+}
+
 function afterPaid(order: Order) {
   if (order.draftId) markLeadConverted(order.draftId); // stop reminder messages
+  if (order.couponCode) recordCouponUse(order.couponCode, order.id);
   settle(order);
   // Receipt to a signed-in buyer (development: to the local inbox; live: the email/WhatsApp provider).
   const user = order.userId ? findUser({ id: order.userId }) : undefined;
@@ -165,7 +194,7 @@ export function markPaid(id: string, proof: { test: true } | { paymentId: string
 }
 
 /** Does this order remove the watermark for this template and format? */
-export function orderUnlocks(order: Order | undefined, templateId: string, format: "video" | "pdf") {
+export function orderUnlocks(order: Order | undefined, templateId: string, format: Unlock) {
   return !!order && order.status === "paid" && order.templateId === templateId && unlocksOf(order.plan, order.addons).includes(format);
 }
 

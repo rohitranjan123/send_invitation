@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AccountButton } from "@/components/auth/AccountButton";
+import { StartButton } from "@/components/start/StartModal";
+import { OfferBar } from "./OfferBar";
 
 /** Top bar shared by the marketing pages. */
 export function SiteHeader({ cta = true }: { cta?: boolean }) {
   return (
+    <>
+    <OfferBar />
     <header className="sticky top-0 z-40 border-b border-stone-900/5 bg-[#fbf7f1]/80 backdrop-blur-xl">
       <a
         href="#main"
@@ -32,11 +36,14 @@ export function SiteHeader({ cta = true }: { cta?: boolean }) {
           <Link href="/#templates" className="hover:text-stone-950">
             Templates
           </Link>
-          <Link href="/#how" className="hover:text-stone-950">
-            How it works
+          <Link href="/#offer" className="hover:text-stone-950">
+            What you get
           </Link>
-          <Link href="/#pricing" className="hover:text-stone-950">
-            Pricing
+          <Link href="/faq" className="hover:text-stone-950">
+            FAQ
+          </Link>
+          <Link href="/contact" className="hover:text-stone-950">
+            Contact
           </Link>
         </nav>
         <div
@@ -44,15 +51,15 @@ export function SiteHeader({ cta = true }: { cta?: boolean }) {
         >
           <AccountButton />
           {cta && (
-            <Link
-              href="/start"
+            <StartButton
               className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b] sm:ml-0"
             >
               Start free <ArrowRight className="size-4" aria-hidden />
-            </Link>
+            </StartButton>
           )}
         </div>
       </div>
     </header>
+    </>
   );
 }

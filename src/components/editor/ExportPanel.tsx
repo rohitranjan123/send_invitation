@@ -5,6 +5,7 @@ import { CheckCircle2, Download, FileText, Film, Loader2, MessageCircle } from "
 import { CheckoutView } from "@/components/commerce/CheckoutView";
 import { ReviewPrompt } from "@/components/commerce/ReviewPrompt";
 import { PublishLive } from "@/components/invite/PublishLive";
+import { MapQrDownloads } from "@/components/commerce/MapQrDownloads";
 import type { useOrder } from "@/components/commerce/useOrder";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -46,20 +47,25 @@ export function ExportPanel({
   templateId: string;
   project: Project;
   music: MusicSettings | null;
-  format?: "mp4" | "pdf";
+  format?: "mp4" | "pdf" | "website";
   orderState: ReturnType<typeof useOrder>;
   draftId?: string | null;
 }) {
   const kind = format === "pdf" ? "PDF" : "video";
-  const unlocked = orderState.unlocks(format === "pdf" ? "pdf" : "video");
+  const unlockKey = format === "pdf" ? "pdf" : format === "website" ? "website" : "video";
+  const unlocked = orderState.unlocks(unlockKey);
+  const order = orderState.orderFor(unlockKey);
+  const websiteOrder = orderState.orderFor("website");
   const [view, setView] = useState<"checkout" | "export">(unlocked ? "export" : "checkout");
+  // Buying something else for the same design (a website after a video).
+  const [extra, setExtra] = useState<"website" | null>(null);
   const [pdfKind, setPdfKind] = useState<"pdf-vector" | "pdf">("pdf-vector");
   const [jobId, setJobId] = useState<string | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
   const [requestError, setRequestError] = useState<string | null>(null);
   // A new version after purchase uses one of the included edits; ask first.
   const [confirmEdit, setConfirmEdit] = useState<{ left: number; allowed: number } | null>(null);
-  const edits = orderState.order?.edits;
+  const edits = order?.edits;
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -96,12 +102,12 @@ export function ExportPanel({
         project,
         music: format === "pdf" ? null : music,
         format: format === "pdf" ? pdfKind : "mp4",
-        orderId: unlocked ? orderState.order?.id : undefined,
+        orderId: unlocked ? order?.id : undefined,
         confirmEdit: agreed || undefined,
       }),
     });
     const body = await res.json();
-    if (body.edits) orderState.setEdits(body.edits);
+    if (body.edits && order) orderState.setEdits(order.id, body.edits);
     if (res.status === 409 && body.needsConfirm) {
       setStatus(null);
       setConfirmEdit({ left: body.edits.left, allowed: body.edits.allowed });
@@ -113,6 +119,56 @@ export function ExportPanel({
       return;
     }
     setJobId(body.jobId);
+  }
+
+  if (extra === "website") {
+    return (
+      <div className="flex flex-col gap-3">
+        <button className="self-start text-sm text-stone-600 underline-offset-4 hover:underline" onClick={() => setExtra(null)}>
+          ← Back to your {kind}
+        </button>
+        <CheckoutView
+          templateId={templateId}
+          format="website"
+          eventCount={events}
+          draftId={draftId ?? undefined}
+          onPaid={(o) => {
+            track("payment_success", { templateId, plan: o.plan });
+            orderState.remember(o);
+            setExtra(null);
+          }}
+          onFreePreview={() => setExtra(null)}
+        />
+      </div>
+    );
+  }
+
+  // Website invites have nothing to render: buy, then publish.
+  if (format === "website") {
+    if (!unlocked) {
+      return (
+        <CheckoutView
+          templateId={templateId}
+          format="website"
+          eventCount={events}
+          draftId={draftId ?? undefined}
+          onPaid={(o) => {
+            track("payment_success", { templateId, plan: o.plan });
+            orderState.remember(o);
+          }}
+          onFreePreview={() => window.open(`/site-preview/${templateId}`, "_blank", "noopener")}
+        />
+      );
+    }
+    return (
+      <div className="flex flex-col gap-4">
+        <p className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-200">
+          <CheckCircle2 className="size-4 shrink-0" aria-hidden /> Paid. Publish your website invite, and update it whenever plans change.
+        </p>
+        {orderState.unlocks("mapQr") && <MapQrDownloads templateId={templateId} project={project} />}
+        {order && <PublishLive templateId={templateId} orderId={order.id} orderIds={orderState.orders.map((o) => o.id)} project={project} music={music} />}
+      </div>
+    );
   }
 
   if (view === "checkout" && !unlocked) {
@@ -240,9 +296,22 @@ export function ExportPanel({
         </p>
       )}
 
-      {unlocked && orderState.order && <PublishLive templateId={templateId} orderId={orderState.order.id} project={project} music={format === "pdf" ? null : music} />}
+      {unlocked && websiteOrder && <PublishLive templateId={templateId} orderId={websiteOrder.id} orderIds={orderState.orders.map((o) => o.id)} project={project} music={music} />}
+      {unlocked && !websiteOrder && (
+        <section aria-labelledby="site-upsell" className="flex flex-col gap-2 rounded-xl bg-gradient-to-br from-[#7a1230] to-[#4f0b1f] p-4 text-amber-50">
+          <h3 id="site-upsell" className="font-medium">
+            Add a website invite
+          </h3>
+          <p className="text-xs text-amber-100/80">One link for guests: an opening animation, every function with maps and calendar, RSVPs and a photo album.</p>
+          <Button onClick={() => setExtra("website")} className="h-10 self-start bg-white text-stone-900 hover:bg-amber-50">
+            See the website invite
+          </Button>
+        </section>
+      )}
 
-      {status?.stage === "done" && unlocked && orderState.order && <ReviewPrompt orderId={orderState.order.id} occasion={project.occasion} />}
+      {unlocked && orderState.unlocks("mapQr") && <MapQrDownloads templateId={templateId} project={project} />}
+
+      {status?.stage === "done" && unlocked && order && <ReviewPrompt orderId={order.id} occasion={project.occasion} />}
     </div>
   );
 }

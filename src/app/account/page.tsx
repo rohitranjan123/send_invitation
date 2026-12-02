@@ -11,6 +11,11 @@ import { ordersForUser } from "@/lib/commerce/orders";
 import { invitesForUser } from "@/lib/invites/store";
 import { getTemplate } from "@/remotion/templates";
 import { AccountDetails } from "./AccountDetails";
+import { headers } from "next/headers";
+import { ReferralCard } from "@/components/invite/ReferralCard";
+import { REFERRAL } from "@/lib/commerce/config";
+import { balance, walletForUser } from "@/lib/commerce/referrals";
+import { StartButton } from "@/components/start/StartModal";
 
 export const metadata: Metadata = { title: "My account · Invite Studio", robots: { index: false } };
 
@@ -21,6 +26,9 @@ async function Account() {
   const user = await currentUser();
   if (!user) redirect("/login?next=/account");
   const invites = invitesForUser(user.id);
+  const wallet = walletForUser(user.id);
+  const h = await headers();
+  const origin = `${h.get("x-forwarded-proto") ?? "http"}://${h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000"}`;
   const orders = ordersForUser(user.id);
 
   return (
@@ -30,12 +38,11 @@ async function Account() {
           <p className="text-xs font-semibold tracking-[0.3em] text-[#9b2335] uppercase">My account</p>
           <h1 className="font-display text-5xl">{user.name || "Welcome"}</h1>
         </div>
-        <Link
-          href="/start"
+        <StartButton
           className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-br from-[#9b2335] to-[#6b1020] px-5 font-medium text-amber-50 shadow-[0_12px_30px_-12px_rgba(107,16,32,0.7)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b]"
         >
           <Plus className="size-4" aria-hidden /> Create a new invitation
-        </Link>
+        </StartButton>
       </header>
 
       <section aria-labelledby="invites" className="flex flex-col gap-3">
@@ -45,9 +52,9 @@ async function Account() {
         {invites.length === 0 ? (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 text-sm text-stone-600 ring-1 ring-stone-200">
             <p>None yet. After you buy a design, “Create my invite link” makes a page with RSVPs; it will be listed here.</p>
-            <Link href="/start" className="inline-flex items-center gap-1 font-medium text-[#7a1230] underline-offset-4 hover:underline">
+            <StartButton className="inline-flex items-center gap-1 font-medium text-[#7a1230] underline-offset-4 hover:underline">
               Make your first invite <ArrowRight className="size-4" aria-hidden />
-            </Link>
+            </StartButton>
           </div>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -70,6 +77,18 @@ async function Account() {
           </ul>
         )}
       </section>
+
+      <ReferralCard
+        origin={origin}
+        r={{
+          code: wallet.code,
+          creditKey: wallet.creditKey,
+          friends: wallet.earned.length,
+          balance: balance(wallet),
+          friendDiscount: REFERRAL.friendDiscount,
+          referrerCredit: REFERRAL.referrerCredit,
+        }}
+      />
 
       <section aria-labelledby="orders" className="flex flex-col gap-3">
         <h2 id="orders" className="text-lg font-semibold">

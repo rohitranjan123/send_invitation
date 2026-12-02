@@ -9,7 +9,7 @@ export type ReferralInfo = { code: string; creditKey: string; friends: number; b
 
 /** The family's referral link and the credit they have earned. */
 export function ReferralCard({ r, origin }: { r: ReferralInfo; origin: string }) {
-  const link = `${origin}/start?ref=${r.code}`;
+  const link = `${origin}/?start=1&ref=${r.code}`;
   const [copied, setCopied] = useState(false);
   const text = `We made our invitation with Invite Studio. If you're planning something, you get ₹${r.friendDiscount} off with our link: ${link}`;
 
@@ -21,8 +21,11 @@ export function ReferralCard({ r, origin }: { r: ReferralInfo; origin: string })
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="font-medium">Friends planning something?</h2>
+          <p className="my-1 text-sm">
+            Your referral code: <span className="rounded bg-white/15 px-2 py-0.5 font-mono font-semibold tracking-wider">{r.code}</span>
+          </p>
           <p className="text-sm text-amber-100/80">
-            They get ₹{r.friendDiscount} off with your link. You get ₹{r.referrerCredit} credit for each friend who buys, to use on a thank-you card, anniversary invite or any design.
+            They get ₹{r.friendDiscount} off with your link or code. You get ₹{r.referrerCredit} credit for each friend who buys, to use on a thank-you card, anniversary invite or any design.
           </p>
         </div>
         <div className="rounded-2xl bg-white/10 px-4 py-2 text-right">
@@ -56,7 +59,7 @@ export function ReferralCard({ r, origin }: { r: ReferralInfo; origin: string })
         </Button>
         {r.balance > 0 && (
           <a
-            href={`/start?credit=${r.creditKey}`}
+            href={`/?start=1&credit=${r.creditKey}`}
             onClick={() => rememberCredit(r.creditKey)}
             className="inline-flex h-9 items-center rounded-lg bg-white px-3 text-sm font-medium text-stone-900 hover:bg-amber-50"
           >
@@ -65,7 +68,7 @@ export function ReferralCard({ r, origin }: { r: ReferralInfo; origin: string })
         )}
       </div>
       <p className="text-[11px] text-amber-100/60">
-        Credit has no cash value and doesn&apos;t expire. Your own link doesn&apos;t give you a discount.
+        Credit has no cash value and doesn&apos;t expire. Your own code doesn&apos;t give you a discount. When signed in, your credit is applied at checkout automatically.
       </p>
     </section>
   );

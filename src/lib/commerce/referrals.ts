@@ -10,7 +10,10 @@ import { REFERRAL } from "./config";
 export type Wallet = {
   code: string;
   creditKey: string;
+  /** The live invite this wallet came with ("" for a wallet made for an account). */
   slug: string;
+  /** The account that owns it, when known. */
+  userId?: string;
   earned: { orderId: string; amount: number; at: number }[];
   /** pending: held for an unpaid order for 30 minutes, then released. */
   spent: { orderId: string; amount: number; at: number; pending?: boolean }[];
@@ -53,6 +56,19 @@ export function walletForInvite(slug: string): Wallet {
   let c = code(6);
   while (w[c]) c = code(6);
   const wallet: Wallet = { code: c, creditKey: randomBytes(12).toString("base64url"), slug, earned: [], spent: [], createdAt: Date.now() };
+  w[c] = wallet;
+  writeJson(FILE, w);
+  return wallet;
+}
+
+/** Every account gets a referral code (and a wallet for the credit it earns). */
+export function walletForUser(userId: string): Wallet {
+  const w = all();
+  const existing = Object.values(w).find((x) => x.userId === userId);
+  if (existing) return existing;
+  let c = code(6);
+  while (w[c]) c = code(6);
+  const wallet: Wallet = { code: c, creditKey: randomBytes(12).toString("base64url"), slug: "", userId, earned: [], spent: [], createdAt: Date.now() };
   w[c] = wallet;
   writeJson(FILE, w);
   return wallet;

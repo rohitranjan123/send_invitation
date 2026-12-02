@@ -305,6 +305,8 @@ export type InvitationProps = {
   watermark?: boolean;
   /** Personal invite links greet the guest by name. */
   guestName?: string;
+  /** Show a map QR code on each function (the add-on, or a labelled preview of it). */
+  mapQr?: "on" | "preview" | null;
 };
 
 /** Default values of the template's own fields (colours). */

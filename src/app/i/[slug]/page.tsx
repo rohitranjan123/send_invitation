@@ -7,6 +7,7 @@ import { REFERRAL } from "@/lib/commerce/config";
 import { walletForInvite } from "@/lib/commerce/referrals";
 import { inviteDetails } from "@/lib/invites/details";
 import { getInvite } from "@/lib/invites/store";
+import { getOrder, orderUnlocks } from "@/lib/commerce/orders";
 import { resolveTemplateProps } from "@/lib/props/resolve";
 import type { MusicSettings } from "@/remotion/schema";
 import { projectSchema } from "@/remotion/slides";
@@ -56,6 +57,7 @@ async function Invite({ params, searchParams }: Props) {
       guest={guest}
       refCode={walletForInvite(slug).code}
       friendDiscount={REFERRAL.friendDiscount}
+      mapQr={orderUnlocks(getOrder(data.invite.orderId), data.invite.templateId, "mapQr") || (data.invite.orderIds ?? []).some((id) => orderUnlocks(getOrder(id), data.invite.templateId, "mapQr"))}
     />
   );
 }

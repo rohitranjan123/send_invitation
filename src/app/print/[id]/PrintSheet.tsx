@@ -53,7 +53,7 @@ export function PrintSheet({ id }: { id: string }) {
           <div key={slide.id} className="print-page">
             <Thumbnail
               component={InvitationComposition}
-              inputProps={{ template, project: single, music: null, watermark: props.watermark }}
+              inputProps={{ template, project: single, music: null, watermark: props.watermark, mapQr: props.mapQr }}
               compositionWidth={template.width}
               compositionHeight={template.height}
               durationInFrames={duration}

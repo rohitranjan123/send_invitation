@@ -7,7 +7,7 @@ import { getTemplate } from "@/remotion/templates";
 const bodySchema = z.object({
   id: z.string().optional(),
   templateId: z.string(),
-  format: z.enum(["video", "pdf"]),
+  format: z.enum(["video", "pdf", "website"]),
   project: projectSchema,
   music: musicSchema.nullable().optional(),
 });

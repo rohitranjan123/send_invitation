@@ -10,9 +10,9 @@ type Live = { slug: string; manageKey: string; url: string; manageUrl: string };
 
 /**
  * Create (or refresh) the live invite page: every function, maps, calendar
- * and RSVP on one link. Comes with any purchase of the design.
+ * and RSVP on one link. Comes with the Website invite or the Event pack.
  */
-export function PublishLive({ templateId, orderId, project, music }: { templateId: string; orderId: string; project: Project; music: MusicSettings | null }) {
+export function PublishLive({ templateId, orderId, orderIds = [], project, music }: { templateId: string; orderId: string; orderIds?: string[]; project: Project; music: MusicSettings | null }) {
   const storeKey = `invite-live:${templateId}`;
   const [live, setLive] = useState<Live | null>(null);
   const [busy, setBusy] = useState(false);
@@ -36,7 +36,7 @@ export function PublishLive({ templateId, orderId, project, music }: { templateI
     const res = await fetch("/api/invites", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ orderId, templateId, project, music, slug: live?.slug, manageKey: live?.manageKey }),
+      body: JSON.stringify({ orderId, orderIds, templateId, project, music, slug: live?.slug, manageKey: live?.manageKey }),
     });
     const body = await res.json().catch(() => ({}));
     setBusy(false);
@@ -56,9 +56,9 @@ export function PublishLive({ templateId, orderId, project, music }: { templateI
         <Globe className="mt-0.5 size-5 shrink-0 text-amber-200" aria-hidden />
         <div>
           <h3 id="live-title" className="font-medium">
-            Live invite page with RSVP
+            Your website invite
           </h3>
-          <p className="text-xs text-amber-100/80">One link for guests: the video, every function with directions and calendar, and RSVP. Included with your purchase.</p>
+          <p className="text-xs text-amber-100/80">One link for guests: an opening animation, every function with directions and calendar, RSVPs and a photo album.</p>
         </div>
       </div>
       {live ? (

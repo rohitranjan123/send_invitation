@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { CalendarPlus, Camera, Check, ChevronRight, Clock, Loader2, MapPin, Megaphone, Minus, Plus, Sparkles } from "lucide-react";
 import { googleCalendarUrl, icsFile, inviteDetails, mapUrl, type EventDetail } from "@/lib/invites/details";
+import { QrCode } from "@/remotion/QrCode";
+import { MusicButton, OpeningCover, Parallax, Petals, Reveal, ScratchReveal, useInviteMusic } from "./SiteParts";
 import type { InviteUpdate } from "@/lib/invites/store";
 import type { MusicSettings, Template } from "@/remotion/schema";
 import type { Project } from "@/remotion/slides";
@@ -13,6 +15,7 @@ const InvitePlayer = dynamic(() => import("./InvitePlayer"), {
   ssr: false,
   loading: () => <div className="aspect-[9/16] w-full animate-pulse bg-stone-800" />,
 });
+const SlideThumb = dynamic(() => import("@/components/editor/SlideThumb"), { ssr: false, loading: () => <div className="h-full w-full bg-[#4a0a18]" /> });
 
 /** The current time, ticking every 30 seconds (null until mounted, so server and browser markup match). */
 function useNow() {
@@ -35,10 +38,11 @@ function countdownLabel(target: number, now: number | null) {
   return days > 0 ? `${days} day${days === 1 ? "" : "s"} ${hours} hr to go` : `${hours} hr ${Math.floor((ms % 3_600_000) / 60_000)} min to go`;
 }
 
-function EventCard({ e, names, pageUrl }: { e: EventDetail; names: string; pageUrl: string }) {
+function EventCard({ e, names, pageUrl, qr, index }: { e: EventDetail; names: string; pageUrl: string; qr: boolean; index: number }) {
   const hasDate = !Number.isNaN(e.startsAt);
   return (
-    <li className="flex flex-col gap-3 rounded-3xl bg-white p-6 ring-1 ring-stone-900/5">
+    <li className="relative flex flex-col gap-3 rounded-3xl bg-white/95 p-6 shadow-[0_20px_50px_-30px_rgba(60,20,10,0.6)] ring-1 ring-stone-900/5 backdrop-blur">
+      <span className="absolute -top-3 left-6 rounded-full bg-[#7a1230] px-3 py-0.5 text-xs font-semibold text-amber-50">{String(index + 1).padStart(2, "0")}</span>
       <h3 className="font-display text-3xl leading-tight text-stone-900">{e.title}</h3>
       <dl className="flex flex-col gap-1.5 text-sm text-stone-700">
         {hasDate && (
@@ -64,6 +68,15 @@ function EventCard({ e, names, pageUrl }: { e: EventDetail; names: string; pageU
       </dl>
       {e.message && <p className="font-display text-lg text-stone-700 italic">{e.message}</p>}
       {e.note && <p className="rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">{e.note}</p>}
+      {qr && (e.venue || e.address || e.mapLink) && (
+        <div className="flex items-center gap-4 rounded-2xl bg-stone-50 p-3 ring-1 ring-stone-900/5">
+          <QrCode value={mapUrl(e)} size={96} title={`QR code: directions to ${e.venue || e.title}`} />
+          <p className="text-sm text-stone-700">
+            <span className="block font-medium text-stone-900">Scan for directions</span>
+            Point another phone&apos;s camera here to open Google Maps.
+          </p>
+        </div>
+      )}
       <div className="flex flex-wrap gap-2 pt-1">
         {(e.venue || e.address) && (
           <a href={mapUrl(e)} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-stone-900 px-4 text-sm font-medium text-white hover:bg-stone-800">
@@ -244,7 +257,13 @@ export function LiveInvite({
   guest,
   refCode,
   friendDiscount,
+  mapQr = false,
+  preview = false,
 }: {
+  /** The map QR add-on (or Event pack) was bought. */
+  mapQr?: boolean;
+  /** The host's preview while editing: no RSVPs are sent. */
+  preview?: boolean;
   refCode: string;
   friendDiscount: number;
   slug: string;
@@ -267,8 +286,17 @@ export function LiveInvite({
   const latest = updates[0];
   const celebrated = now !== null && d.events.length > 0 && d.events[0].startsAt < now;
 
+  const musicPlayer = useInviteMusic(music);
+  const firstSlide = project.slides[0];
+  const saveDate = d.events.find((e) => e.dateLabel);
+
   return (
     <div className="min-h-screen bg-[#fbf7f1] text-stone-900" dir="ltr">
+      <OpeningCover names={d.names} guest={guest} onOpen={musicPlayer.play} />
+      {musicPlayer.has && <MusicButton playing={musicPlayer.playing} onToggle={musicPlayer.toggle} />}
+      {preview && (
+        <div className="sticky top-0 z-40 bg-amber-300 px-4 py-1.5 text-center text-xs font-semibold text-stone-900">Preview · RSVPs are switched off until you publish</div>
+      )}
       {latest && (
         <div role="status" className="sticky top-0 z-30 flex items-center justify-center gap-2 bg-[#7a1230] px-4 py-3 text-center text-sm text-amber-50">
           <Megaphone className="size-4 shrink-0" aria-hidden />
@@ -279,69 +307,111 @@ export function LiveInvite({
         </div>
       )}
 
-      <main className="mx-auto flex max-w-xl flex-col gap-10 px-5 py-10">
-        <header className="flex flex-col items-center gap-4 text-center">
-          {guest && <p className="text-sm tracking-wide text-stone-600">Dear {guest},</p>}
-          <p className="text-xs font-semibold tracking-[0.3em] text-[#9b2335] uppercase">You are invited</p>
-          <h1 className="font-display text-5xl leading-[1.05] text-stone-900 sm:text-6xl" dir={d.dir}>
+      {/* Hero: the design itself as a slow background, names in front, petals between */}
+      <header className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-[#2a0610] text-center">
+        <Parallax speed={0.45} className="absolute inset-0">
+          {/* "cover" the screen with the 9:16 design */}
+          <div className="absolute top-1/2 left-1/2 w-[max(100%,calc(100svh*0.5625))] -translate-x-1/2 -translate-y-1/2 opacity-60 blur-[3px]">
+            {firstSlide && <SlideThumb template={template} project={project} slide={firstSlide} />}
+          </div>
+        </Parallax>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-[#fbf7f1]" aria-hidden />
+        <Petals />
+        <Parallax speed={-0.12} className="relative z-10 flex flex-col items-center gap-5 px-6">
+          {guest && <p className="text-sm tracking-wide text-amber-50/90">Dear {guest},</p>}
+          <p className="text-xs font-semibold tracking-[0.35em] text-amber-200 uppercase">You are invited</p>
+          <h1 className="font-display text-6xl leading-[1.02] text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.5)] sm:text-7xl" dir={d.dir}>
             {d.names}
           </h1>
           {countdown && (
-            <p className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-sm text-stone-700 ring-1 ring-stone-900/10">
+            <p className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-4 py-1.5 text-sm text-stone-800 shadow">
               <Sparkles className="size-4 text-[#b8860b]" aria-hidden /> {next?.title} · {countdown}
             </p>
           )}
-        </header>
+          <span className="mt-8 animate-bounce text-xs tracking-[0.3em] text-white/80 uppercase motion-reduce:animate-none">Scroll</span>
+        </Parallax>
+      </header>
 
-        <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-[28px] bg-black shadow-[0_30px_60px_-20px_rgba(60,20,10,0.5)] ring-8 ring-stone-900">
-          <InvitePlayer template={template} project={project} music={music} guestName={guest} />
-        </div>
-        <p className="-mt-6 text-center text-xs text-stone-500">Tap the speaker to hear the music</p>
+      <main className="relative mx-auto flex max-w-xl flex-col gap-16 px-5 pb-16">
+        {saveDate && (
+          <Reveal>
+            <section aria-label="Save the date" className="-mt-10 rounded-3xl bg-white shadow-[0_30px_60px_-30px_rgba(60,20,10,0.5)] ring-1 ring-stone-900/5">
+              <ScratchReveal label="Scratch to reveal the date">
+                <p className="text-xs font-semibold tracking-[0.3em] text-[#9b2335] uppercase">Save the date</p>
+                <p className="mt-2 font-display text-4xl text-stone-900">{saveDate.dateLabel}</p>
+                {saveDate.timeLabel && <p className="text-stone-600">{saveDate.timeLabel}</p>}
+              </ScratchReveal>
+            </section>
+          </Reveal>
+        )}
+
+        <Reveal>
+          <section aria-labelledby="film-title" className="flex flex-col items-center gap-4">
+            <h2 id="film-title" className="font-display text-3xl text-stone-900">
+              Our invitation
+            </h2>
+            <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-[28px] bg-black shadow-[0_30px_60px_-20px_rgba(60,20,10,0.5)] ring-8 ring-stone-900">
+              <InvitePlayer template={template} project={project} music={null} guestName={guest} />
+            </div>
+          </section>
+        </Reveal>
 
         {d.events.length > 0 && (
-          <section aria-labelledby="events-title" className="flex flex-col gap-4">
-            <h2 id="events-title" className="text-center font-display text-3xl text-stone-900">
-              {d.events.length > 1 ? "The celebrations" : "The celebration"}
-            </h2>
-            <ol className="flex flex-col gap-4" dir={d.dir}>
-              {d.events.map((e) => (
-                <EventCard key={e.id} e={e} names={d.names} pageUrl={pageUrl} />
+          <section aria-labelledby="events-title" className="flex flex-col gap-6">
+            <Reveal>
+              <h2 id="events-title" className="text-center font-display text-4xl text-stone-900">
+                {d.events.length > 1 ? "The celebrations" : "The celebration"}
+              </h2>
+            </Reveal>
+            <ol className="relative flex flex-col gap-8 border-l-2 border-dashed border-[#e0b050]/60 pl-5" dir={d.dir}>
+              {d.events.map((e, i) => (
+                <Reveal key={e.id} delay={80}>
+                  <EventCard e={e} names={d.names} pageUrl={pageUrl} qr={mapQr} index={i} />
+                </Reveal>
               ))}
             </ol>
           </section>
         )}
 
-        <section aria-labelledby="rsvp-title" className="flex flex-col gap-4">
-          <h2 id="rsvp-title" className="text-center font-display text-3xl text-stone-900">
-            Will you join us?
-          </h2>
-          {rsvpOpen ? (
-            <RsvpForm slug={slug} events={d.events} couple={d.couple} invitedAs={guest} />
-          ) : (
-            <p className="rounded-3xl bg-white p-6 text-center text-stone-600 ring-1 ring-stone-900/5">RSVPs are closed. Please contact the family directly.</p>
-          )}
-        </section>
+        <Reveal>
+          <section aria-labelledby="rsvp-title" className="flex flex-col gap-4">
+            <h2 id="rsvp-title" className="text-center font-display text-4xl text-stone-900">
+              Will you join us?
+            </h2>
+            {preview ? (
+              <p className="rounded-3xl bg-white p-6 text-center text-stone-600 ring-1 ring-stone-900/5">Guests answer here once your invite is published.</p>
+            ) : rsvpOpen ? (
+              <RsvpForm slug={slug} events={d.events} couple={d.couple} invitedAs={guest} />
+            ) : (
+              <p className="rounded-3xl bg-white p-6 text-center text-stone-600 ring-1 ring-stone-900/5">RSVPs are closed. Please contact the family directly.</p>
+            )}
+          </section>
+        </Reveal>
 
-        <Link
-          href={`/i/${slug}/album`}
-          className="group flex items-center gap-4 rounded-3xl bg-white p-5 ring-1 ring-stone-900/5 transition hover:ring-[#9b2335]/40"
-        >
-          <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#fbeee6] text-[#9b2335]">
-            <Camera className="size-6" aria-hidden />
-          </span>
-          <span className="flex-1">
-            <span className="block font-display text-2xl text-stone-900">Photo album</span>
-            <span className="block text-sm text-stone-600">
-              {celebrated ? "Add the photos you took, and see everyone else's." : "During and after the celebration, share your photos with the family here."}
-            </span>
-          </span>
-          <ChevronRight className="size-5 text-stone-400 transition group-hover:translate-x-0.5" aria-hidden />
-        </Link>
+        {!preview && (
+          <Reveal>
+            <Link
+              href={`/i/${slug}/album`}
+              className="group flex items-center gap-4 rounded-3xl bg-white p-5 ring-1 ring-stone-900/5 transition hover:ring-[#9b2335]/40"
+            >
+              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#fbeee6] text-[#9b2335]">
+                <Camera className="size-6" aria-hidden />
+              </span>
+              <span className="flex-1">
+                <span className="block font-display text-2xl text-stone-900">Photo album</span>
+                <span className="block text-sm text-stone-600">
+                  {celebrated ? "Add the photos you took, and see everyone else's." : "During and after the celebration, share your photos with the family here."}
+                </span>
+              </span>
+              <ChevronRight className="size-5 text-stone-400 transition group-hover:translate-x-0.5" aria-hidden />
+            </Link>
+          </Reveal>
+        )}
       </main>
 
       <footer className="border-t border-stone-900/5 px-5 py-8 text-center text-sm text-stone-600">
         Made with <span className="font-display text-base text-stone-800">Invite Studio</span> ·{" "}
-        <Link href={`/start?from=invite&ref=${refCode}`} className="font-medium text-[#7a1230] underline underline-offset-4">
+        <Link href={`/?start=1&from=invite&ref=${refCode}`} className="font-medium text-[#7a1230] underline underline-offset-4">
           Make your own invitation
         </Link>
         <span className="mt-1 block text-xs text-stone-500">₹{friendDiscount} off for friends of the family, through this link.</span>

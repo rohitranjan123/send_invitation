@@ -1,34 +1,40 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { unlocksOf, type AddonId, type PlanId } from "@/lib/commerce/config";
+import { unlocksOf, type AddonId, type PlanId, type Unlock } from "@/lib/commerce/config";
 import { fetchJsonOnce } from "@/lib/client/fetch-once";
 
 export type Edits = { used: number; allowed: number; left: number };
-type OrderInfo = { id: string; templateId: string; plan: PlanId; addons: AddonId[]; status: "created" | "paid"; edits?: Edits };
+export type OrderInfo = { id: string; templateId: string; plan: PlanId; addons: AddonId[]; status: "created" | "paid"; edits?: Edits };
 
 const KEY = "invite-orders";
 
-function readIds(): Record<string, string> {
+/** Paid order ids per design in this browser (older versions kept one id). */
+function readIds(): Record<string, string[]> {
   try {
-    return JSON.parse(localStorage.getItem(KEY) ?? "{}");
+    const raw = JSON.parse(localStorage.getItem(KEY) ?? "{}") as Record<string, string | string[]>;
+    return Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, Array.isArray(v) ? v : [v]]));
   } catch {
     return {};
   }
 }
 
 /**
- * The paid order (if any) for a template, remembered in this browser.
- * The server re-checks the order on every export, so this only drives the UI.
+ * The paid orders for a design, remembered in this browser. A design can
+ * have several (say a video, then a website added later); what they unlock
+ * adds up. The server re-checks the order on every export, so this only
+ * drives the screen.
  */
 export function useOrder(templateId: string) {
-  const [order, setOrder] = useState<OrderInfo | null>(null);
+  const [orders, setOrders] = useState<OrderInfo[]>([]);
 
   useEffect(() => {
-    const id = readIds()[templateId];
-    if (!id) return;
+    const ids = readIds()[templateId] ?? [];
+    if (!ids.length) return;
     let live = true;
-    fetchJsonOnce<OrderInfo>(`/api/orders/${id}`).then((o) => live && o?.status === "paid" && setOrder(o));
+    Promise.all(ids.map((id) => fetchJsonOnce<OrderInfo>(`/api/orders/${id}`))).then((list) => {
+      if (live) setOrders(list.filter((o): o is OrderInfo => o?.status === "paid"));
+    });
     return () => {
       live = false;
     };
@@ -37,18 +43,23 @@ export function useOrder(templateId: string) {
   const remember = useCallback(
     (o: OrderInfo) => {
       try {
-        localStorage.setItem(KEY, JSON.stringify({ ...readIds(), [templateId]: o.id }));
+        const all = readIds();
+        all[templateId] = [...(all[templateId] ?? []).filter((x) => x !== o.id), o.id];
+        localStorage.setItem(KEY, JSON.stringify(all));
       } catch {
         // Private mode: the order still works for this session
       }
-      setOrder(o);
+      setOrders((list) => [...list.filter((x) => x.id !== o.id), o]);
     },
     [templateId],
   );
 
-  /** Rounds of changes left after purchase, as the server last reported them. */
-  const setEdits = useCallback((edits: Edits) => setOrder((o) => (o ? { ...o, edits } : o)), []);
+  /** The order that unlocks something (the latest, if several do). */
+  const orderFor = useCallback((u: Unlock) => [...orders].reverse().find((o) => unlocksOf(o.plan, o.addons).includes(u)) ?? null, [orders]);
+  const unlocks = useCallback((u: Unlock) => !!orderFor(u), [orderFor]);
 
-  const unlocks = useCallback((f: "video" | "pdf") => !!order && order.status === "paid" && unlocksOf(order.plan, order.addons).includes(f), [order]);
-  return { order, unlocks, remember, setEdits };
+  /** Rounds of changes left after purchase, as the server last reported them for an order. */
+  const setEdits = useCallback((orderId: string, edits: Edits) => setOrders((list) => list.map((o) => (o.id === orderId ? { ...o, edits } : o))), []);
+
+  return { orders, orderFor, unlocks, remember, setEdits };
 }

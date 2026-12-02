@@ -1,4 +1,5 @@
 import { slideValues } from "@/remotion/build";
+import { directionsUrl, safeMapLink } from "@/remotion/maps";
 import { LANGUAGES } from "@/remotion/i18n";
 import { OCCASIONS } from "@/remotion/occasions";
 import type { Template } from "@/remotion/schema";
@@ -15,6 +16,8 @@ export type EventDetail = {
   address: string;
   note: string;
   message: string;
+  /** A Google Maps link the host pasted, if any. */
+  mapLink: string;
   /** Milliseconds since epoch, India time; NaN when no date. */
   startsAt: number;
 };
@@ -48,6 +51,7 @@ export function inviteDetails(template: Template, project: Project) {
         address: v.address,
         note: v.note,
         message: v.message,
+        mapLink: safeMapLink(v.mapLink),
         startsAt,
       };
     })
@@ -104,4 +108,7 @@ export function icsFile(e: EventDetail, names: string, url: string) {
   ].join("\r\n");
 }
 
-export const mapUrl = (e: EventDetail) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([e.venue, e.address].filter(Boolean).join(", "))}`;
+export { safeMapLink } from "@/remotion/maps";
+
+/** Directions: the host's own Maps link, or a search for the venue and address. */
+export const mapUrl = (e: Pick<EventDetail, "mapLink" | "venue" | "address">) => directionsUrl(e);
