@@ -26,7 +26,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           <div style={{ fontSize: 86, fontWeight: 700, lineHeight: 1.05 }}>{d?.names ?? "Our celebration"}</div>
           {first && <div style={{ fontSize: 36, color: "#f5d9a8" }}>{[first.title, first.dateLabel].filter(Boolean).join(" · ")}</div>}
           {first?.venue && <div style={{ fontSize: 30, color: "#f5d9a8" }}>{first.venue}</div>}
-          <div style={{ fontSize: 26, color: "#e9c9a0", marginTop: 12 }}>Tap to open the invitation and RSVP</div>
+          <div style={{ fontSize: 26, color: "#e9c9a0", marginTop: 12 }}>{"Tap to open the invitation and tell them if you're coming"}</div>
         </div>
         {poster && (
            

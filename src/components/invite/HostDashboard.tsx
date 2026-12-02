@@ -89,7 +89,7 @@ export function HostDashboard({ slug, template }: { slug: string; template: Temp
     .filter(Boolean)
     .slice(0, 500);
   const personal = (n: string) => `${guestUrl}?to=${encodeURIComponent(n)}`;
-  const waText = (n: string) => `Dear ${n},\nYou are warmly invited to ${details.names}'s ${details.occasionLabel.toLowerCase()}. All the details, and the RSVP, are here:\n${personal(n)}`;
+  const waText = (n: string) => `Dear ${n},\nYou are warmly invited to ${details.names}'s ${details.occasionLabel.toLowerCase()}. All the details are here, and you can tell us if you're coming:\n${personal(n)}`;
 
   const csv = () => {
     const rows = [["Name", "Phone", "People", "Attending", "Side", "Message", "Invited as", "Answered"]];
@@ -147,7 +147,7 @@ export function HostDashboard({ slug, template }: { slug: string; template: Temp
         </div>
       </header>
 
-      <section aria-label="RSVP summary" className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <section aria-label="Replies summary" className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Replies" value={rsvps.length} />
         <Stat label="People coming" value={people} />
         <Stat label="Can't come" value={rsvps.length - coming.length} />
@@ -264,7 +264,7 @@ export function HostDashboard({ slug, template }: { slug: string; template: Temp
               }}
               className="accent-[#7a1230]"
             />
-            Accepting RSVPs
+            Accepting replies
           </label>
         </div>
         {rsvps.length === 0 ? (

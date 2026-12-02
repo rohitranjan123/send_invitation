@@ -3,7 +3,7 @@
  *   guided start (no sign-in) → pick a design with its own price → add a photo →
  *   create an account at checkout with a WhatsApp code → pay on the mock
  *   payment sheet → render and download the video →
- *   publish the live invite → a guest RSVPs → the host sees it →
+ *   publish the live invite → a guest replies → the host sees it →
  *   receipts and alerts land in the development inbox.
  *
  *   npm run e2e                       (BASE_URL defaults to http://localhost:3000)
@@ -196,7 +196,7 @@ try {
   }, page);
 
   const guest = await context.newPage();
-  await check("A guest opens the website invite (doors, QR) and RSVPs", async () => {
+  await check("A guest opens the website invite (doors, QR) and replies", async () => {
     await guest.goto(`${live.url}?to=${encodeURIComponent("Sharma Family")}`);
     await guest.getByRole("button", { name: /Tap to open/ }).click();
     await guest.getByText("Dear Sharma Family,").first().waitFor();
@@ -212,19 +212,19 @@ try {
     await page.getByRole("cell", { name: /Sharma Family/ }).waitFor({ timeout: 30_000 });
   }, page);
 
-  await check("Receipt and RSVP alert are in the development inbox", async () => {
+  await check("Receipt and guest reply alert are in the development inbox", async () => {
     const receipt = await inbox(page, (m) => m.kind === "Payment receipt" && m.to.endsWith(PHONE));
-    const alert = await inbox(page, (m) => m.kind === "New RSVP" && m.to.endsWith(PHONE));
+    const alert = await inbox(page, (m) => m.kind === "New guest reply" && m.to.endsWith(PHONE));
     if (!receipt.length) throw new Error("No payment receipt");
     if (!receipt[0].text.includes(`Payment of ${shownTotal}`)) throw new Error(`receipt "${receipt[0].text.slice(0, 60)}" doesn't match ${shownTotal}`);
-    if (!alert.length) throw new Error("No RSVP alert");
+    if (!alert.length) throw new Error("No guest reply alert");
     await page.goto(`${BASE}/dev/inbox`);
     await page.getByText("Payment receipt").first().waitFor();
   }, page);
 
   await check("My account lists the live invite and purchase", async () => {
     await page.goto(`${BASE}/account`);
-    await page.getByRole("link", { name: /RSVPs and guest links/ }).first().waitFor();
+    await page.getByRole("link", { name: /Guest list and replies/ }).first().waitFor();
     await page.getByText("Purchases").waitFor();
     await page.getByRole("link", { name: /Create a new invitation/ }).waitFor();
     await page.getByText("Your referral code:").waitFor();

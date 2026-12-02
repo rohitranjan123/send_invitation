@@ -27,7 +27,7 @@ const sections: LegalSection[] = [
   {
     title: "What we provide",
     body: [
-      "The Service lets you personalise invitation designs, preview them, and, after payment, download them as video or PDF files and publish a live invite page with RSVP features.",
+      "The Service lets you personalise invitation designs, preview them, and, after payment, download them as video or PDF files and publish a website invite where guests can reply.",
       "Live invite pages and free previews may show our name, a small credit and a link to the Service. Paid downloads do not carry the watermark.",
       "Free previews carry a watermark. Removing, covering, cropping out or otherwise defeating the watermark, or capturing the preview by screen recording or any other means to avoid paying, is a breach of these terms.",
       "We may change, add or withdraw templates, features, music, fonts and prices at any time. We try to keep the Service available but do not promise it will be uninterrupted, error-free or available at any particular time, including close to your event date.",
@@ -45,7 +45,7 @@ const sections: LegalSection[] = [
   {
     title: "Your content",
     body: [
-      "\"Your content\" means the names, text, dates, photos, guest lists, RSVPs and anything else you or your guests add. You keep ownership of your content.",
+      "\"Your content\" means the names, text, dates, photos, guest lists, guest replies and anything else you or your guests add. You keep ownership of your content.",
       "You grant us a worldwide, non-exclusive, royalty-free licence to host, store, copy, process, adapt (for example resize, crop or remove backgrounds), display and transmit your content as needed to provide, secure and improve the Service. This licence ends when your content is deleted from the Service, except for copies we must keep by law or in routine backups for a limited time.",
       "If you send us ideas, suggestions or feedback, we may use them freely, without any obligation or payment to you.",
       "With your separate permission only, we may show your finished invite as an example in our marketing. You can withdraw that permission at any time.",
@@ -78,17 +78,17 @@ const sections: LegalSection[] = [
     ],
   },
   {
-    title: "Live invite pages, RSVPs and messages",
+    title: "Website invites, guest replies and messages",
     body: [
-      "Live invite pages can be opened by anyone who has the link. You decide who receives it. Management links give full control of RSVPs and must be kept private.",
-      "You are responsible for having your guests' permission to send them invitations and messages, and for how you use the RSVP information you receive. We process guest data for you to run the invite page.",
-      "We may keep a live invite page online for up to 12 months after the last event date, after which we may remove it and its RSVPs and photos. Download anything you want to keep.",
+      "Live invite pages can be opened by anyone who has the link. You decide who receives it. Management links give full control of guest replies and must be kept private.",
+      "You are responsible for having your guests' permission to send them invitations and messages, and for how you use the replies you receive. We process guest data for you to run the invite page.",
+      "We may keep a live invite page online for up to 12 months after the last event date, after which we may remove it and its guest replies and photos. Download anything you want to keep.",
     ],
   },
   {
     title: "Content others add, and takedowns",
     body: [
-      "For content added by you or your guests (such as photos in a guest album, RSVP messages or uploaded music), we act as an intermediary under the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021. We do not check this content before it appears and are not responsible for it.",
+      "For content added by you or your guests (such as photos in a guest album, guest reply messages or uploaded music), we act as an intermediary under the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021. We do not check this content before it appears and are not responsible for it.",
       "If you believe any content on the Service is unlawful or infringes your rights, write to our Grievance Officer with the link and the reason. We act on valid complaints within the time the law requires, and may remove content, without notice, while we look into it.",
     ],
   },

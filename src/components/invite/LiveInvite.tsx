@@ -141,7 +141,7 @@ function RsvpForm({ slug, events, couple, invitedAs }: { slug: string; events: E
           <Check className="size-6" aria-hidden />
         </span>
         <p className="font-display text-3xl text-stone-900">{state === "yes" ? `Thank you, ${name.trim()}!` : "Thank you for letting us know"}</p>
-        <p className="text-stone-600">{state === "yes" ? "Your RSVP is saved. We can't wait to celebrate with you." : "You'll be missed. Your message has been passed on."}</p>
+        <p className="text-stone-600">{state === "yes" ? "Your reply is saved. We can't wait to celebrate with you." : "You'll be missed. Your message has been passed on."}</p>
         <button onClick={() => setState("idle")} className="mt-2 text-sm text-stone-500 underline underline-offset-4">
           Change my answer
         </button>
@@ -295,7 +295,7 @@ export function LiveInvite({
       <OpeningCover names={d.names} guest={guest} onOpen={musicPlayer.play} />
       {musicPlayer.has && <MusicButton playing={musicPlayer.playing} onToggle={musicPlayer.toggle} />}
       {preview && (
-        <div className="sticky top-0 z-40 bg-amber-300 px-4 py-1.5 text-center text-xs font-semibold text-stone-900">Preview · RSVPs are switched off until you publish</div>
+        <div className="sticky top-0 z-40 bg-amber-300 px-4 py-1.5 text-center text-xs font-semibold text-stone-900">Preview · guests can reply once you publish</div>
       )}
       {latest && (
         <div role="status" className="sticky top-0 z-30 flex items-center justify-center gap-2 bg-[#7a1230] px-4 py-3 text-center text-sm text-amber-50">
@@ -383,7 +383,7 @@ export function LiveInvite({
             ) : rsvpOpen ? (
               <RsvpForm slug={slug} events={d.events} couple={d.couple} invitedAs={guest} />
             ) : (
-              <p className="rounded-3xl bg-white p-6 text-center text-stone-600 ring-1 ring-stone-900/5">RSVPs are closed. Please contact the family directly.</p>
+              <p className="rounded-3xl bg-white p-6 text-center text-stone-600 ring-1 ring-stone-900/5">Replies are closed. Please contact the family directly.</p>
             )}
           </section>
         </Reveal>

@@ -58,7 +58,7 @@ export function PublishLive({ templateId, orderId, orderIds = [], project, music
           <h3 id="live-title" className="font-medium">
             Your website invite
           </h3>
-          <p className="text-xs text-amber-100/80">One link for guests: an opening animation, every function with directions and calendar, RSVPs and a photo album.</p>
+          <p className="text-xs text-amber-100/80">One link for guests: an opening animation, every function with directions and calendar, guest replies and a photo album.</p>
         </div>
       </div>
       {live ? (
@@ -68,7 +68,7 @@ export function PublishLive({ templateId, orderId, orderIds = [], project, music
               <ExternalLink className="size-4" aria-hidden /> Guest page
             </a>
             <a href={live.manageUrl} target="_blank" rel="noopener noreferrer" className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white/15 px-3 text-sm font-medium text-white ring-1 ring-white/30 hover:bg-white/25">
-              <Settings className="size-4" aria-hidden /> RSVPs and guest links
+              <Settings className="size-4" aria-hidden /> Guest list and replies
             </a>
             <Button size="sm" variant="ghost" className="h-9 text-amber-50 hover:bg-white/10 hover:text-white" onClick={publish} disabled={busy}>
               {busy ? <Loader2 className="animate-spin" /> : <RefreshCw />} Update with my latest changes
@@ -76,10 +76,10 @@ export function PublishLive({ templateId, orderId, orderIds = [], project, music
           </div>
           {done && (
             <p className="text-xs text-amber-200" role="status">
-              {done === "created" ? "Your invite page is live. Open “RSVPs and guest links” to send each guest a personal link." : "Live page updated. Guests see the changes straight away."}
+              {done === "created" ? "Your invite page is live. Open “Guest list and replies” to send each guest a personal link." : "Live page updated. Guests see the changes straight away."}
             </p>
           )}
-          <p className="text-[11px] text-amber-100/70">Keep the RSVP link private: anyone with it can see replies.</p>
+          <p className="text-[11px] text-amber-100/70">Keep the guest list link private: anyone with it can see the replies.</p>
         </div>
       ) : (
         <Button onClick={publish} disabled={busy} className="h-10 bg-white text-stone-900 hover:bg-amber-50">

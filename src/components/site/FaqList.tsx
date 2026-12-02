@@ -49,7 +49,7 @@ export function FaqList({ groups }: { groups: FaqGroup[] }) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search: refund, RSVP, Hindi, QR code…"
+            placeholder="Search: refund, guest replies, Hindi, QR code…"
             className="h-12 w-full rounded-full bg-white pr-4 pl-12 text-base ring-1 ring-stone-900/10 outline-none focus:ring-2 focus:ring-[#b8860b]"
           />
         </label>

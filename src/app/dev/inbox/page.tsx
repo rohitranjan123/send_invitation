@@ -69,7 +69,7 @@ export default function DevInbox() {
       </div>
 
       {error && <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-200">{error}</p>}
-      {msgs && shown.length === 0 && <p className="rounded-xl bg-white p-6 text-center text-sm text-stone-500 ring-1 ring-stone-200">No messages yet. Sign in, buy or RSVP and they appear here.</p>}
+      {msgs && shown.length === 0 && <p className="rounded-xl bg-white p-6 text-center text-sm text-stone-500 ring-1 ring-stone-200">No messages yet. Sign in, buy or reply to an invite and they appear here.</p>}
 
       <ul className="flex flex-col gap-3">
         {shown.map((m) => {

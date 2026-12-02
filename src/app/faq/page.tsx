@@ -9,7 +9,7 @@ import { whatsappLink } from "@/lib/site/contact";
 
 export const metadata: Metadata = {
   title: "Questions and answers · Invite Studio",
-  description: "Everything about video, PDF and website invitations: prices, offers, changes after purchase, RSVPs, languages, the map QR code and more.",
+  description: "Everything about video, PDF and website invitations: prices, offers, changes after purchase, guest replies (RSVP), languages, the map QR code and more.",
 };
 
 export default function FaqPage() {

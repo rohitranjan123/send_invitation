@@ -81,7 +81,7 @@ export type StartPreset = { format?: StartFormat; occasion?: OccasionId; languag
 const KINDS: { id: StartFormat | "custom"; title: string; text: string; icon: LucideIcon }[] = [
   { id: "video", title: "Video invite", text: "Animated, with music. Perfect for WhatsApp.", icon: Film },
   { id: "pdf", title: "PDF card", text: "Elegant pages, print-ready or for sharing.", icon: FileText },
-  { id: "website", title: "Website invite", text: "Opening doors, scroll effects, RSVP and maps.", icon: Globe },
+  { id: "website", title: "Website invite", text: "Opening doors, scroll effects, guest replies and maps.", icon: Globe },
   { id: "custom", title: "Made for you", text: "Tell us what you want; our designers make it.", icon: PenTool },
 ];
 

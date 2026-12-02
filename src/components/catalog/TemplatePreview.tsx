@@ -29,7 +29,7 @@ export function openTemplatePreview(id: string, format: Format) {
 const FEATURES: Record<Format, string[]> = {
   video: ["Edit online and preview free", "HD and WhatsApp-size video", `${LIMITS.freeEdits} rounds of changes after purchase`, "Music you can trim"],
   pdf: ["Edit online and preview free", "Print-ready and image PDF", `${LIMITS.freeEdits} rounds of changes after purchase`, "Share on WhatsApp or print"],
-  website: ["Opening doors, scroll effects, music", "RSVPs, maps and calendar", "Personal links for each guest", "Update details any time"],
+  website: ["Opening doors, scroll effects, music", "Guests reply if they're coming; maps and calendar", "Personal links for each guest", "Update details any time"],
 };
 
 /** The template preview window: the design itself, likes and shares, price and the way into the editor. */

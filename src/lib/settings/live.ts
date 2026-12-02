@@ -60,7 +60,7 @@ export const CONTENT = {
 export const SEO = {
   siteUrl: process.env.APP_URL ?? "http://localhost:3000",
   title: "Invite Studio: video, PDF and website invitations for Indian celebrations",
-  description: "Make wedding, engagement, birthday, griha pravesh and puja invitations as an animated video, a printable PDF card or a website with RSVP. 12 Indian languages. Free to try.",
+  description: "Make wedding, engagement, birthday, griha pravesh and puja invitations as an animated video, a printable PDF card or a website where guests reply (RSVP). 12 Indian languages. Free to try.",
   keywords: ["wedding invitation video", "e-invite", "digital wedding card", "PDF invitation", "invitation website", "griha pravesh invitation", "birthday invitation video", "Hindi wedding card"],
   allowAiCrawlers: true,
   googleVerification: "",

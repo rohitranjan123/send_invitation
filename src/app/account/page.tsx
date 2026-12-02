@@ -51,7 +51,7 @@ async function Account() {
         </h2>
         {invites.length === 0 ? (
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 text-sm text-stone-600 ring-1 ring-stone-200">
-            <p>None yet. After you buy a design, “Create my invite link” makes a page with RSVPs; it will be listed here.</p>
+            <p>None yet. After you buy a design, “Create my invite link” makes a page where guests reply; it will be listed here.</p>
             <StartButton className="inline-flex items-center gap-1 font-medium text-[#7a1230] underline-offset-4 hover:underline">
               Make your first invite <ArrowRight className="size-4" aria-hidden />
             </StartButton>
@@ -69,7 +69,7 @@ async function Account() {
                     <ExternalLink className="size-4" aria-hidden /> Guest page
                   </a>
                   <a href={`/i/${i.slug}/manage?key=${i.manageKey}`} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-stone-900 px-3 text-sm text-white hover:bg-stone-800">
-                    <Settings className="size-4" aria-hidden /> RSVPs and guest links
+                    <Settings className="size-4" aria-hidden /> Guest list and replies
                   </a>
                 </div>
               </li>

@@ -24,7 +24,7 @@ const OFFERS = [
     format: "website" as const,
     title: "Website invite",
     text: "A link guests open like an envelope: doors swing open, the page moves as they scroll.",
-    points: ["Scratch-to-reveal date, countdown, music", "RSVPs with a dashboard and alerts", "Maps, calendar, photo album"],
+    points: ["Scratch-to-reveal date, countdown, music", "Guests reply coming or not; you see the list", "Maps, calendar, photo album"],
   },
 ];
 

@@ -20,7 +20,7 @@ export async function POST(request: Request, ctx: RouteCtx) {
   const { slug } = await ctx.params;
   const invite = getInvite(slug);
   if (!invite) return Response.json({ error: "Invite not found" }, { status: 404 });
-  if (!invite.rsvpOpen) return Response.json({ error: "RSVPs are closed for this invite" }, { status: 409 });
+  if (!invite.rsvpOpen) return Response.json({ error: "Replies are closed for this invite" }, { status: 409 });
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     const nameMissing = parsed.error.issues.some((i) => i.path[0] === "name");
@@ -35,7 +35,7 @@ export async function POST(request: Request, ctx: RouteCtx) {
     addDevMessage({
       channel: "whatsapp",
       to: `+${host.phone}`,
-      kind: "New RSVP",
+      kind: "New guest reply",
       text: data.attending.length ? `${data.name} is coming (${Math.max(1, data.guests)} people). See all replies in your invite dashboard.` : `${data.name} can't make it. See all replies in your invite dashboard.`,
     });
   }

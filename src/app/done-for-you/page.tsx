@@ -21,7 +21,7 @@ const INCLUDED = [
   "Video and PDF versions if you need both",
   "Your language and script, checked by hand",
   "Music of your choice, trimmed to fit",
-  "Live invite page with RSVP and guest links",
+  "Website invite with guest replies and personal guest links",
   "HD and WhatsApp-size files",
 ];
 

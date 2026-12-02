@@ -21,7 +21,7 @@ const VALUES = [
   { icon: Palette, title: "Made to be beautiful", text: "Original, hand-finished designs with motion that feels like the occasion, not a slideshow." },
   { icon: Languages, title: "In your language", text: "Fonts, wording and dates change with the language, from Hindi and Tamil to Urdu, so every elder can read it." },
   { icon: Sparkles, title: "Minutes, not days", text: "See your own names on real designs straight away. No back-and-forth with a designer unless you want one." },
-  { icon: Globe, title: "More than a file", text: "A website invite with RSVPs, maps, personal guest links and a shared album keeps the whole celebration in one place." },
+  { icon: Globe, title: "More than a file", text: "A website invite where guests reply, with maps, personal guest links and a shared album keeps the whole celebration in one place." },
   { icon: ShieldCheck, title: "Honest by design", text: "Free previews, prices with GST included, real sales with real end dates, and no fake reviews or pressure tactics." },
   { icon: HeartHandshake, title: "People behind it", text: "A real person answers on WhatsApp, day and night, and our designers can make the whole invite for you." },
 ];

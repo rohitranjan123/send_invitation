@@ -32,7 +32,7 @@ const sections: LegalSection[] = [
     title: "Why we use it",
     body: [
       [
-        "To provide the Service: build, preview, render and deliver your invitations, run live invite pages and RSVPs, and keep your account.",
+        "To provide the Service: build, preview, render and deliver your invitations, run website invites and guest replies, and keep your account.",
         "To process payments, prevent fraud and keep the Service secure.",
         "To send messages you asked for (sign-in codes, receipts, draft links, reminders about your event) and service updates.",
         "To improve the Service, using aggregated or de-identified data wherever possible. De-identified and aggregated data is no longer personal data, and we may keep and use it without limit.",
@@ -61,7 +61,7 @@ const sections: LegalSection[] = [
     body: [
       "Account data: while your account is active, and deleted within 90 days after you close it.",
       "Drafts and unpaid previews: up to 12 months after your last edit.",
-      "Live invite pages, RSVPs and guest photos: up to 12 months after the last event date.",
+      "Website invites, guest replies and guest photos: up to 12 months after the last event date.",
       "Order and tax records: as long as tax and accounting laws require (generally 8 years).",
       "Security logs: up to 1 year. Backups are overwritten on a rolling basis.",
     ],
@@ -71,7 +71,7 @@ const sections: LegalSection[] = [
     body: [
       "You can ask to access a summary of your personal data, correct or update it, delete it, withdraw consent, and nominate someone to exercise your rights if you die or become incapacitated. Write to our Grievance Officer at the address below.",
       "We may need to verify your identity before acting, and we may keep some data where the law requires or allows us to (for example records of a purchase).",
-      "Guests who RSVP'd should contact the host first; we will help the host respond. If you are not satisfied with our response, you may approach the Data Protection Board of India after first using our grievance process.",
+      "Guests who replied to an invite should contact the host first; we will help the host respond. If you are not satisfied with our response, you may approach the Data Protection Board of India after first using our grievance process.",
       "The law also gives you duties: to give accurate information, not to impersonate anyone, not to suppress material information, and not to file false or frivolous complaints with us or the Board.",
     ],
   },

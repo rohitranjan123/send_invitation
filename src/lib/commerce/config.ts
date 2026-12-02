@@ -47,7 +47,7 @@ export const PLANS: Record<PlanId, Plan> = {
     name: "Website invite",
     price: 399,
     blurb: "A scrolling invitation website",
-    features: ["Opening animation and scroll effects", "Every function with maps and calendar", "RSVPs, guest names and photo album", "Update details any time"],
+    features: ["Opening animation and scroll effects", "Every function with maps and calendar", "Guest replies, personal guest links and photo album", "Update details any time"],
     unlocks: ["website"],
   },
   eventPack: {

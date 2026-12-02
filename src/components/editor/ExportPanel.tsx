@@ -311,7 +311,7 @@ export function ExportPanel({
           <h3 id="site-upsell" className="font-medium">
             Add a website invite
           </h3>
-          <p className="text-xs text-amber-100/80">One link for guests: an opening animation, every function with maps and calendar, RSVPs and a photo album.</p>
+          <p className="text-xs text-amber-100/80">One link for guests: an opening animation, every function with maps and calendar, guest replies and a photo album.</p>
           <Button onClick={() => setExtra("website")} className="h-10 self-start bg-white text-stone-900 hover:bg-amber-50">
             See the website invite
           </Button>

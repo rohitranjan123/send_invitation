@@ -22,7 +22,7 @@ export default function LoginPage() {
           <ul className="flex flex-col gap-2 text-stone-700">
             <li>· Your drafts, downloads and live invite pages, on any device</li>
             <li>· Your photos library, ready for every slide</li>
-            <li>· RSVPs and guest links without hunting for the management link</li>
+            <li>· Guest replies and personal links without hunting for the management link</li>
           </ul>
           <p className="text-sm text-stone-500">You can also carry on without an account; sign in any time to keep your work.</p>
         </div>

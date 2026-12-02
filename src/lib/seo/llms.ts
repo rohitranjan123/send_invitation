@@ -28,7 +28,7 @@ export function llmsText(full: boolean) {
     "## What we sell",
     `- Video invitations (animated, with music; HD and WhatsApp-size MP4): ${from("video")}`,
     `- PDF invitation cards (5 x 7 inch, print-ready and image PDF; monogram cover, invitation with parents' names, functions page): ${from("pdf")}`,
-    `- Website invitations (a link with opening animation, every function with maps and calendar, RSVP, personal guest links, photo album): ${from("website")}`,
+    `- Website invitations (a link with opening animation, every function with maps and calendar, guest replies (RSVP), personal guest links, photo album): ${from("website")}`,
     `- Event pack: a design's video and website invite for every function, with the map QR`,
     `- Map location and QR code add-on: ₹${ADDONS.mapQr.price}`,
     `- Made for you: our designers make the invitation, ₹${DONE_FOR_YOU.price}, first draft in ${DONE_FOR_YOU.firstDraftDays} days, ${DONE_FOR_YOU.revisions} revision rounds`,

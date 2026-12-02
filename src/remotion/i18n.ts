@@ -131,7 +131,7 @@ export const LANGUAGES: Record<LanguageCode, Language> = {
     phrases: {
       weddingOf: "The wedding of", together: "Together with their families", requestPleasure: "request the pleasure of your company",
       saveTheDate: "Save the date", withBlessings: "With the blessings of", presenceBlessing: "Your presence is our blessing",
-      rsvp: "RSVP", onwards: "onwards", dressCode: "Dress code", invocation: "॥ Shubh Vivah ॥", invocationGeneral: "॥ Shree Ganeshaya Namah ॥",
+      rsvp: "Kindly confirm", onwards: "onwards", dressCode: "Dress code", invocation: "॥ Shubh Vivah ॥", invocationGeneral: "॥ Shree Ganeshaya Namah ॥",
       joinUs: "Join us to celebrate", lookForward: "We look forward to celebrating with you",
     },
     events: { haldi: "Haldi", mehendi: "Mehendi", sangeet: "Sangeet", wedding: "Wedding", reception: "Reception", baraat: "Baraat", cocktail: "Cocktail Night", engagement: "Engagement", roka: "Roka", tilak: "Tilak", birthday: "Birthday", firstBirthday: "First Birthday", babyShower: "Baby Shower", namingCeremony: "Naming Ceremony", annaprashan: "Annaprashan", mundan: "Mundan", housewarming: "Griha Pravesh", inauguration: "Inauguration", shopOpening: "Shop Opening", puja: "Puja", kirtan: "Kirtan", satyanarayan: "Satyanarayan Katha", threadCeremony: "Thread Ceremony", anniversary: "Anniversary", retirement: "Retirement", farewell: "Farewell", diwali: "Diwali Party", holi: "Holi Party", navratri: "Garba Night", eid: "Eid Milan", christmas: "Christmas Party", newYear: "New Year Party", getTogether: "Get-together", custom: "Celebration" },

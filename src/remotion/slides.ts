@@ -166,12 +166,12 @@ export const SLIDE_DEFS: Record<SlideType, { label: string; description: string;
     ],
   },
   closing: {
-    label: "RSVP",
+    label: "Contact and reply",
     description: "Thank you and contact details",
     durationInFrames: 150,
     fields: [
       { key: "message", label: "Message", type: "text", maxLength: 60, default: (l) => P(l).lookForward },
-      { key: "contact", label: "RSVP contact", type: "text", maxLength: 40, default: () => "+91 98765 43210" },
+      { key: "contact", label: "Contact for replies", type: "text", maxLength: 40, default: () => "+91 98765 43210" },
       { key: "contact2", label: "Second contact", type: "text", maxLength: 40, default: () => "" },
     ],
   },
