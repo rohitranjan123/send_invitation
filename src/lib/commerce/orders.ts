@@ -2,7 +2,7 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { markLeadConverted } from "@/lib/growth/store";
-import { PLANS, unlocksOf, type AddonId, type PlanId } from "./config";
+import { FREE_EDITS, PLANS, unlocksOf, type AddonId, type PlanId } from "./config";
 import { orderPrice } from "./prices";
 import { holdCredit, quote, releaseHolds, settle } from "./referrals";
 import { findUser } from "@/lib/auth/store";
@@ -36,6 +36,8 @@ export type Order = {
   paymentId?: string;
   createdAt: number;
   paidAt?: number;
+  /** Fingerprints of each different version downloaded without a watermark. */
+  versions?: string[];
 };
 
 const FILE = path.join(/* turbopackIgnore: true */ process.cwd(), "data/orders.json");
@@ -165,4 +167,30 @@ export function markPaid(id: string, proof: { test: true } | { paymentId: string
 /** Does this order remove the watermark for this template and format? */
 export function orderUnlocks(order: Order | undefined, templateId: string, format: "video" | "pdf") {
   return !!order && order.status === "paid" && order.templateId === templateId && unlocksOf(order.plan, order.addons).includes(format);
+}
+
+export type EditAllowance = { used: number; allowed: number; left: number };
+
+export function editAllowance(order: Order): EditAllowance {
+  const used = Math.max(0, (order.versions?.length ?? 0) - 1);
+  return { used, allowed: FREE_EDITS, left: Math.max(0, FREE_EDITS - used) };
+}
+
+/**
+ * Before a watermark-free export: is this content already bought, a new
+ * edit within the allowance, or past it? `commit` records a new version.
+ */
+export function checkVersion(orderId: string, fingerprint: string, commit: boolean): { status: "same" | "first" | "edit" | "limit"; allowance: EditAllowance } {
+  const all = readAll();
+  const order = all[orderId];
+  if (!order) throw new Error("Order not found");
+  const versions = order.versions ?? [];
+  if (versions.includes(fingerprint)) return { status: "same", allowance: editAllowance(order) };
+  if (versions.length > FREE_EDITS) return { status: "limit", allowance: editAllowance(order) };
+  const status = versions.length === 0 ? "first" : "edit";
+  if (commit) {
+    order.versions = [...versions, fingerprint];
+    writeAll(all);
+  }
+  return { status, allowance: editAllowance(order) };
 }

@@ -38,7 +38,7 @@ const sections: LegalSection[] = [
     body: [
       "Prices are shown in Indian rupees and include GST unless stated otherwise. Each design has its own price, and video, PDF and event-pack prices differ. The price that applies is the one shown at checkout when you pay. A later price drop, sale or offer does not entitle you to a refund or credit of the difference.",
       "Payments are processed by our payment partner (currently Razorpay). We do not store your card or bank details. Your use of the payment partner's services is also governed by its terms.",
-      "A purchase unlocks the specific design and format(s) described at checkout, for the invite you are editing. Promotional offers, referral discounts and credit are subject to their own conditions, have no cash value, cannot be exchanged or transferred, and may be withdrawn if obtained through abuse.",
+      "A purchase unlocks the specific design and format(s) described at checkout, for the invite you are editing, including 3 rounds of changes to that invite as described in our Refund Policy. All purchases are final; refunds are given only as set out in the Refund Policy. Promotional offers, referral discounts and credit are subject to their own conditions, have no cash value, cannot be exchanged or transferred, and may be withdrawn if obtained through abuse.",
       "We may cancel an order and refund it if the price shown was clearly wrong, or if we suspect fraud.",
     ],
   },

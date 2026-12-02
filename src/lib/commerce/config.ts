@@ -29,7 +29,7 @@ export const PLANS: Record<PlanId, Plan> = {
     name: "PDF card",
     price: 249,
     blurb: "One invite as a PDF",
-    features: ["Print-ready and image PDF", "No watermark", "Re-download any time", "Live invite page with RSVP"],
+    features: ["Print-ready and image PDF", "No watermark", "3 rounds of changes after purchase", "Re-download any time", "Live invite page with RSVP"],
     unlocks: ["pdf"],
   },
   video: {
@@ -37,7 +37,7 @@ export const PLANS: Record<PlanId, Plan> = {
     name: "Video invite",
     price: 499,
     blurb: "One animated video",
-    features: ["HD and WhatsApp-size files", "Your music, trimmed", "No watermark", "Live invite page with RSVP"],
+    features: ["HD and WhatsApp-size files", "Your music, trimmed", "No watermark", "3 rounds of changes after purchase", "Live invite page with RSVP"],
     unlocks: ["video"],
   },
   eventPack: {
@@ -45,7 +45,7 @@ export const PLANS: Record<PlanId, Plan> = {
     name: "Event pack",
     price: 999,
     blurb: "Every function, video and PDF",
-    features: ["All slides and functions in one design", "Video and PDF versions", "HD and WhatsApp-size files", "No watermark", "Live invite page with RSVP"],
+    features: ["All slides and functions in one design", "Video and PDF versions", "HD and WhatsApp-size files", "No watermark", "3 rounds of changes after purchase", "Live invite page with RSVP"],
     unlocks: ["video", "pdf"],
     highlight: true,
   },
@@ -55,6 +55,13 @@ export const ADDONS = {
   matchingPdf: { id: "matchingPdf", name: "Matching PDF card", price: 149, blurb: "The same design as a PDF, for printing or WhatsApp" },
 } as const;
 export type AddonId = keyof typeof ADDONS;
+
+/**
+ * Rounds of changes included after purchase. The version first downloaded is
+ * free; each new version after that (different names, dates, text, photos,
+ * slides) uses one edit. Downloading a version again never does.
+ */
+export const FREE_EDITS = 3;
 
 export const DONE_FOR_YOU_PRICE = 2499;
 /** What the made-for-you service promises (placeholders until confirmed). */

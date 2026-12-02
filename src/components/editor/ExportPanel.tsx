@@ -57,6 +57,9 @@ export function ExportPanel({
   const [jobId, setJobId] = useState<string | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
   const [requestError, setRequestError] = useState<string | null>(null);
+  // A new version after purchase uses one of the included edits; ask first.
+  const [confirmEdit, setConfirmEdit] = useState<{ left: number; allowed: number } | null>(null);
+  const edits = orderState.order?.edits;
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -81,8 +84,9 @@ export function ExportPanel({
   const running = !!status && status.stage !== "done" && status.stage !== "error";
   const events = new Set(project.slides.filter((s) => s.type === "event").map((s) => s.eventType)).size;
 
-  async function start() {
+  async function start(agreed = false) {
     setRequestError(null);
+    setConfirmEdit(null);
     setStatus({ stage: "queued", progress: 0, downloadUrl: null });
     const res = await fetch("/api/render", {
       method: "POST",
@@ -93,9 +97,16 @@ export function ExportPanel({
         music: format === "pdf" ? null : music,
         format: format === "pdf" ? pdfKind : "mp4",
         orderId: unlocked ? orderState.order?.id : undefined,
+        confirmEdit: agreed || undefined,
       }),
     });
     const body = await res.json();
+    if (body.edits) orderState.setEdits(body.edits);
+    if (res.status === 409 && body.needsConfirm) {
+      setStatus(null);
+      setConfirmEdit({ left: body.edits.left, allowed: body.edits.allowed });
+      return;
+    }
     if (!res.ok) {
       setStatus(null);
       setRequestError(body.error ?? "Could not start the export");
@@ -125,7 +136,18 @@ export function ExportPanel({
     <div className="flex flex-col gap-4">
       {unlocked ? (
         <p className="flex items-center gap-2 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-900 ring-1 ring-emerald-200">
-          <CheckCircle2 className="size-4 shrink-0" aria-hidden /> Paid. Your {kind} downloads without a watermark, as often as you like.
+          <CheckCircle2 className="size-4 shrink-0" aria-hidden />
+          <span>
+            Paid. Your {kind} downloads without a watermark.{" "}
+            {edits ? (
+              <span className="font-medium">
+                Changes left: {edits.left} of {edits.allowed}.
+              </span>
+            ) : (
+              <span>Includes 3 rounds of changes.</span>
+            )}{" "}
+            Downloading a version again is always free.
+          </span>
         </p>
       ) : (
         <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200">
@@ -159,8 +181,25 @@ export function ExportPanel({
         </div>
       )}
 
-      {status?.stage !== "done" && (
-        <Button onClick={start} disabled={running} size="lg" className="h-11">
+      {confirmEdit && (
+        <div role="alertdialog" aria-labelledby="edit-confirm-title" className="flex flex-col gap-3 rounded-xl bg-amber-50 p-4 ring-1 ring-amber-300">
+          <p id="edit-confirm-title" className="text-sm text-amber-950">
+            <span className="font-medium">This is a changed version, so it uses 1 of your {confirmEdit.allowed} rounds of changes.</span> You&apos;ll have{" "}
+            {confirmEdit.left - 1} left afterwards. Please check every name, date and detail first.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button onClick={() => start(true)} className="bg-stone-900 text-white hover:bg-stone-800">
+              Use 1 change and create
+            </Button>
+            <Button variant="outline" onClick={() => setConfirmEdit(null)}>
+              Keep checking
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {status?.stage !== "done" && !confirmEdit && (
+        <Button onClick={() => start()} disabled={running} size="lg" className="h-11">
           {running ? <Loader2 className="animate-spin" /> : format === "pdf" ? <FileText /> : <Film />}
           {running ? "Creating your file…" : `Create ${unlocked ? "" : "preview "}${kind}`}
         </Button>

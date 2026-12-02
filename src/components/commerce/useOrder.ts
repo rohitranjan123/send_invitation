@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import { unlocksOf, type AddonId, type PlanId } from "@/lib/commerce/config";
 import { fetchJsonOnce } from "@/lib/client/fetch-once";
 
-type OrderInfo = { id: string; templateId: string; plan: PlanId; addons: AddonId[]; status: "created" | "paid" };
+export type Edits = { used: number; allowed: number; left: number };
+type OrderInfo = { id: string; templateId: string; plan: PlanId; addons: AddonId[]; status: "created" | "paid"; edits?: Edits };
 
 const KEY = "invite-orders";
 
@@ -45,6 +46,9 @@ export function useOrder(templateId: string) {
     [templateId],
   );
 
+  /** Rounds of changes left after purchase, as the server last reported them. */
+  const setEdits = useCallback((edits: Edits) => setOrder((o) => (o ? { ...o, edits } : o)), []);
+
   const unlocks = useCallback((f: "video" | "pdf") => !!order && order.status === "paid" && unlocksOf(order.plan, order.addons).includes(f), [order]);
-  return { order, unlocks, remember };
+  return { order, unlocks, remember, setEdits };
 }

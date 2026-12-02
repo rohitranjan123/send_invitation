@@ -178,6 +178,19 @@ try {
     await page.getByText("Photo deleted").waitFor();
     if ((await count()) !== before) throw new Error("delete not counted");
   }, page);
+  await check("A change after purchase asks first, then uses 1 of 3", async () => {
+    await page.goto(`${BASE}/editor/${TEMPLATE}`);
+    await page.getByRole("button", { name: /Basics/ }).first().click();
+    await page.locator("#g-name1").fill("Meera Rani");
+    await page.waitForTimeout(800); // autosave
+    await page.getByRole("button", { name: /Download video/ }).first().click();
+    await page.getByText(/Includes 3 rounds of changes|Changes left: 3 of 3/).waitFor();
+    await page.getByRole("button", { name: "Create video" }).click();
+    await page.getByText(/uses 1 of your 3 rounds of changes/).waitFor();
+    await page.getByRole("button", { name: "Use 1 change and create" }).click();
+    await page.getByText("Changes left: 2 of 3.").waitFor();
+    await page.getByRole("link", { name: /Download HD video/ }).waitFor({ timeout: 8 * 60_000 });
+  }, page);
 } finally {
   const ok = results.filter((r) => r.ok).length;
   console.log(`\n${ok} of ${results.length} steps passed`);

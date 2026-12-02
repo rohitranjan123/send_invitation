@@ -2,7 +2,8 @@ import { z } from "zod";
 import { MUSIC_SRC } from "@/lib/music/types";
 import { musicSchema } from "@/remotion/schema";
 import { projectSchema } from "@/remotion/slides";
-import { getOrder, orderUnlocks } from "@/lib/commerce/orders";
+import { createHash } from "node:crypto";
+import { checkVersion, getOrder, orderUnlocks } from "@/lib/commerce/orders";
 import { resolveTemplateProps } from "@/lib/props/resolve";
 import { enqueueRender, workerIsRunning } from "@/lib/render/jobs";
 import { getTemplate } from "@/remotion/templates";
@@ -13,6 +14,8 @@ const bodySchema = z.object({
   format: z.enum(["mp4", "pdf", "pdf-vector"]).default("mp4"),
   /** A paid order removes the watermark. */
   orderId: z.string().optional(),
+  /** The customer agreed that this new version uses one of their edits. */
+  confirmEdit: z.boolean().optional(),
   music: musicSchema.nullable().optional(),
 });
 
@@ -29,6 +32,27 @@ export async function POST(request: Request) {
       { error: "The render worker isn't running. Start it with `npm run worker` (or use `npm run dev`, which starts both)." },
       { status: 503 },
     );
+  }
+
+  // After purchase: the first version and re-downloads are free; each new
+  // version uses one of the included edits, and the customer confirms it first.
+  const order = getOrder(parsed.data.orderId);
+  const clean = orderUnlocks(order, template.id, parsed.data.format === "mp4" ? "video" : "pdf");
+  let edits = null;
+  if (clean && order) {
+    // Music and file type don't count as a change; the invite's content does.
+    const fingerprint = createHash("sha256").update(JSON.stringify(parsed.data.project)).digest("hex").slice(0, 32);
+    const check = checkVersion(order.id, fingerprint, false);
+    if (check.status === "limit") {
+      return Response.json(
+        { error: `You've used all ${check.allowance.allowed} rounds of changes included with this purchase. You can still download any version you made before. For more changes, contact us.`, edits: check.allowance, limit: true },
+        { status: 403 },
+      );
+    }
+    if (check.status === "edit" && !parsed.data.confirmEdit) {
+      return Response.json({ needsConfirm: true, edits: check.allowance }, { status: 409 });
+    }
+    edits = checkVersion(order.id, fingerprint, true).allowance;
   }
 
   // Music must come from our library or an upload; the renderer fetches it
@@ -66,9 +90,9 @@ export async function POST(request: Request) {
       template: resolveTemplateProps(template),
       project,
       music,
-      watermark: !orderUnlocks(getOrder(parsed.data.orderId), template.id, parsed.data.format === "mp4" ? "video" : "pdf"),
+      watermark: !clean,
     },
     parsed.data.format,
   );
-  return Response.json({ jobId: job.id }, { status: 202 });
+  return Response.json({ jobId: job.id, edits }, { status: 202 });
 }

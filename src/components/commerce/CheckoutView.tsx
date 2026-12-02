@@ -282,7 +282,7 @@ export function CheckoutView({
         <a href="/refunds" target="_blank" className="underline underline-offset-2">
           Refund policy
         </a>
-        . Digital purchases unlock instantly and are final, so please check your preview.
+        . Digital purchases unlock instantly and are not refundable; 3 rounds of changes are included. Please check your preview.
       </p>
 
       <div className="border-t border-stone-200 pt-3 text-center">
