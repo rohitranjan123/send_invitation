@@ -5,6 +5,7 @@ import { KeyRound, Loader2, Mail, MessageCircle, Smartphone } from "lucide-react
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordInput } from "@/components/ui/password-input";
 import { syncLibraryAfterSignIn } from "@/lib/photo/library";
 import { forgetJson } from "@/lib/client/fetch-once";
 
@@ -20,9 +21,10 @@ async function post(url: string, body: unknown) {
 }
 
 /** Sign in or create an account: WhatsApp, SMS or email code, or email and password. */
-export function SignInForm({ onDone }: { onDone: () => void }) {
-  const [channel, setChannel] = useState<Channel>("whatsapp");
-  const [emailMode, setEmailMode] = useState<EmailMode>("code");
+export function SignInForm({ onDone, startWith, submitLabel }: { onDone: () => void; startWith?: "forgot"; submitLabel?: string }) {
+  const [channel, setChannel] = useState<Channel>(startWith === "forgot" ? "email" : "whatsapp");
+  const [emailMode, setEmailMode] = useState<EmailMode>(startWith === "forgot" ? "forgot" : "code");
+  const [confirm, setConfirm] = useState("");
   const [to, setTo] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
@@ -116,6 +118,8 @@ export function SignInForm({ onDone }: { onDone: () => void }) {
         className="flex flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault();
+          const needsConfirm = channel === "email" && (emailMode === "signup" || (emailMode === "forgot" && sent));
+          if (needsConfirm && password !== confirm) return setError("The passwords don't match");
           if (usesCode) return sent ? verify() : sendCode();
           run(async () => {
             await post("/api/auth/password", emailMode === "signup" ? { mode: "signup", name, email: to, password } : { mode: "login", email: to, password });
@@ -158,9 +162,8 @@ export function SignInForm({ onDone }: { onDone: () => void }) {
                     </button>
                   )}
                 </Label>
-                <Input
+                <PasswordInput
                   id="si-pw"
-                  type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete={emailMode === "signup" ? "new-password" : "current-password"}
@@ -169,6 +172,12 @@ export function SignInForm({ onDone }: { onDone: () => void }) {
                   className={FIELD}
                 />
                 {emailMode === "signup" && <p className="text-xs text-stone-600">At least 8 characters.</p>}
+              </div>
+            )}
+            {channel === "email" && emailMode === "signup" && (
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="si-pw2">Confirm password</Label>
+                <PasswordInput id="si-pw2" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" required className={FIELD} />
               </div>
             )}
             {emailMode === "forgot" && channel === "email" && <p className="text-sm text-stone-600">We&apos;ll email you a code, then you choose a new password.</p>}
@@ -208,10 +217,16 @@ export function SignInForm({ onDone }: { onDone: () => void }) {
               />
             </div>
             {emailMode === "forgot" && channel === "email" ? (
+              <>
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="si-newpw">New password</Label>
-                <Input id="si-newpw" type="password" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" minLength={8} required className={FIELD} />
+                <PasswordInput id="si-newpw" value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" minLength={8} required className={FIELD} />
               </div>
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="si-newpw2">Confirm new password</Label>
+                <PasswordInput id="si-newpw2" value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" required className={FIELD} />
+              </div>
+              </>
             ) : (
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="si-name">Your name (if you&apos;re new)</Label>
@@ -223,7 +238,7 @@ export function SignInForm({ onDone }: { onDone: () => void }) {
 
         <Button type="submit" size="lg" disabled={busy} className="h-11 bg-gradient-to-br from-[#9b2335] to-[#6b1020] text-amber-50 hover:brightness-110">
           {busy ? <Loader2 className="animate-spin" /> : usesCode ? null : <KeyRound />}
-          {usesCode ? (sent ? "Verify and continue" : "Send code") : emailMode === "signup" ? "Create account" : "Sign in"}
+          {usesCode ? (sent ? (submitLabel ?? "Verify and continue") : "Send code") : emailMode === "signup" ? "Create account" : (submitLabel ?? "Sign in")}
         </Button>
         {error && (
           <p role="alert" className="text-sm text-destructive">

@@ -22,7 +22,8 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { inr, PLANS } from "@/lib/commerce/config";
+import { inr } from "@/lib/commerce/config";
+import { pricesFor } from "@/lib/commerce/prices";
 import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import { OCCASION_IDS, OCCASIONS, type OccasionId } from "@/remotion/occasions";
 import type { Template } from "@/remotion/schema";
@@ -136,9 +137,9 @@ function TemplateCard({ template, format, occasion, href }: { template: Template
         <h3 className="font-display text-xl leading-tight text-stone-900">{template.name}</h3>
         <p className="mt-0.5 truncate text-xs text-stone-600">{template.occasions.slice(0, 3).map((o) => SHORT[o]).join(" · ")}</p>
         <p className="mt-1 text-xs text-stone-700">
-          Free preview · {template.formats.includes("video") ? `video ${inr(PLANS.video.price)}` : ""}
+          Free preview · {template.formats.includes("video") ? `video ${inr(pricesFor(template.id).video)}` : ""}
           {template.formats.length > 1 ? " · " : ""}
-          {template.formats.includes("pdf") ? `PDF ${inr(PLANS.pdf.price)}` : ""}
+          {template.formats.includes("pdf") ? `PDF ${inr(pricesFor(template.id).pdf)}` : ""}
         </p>
       </div>
     </article>

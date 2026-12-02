@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Check } from "lucide-react";
 import { DONE_FOR_YOU_PRICE, inr, PLANS } from "@/lib/commerce/config";
+import { lowestPrice } from "@/lib/commerce/prices";
+import { TEMPLATES } from "@/remotion/templates";
 
 const ORDER = ["pdf", "video", "eventPack"] as const;
 
@@ -14,7 +16,7 @@ export function Pricing() {
           <h2 id="pricing-title" className="font-display text-4xl text-stone-900 sm:text-5xl">
             Try free. Pay only to download.
           </h2>
-          <p className="max-w-lg text-stone-600">Every design, the full editor and a watermarked preview to share with family cost nothing. Prices include GST.</p>
+          <p className="max-w-lg text-stone-600">Every design, the full editor and a watermarked preview to share with family cost nothing. Each design shows its own price; all prices include GST.</p>
         </div>
         <ul className="mx-auto grid max-w-5xl gap-5 md:grid-cols-3">
           {ORDER.map((id) => {
@@ -32,7 +34,8 @@ export function Pricing() {
                   <p className={`text-sm ${p.highlight ? "text-amber-100/80" : "text-stone-500"}`}>{p.blurb}</p>
                 </div>
                 <p className="flex items-baseline gap-1.5">
-                  <span className="font-display text-5xl">{inr(p.price)}</span>
+                  <span className={`text-sm ${p.highlight ? "text-amber-100/80" : "text-stone-500"}`}>from</span>
+                  <span className="font-display text-5xl">{inr(lowestPrice(id, TEMPLATES.map((t) => t.id)))}</span>
                   <span className={`text-sm ${p.highlight ? "text-amber-100/80" : "text-stone-500"}`}>incl. GST</span>
                 </p>
                 <ul className="flex flex-col gap-2 text-sm">

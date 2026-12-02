@@ -7,8 +7,8 @@ import { InvitationComposition } from "@/remotion/InvitationComposition";
 import type { Template } from "@/remotion/schema";
 import type { Project } from "@/remotion/slides";
 
-/** A visitor's own invite, playing with a preview watermark. Stills only if they prefer less motion. */
-export default function StartPreview({ template, project }: { template: Template; project: Project }) {
+/** A visitor's own invite, playing with a preview watermark. A still for PDF cards, or if they prefer less motion. */
+export default function StartPreview({ template, project, still = false }: { template: Template; project: Project; still?: boolean }) {
   const reduced = useReducedMotion();
   const common = {
     component: InvitationComposition,
@@ -19,6 +19,10 @@ export default function StartPreview({ template, project }: { template: Template
     fps: template.fps,
     style: { width: "100%", aspectRatio: `${template.width} / ${template.height}`, display: "block" },
   };
+  if (still) {
+    // The PDF's first page: the opening slide once it has fully appeared.
+    return <Thumbnail {...common} frameToDisplay={Math.round(slideDuration(template, project.slides[0]) * 0.8)} />;
+  }
   if (reduced) {
     const i = Math.max(0, project.slides.findIndex((s) => s.type === "couple"));
     const frame = slideStarts(template, project)[i] + Math.round(slideDuration(template, project.slides[i]) * 0.8);

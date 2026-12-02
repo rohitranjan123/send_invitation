@@ -1,7 +1,8 @@
 /**
  * End-to-end journey, against the running app (npm run dev):
- *   sign in with a WhatsApp code → set up names → add a photo to a slide →
- *   pay on the mock payment sheet → render and download the video →
+ *   guided start (no sign-in) → pick a design with its own price → add a photo →
+ *   create an account at checkout with a WhatsApp code → pay on the mock
+ *   payment sheet → render and download the video →
  *   publish the live invite → a guest RSVPs → the host sees it →
  *   receipts and alerts land in the development inbox.
  *
@@ -19,6 +20,7 @@ const SHOTS = process.env.SHOTS;
 const CHROME = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const PHONE = `98${String(Date.now()).slice(-8)}`; // a fresh test number each run
 const PHOTO = path.resolve("public/art/rang-mahal/couple-haldi.webp");
+const PHOTO2 = path.resolve("public/art/rang-mahal/courtyard.webp"); // not yet in My photos
 const TEMPLATE = "rang-mahal";
 
 let step = 0;
@@ -59,26 +61,22 @@ try {
     if (!r.ok()) throw new Error(`health ${r.status()}`);
   });
 
-  await check("Sign in with a WhatsApp code", async () => {
-    await page.goto(`${BASE}/login?next=/editor/${TEMPLATE}`);
-    await page.getByRole("tab", { name: "WhatsApp" }).click();
-    await page.locator("#si-to").fill(PHONE);
-    await page.getByRole("button", { name: "Send code" }).click();
-    await page.getByText("We sent a 6-digit code").waitFor();
-    const [msg] = await inbox(page, (m) => m.kind === "Sign-in code" && m.to.endsWith(PHONE));
-    if (!msg) throw new Error("No code in the development inbox");
-    const code = msg.text.slice(0, 6);
-    await page.locator("#si-code").fill(code);
-    await page.locator("#si-name").fill("Test Host");
-    await page.getByRole("button", { name: "Verify and continue" }).click();
-    await page.waitForURL(`**/editor/${TEMPLATE}`);
+  await check("Guided start: occasion, names, pick a design", async () => {
+    await page.goto(`${BASE}/start?occasion=wedding&utm_source=e2e`);
+    await page.getByLabel("Bride's name").fill("Meera");
+    await page.getByLabel("Groom's name").fill("Kabir");
+    await page.getByRole("button", { name: /See my invites/ }).click();
+    await page.getByRole("heading", { name: /Your invite is ready/ }).waitFor();
+    await page.getByRole("button", { name: /Choose this design · ₹\d+/ }).first().click();
+    await page.waitForURL(`**/editor/${TEMPLATE}?**`);
+    await page.getByRole("heading", { name: "Your invite is ready" }).waitFor();
   }, page);
 
-  await check("Basics: set the couple's names", async () => {
+  await check("Basics: the names carried over", async () => {
+    await page.getByRole("button", { name: /Personalise more first/ }).click();
     await page.getByRole("button", { name: /Basics/ }).first().click();
-    await page.locator("#g-name1").fill("Meera");
-    await page.locator("#g-name2").fill("Kabir");
-    await page.waitForTimeout(800); // autosave
+    const [n1, n2] = [await page.locator("#g-name1").inputValue(), await page.locator("#g-name2").inputValue()];
+    if (n1 !== "Meera" || n2 !== "Kabir") throw new Error(`names were ${n1} / ${n2}`);
   }, page);
 
   await check("Slides: add a photo and frame it", async () => {
@@ -92,10 +90,20 @@ try {
     await page.getByText("Photos and stickers").waitFor();
   }, page);
 
-  await check("Checkout: pay on the mock payment sheet", async () => {
+  await check("Checkout: create an account with a WhatsApp code, then pay", async () => {
     await page.getByRole("button", { name: /Get it without watermark/ }).click();
     await page.getByRole("radio", { name: /Video invite/ }).click();
-    await page.getByRole("button", { name: /Pay ₹\d+ with UPI or card/ }).click();
+    await page.getByRole("button", { name: /Continue to pay ₹\d+/ }).click();
+    await page.getByRole("heading", { name: /save this purchase to your account/ }).waitFor();
+    await page.getByRole("tab", { name: "WhatsApp" }).click();
+    await page.locator("#si-to").fill(PHONE);
+    await page.getByRole("button", { name: "Send code" }).click();
+    await page.getByText("We sent a 6-digit code").waitFor();
+    const [msg] = await inbox(page, (m) => m.kind === "Sign-in code" && m.to.endsWith(PHONE));
+    if (!msg) throw new Error("No code in the development inbox");
+    await page.locator("#si-code").fill(msg.text.slice(0, 6));
+    await page.locator("#si-name").fill("Test Host");
+    await page.getByRole("button", { name: /Continue to pay ₹\d+/ }).click();
     await page.getByRole("region", { name: "Payment" }).waitFor();
     await page.getByRole("button", { name: /^Pay ₹/ }).click();
     await page.getByText("Payment successful").waitFor({ timeout: 30_000 });
@@ -152,6 +160,23 @@ try {
     await page.goto(`${BASE}/account`);
     await page.getByRole("link", { name: /RSVPs and guest links/ }).first().waitFor();
     await page.getByText("Purchases").waitFor();
+    await page.getByRole("link", { name: /Create a new invitation/ }).waitFor();
+  }, page);
+
+  await check("My photos: upload, rotate and delete", async () => {
+    const count = async () => Number((await page.getByRole("heading", { name: /My photos/ }).innerText()).match(/\((\d+)\)/)?.[1] ?? -1);
+    const before = await count();
+    await page.locator("#acc-photo-upload").setInputFiles(PHOTO2);
+    await page.getByText("Photo added").waitFor();
+    if ((await count()) !== before + 1) throw new Error("upload not counted");
+    await page.getByRole("button", { name: "Edit photo 1" }).click();
+    await page.getByRole("button", { name: "Rotate" }).click();
+    await page.getByText("Photo rotated").waitFor();
+    await page.keyboard.press("Escape");
+    await page.getByRole("button", { name: "Delete photo 1" }).click();
+    await page.getByRole("button", { name: "Delete", exact: true }).click();
+    await page.getByText("Photo deleted").waitFor();
+    if ((await count()) !== before) throw new Error("delete not counted");
   }, page);
 } finally {
   const ok = results.filter((r) => r.ok).length;

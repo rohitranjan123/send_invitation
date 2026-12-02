@@ -219,7 +219,7 @@ export function PhotoEditor({ item, open, onOpenChange, onChange }: { item: Phot
                   onApply={(r) => {
                     // A cut-out looks best unframed, with a soft shadow.
                     onChange({ ...item, original: item.original ?? item.src, src: r.src, srcAspect: r.aspect, aspect: null, shape: "rect", border: { ...item.border, width: 0 }, zoom: 1, panX: 0, panY: 0, shadow: true });
-                    addToLibrary({ src: r.src, aspect: r.aspect, cutout: true });
+                    addToLibrary({ src: r.src, original: item.original ?? item.src, aspect: r.aspect, cutout: true });
                   }}
                 />
                 {item.original && item.original !== item.src && (

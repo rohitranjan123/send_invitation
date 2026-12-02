@@ -4,8 +4,11 @@ import { useEffect, useState } from "react";
 import { Check, Loader2, Lock, ShieldCheck, Sparkles, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ADDONS, inr, PLANS, type AddonId, type PlanId } from "@/lib/commerce/config";
+import { orderPrice, pricesFor } from "@/lib/commerce/prices";
 import { storedCredit, storedRef } from "@/lib/commerce/refClient";
 import { MockPaySheet } from "./MockPaySheet";
+import { SignInForm } from "@/components/auth/SignInForm";
+import { fetchJsonOnce, forgetJson } from "@/lib/client/fetch-once";
 
 type Paid = { id: string; templateId: string; plan: PlanId; addons: AddonId[]; status: "paid" };
 
@@ -51,9 +54,20 @@ export function CheckoutView({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [testOrder, setTestOrder] = useState<{ id: string; amount: number } | null>(null);
+  // Browsing and editing need no account; buying does, so the purchase is never lost.
+  const [signedIn, setSignedIn] = useState<boolean | null>(null);
+  const [askAccount, setAskAccount] = useState(false);
+  useEffect(() => {
+    let live = true;
+    fetchJsonOnce<{ user: unknown }>("/api/auth/me").then((b) => live && setSignedIn(!!b?.user));
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const addons: AddonId[] = bump && plan === "video" ? ["matchingPdf"] : [];
-  const price = PLANS[plan].price + addons.reduce((s, a) => s + ADDONS[a].price, 0);
+  const prices = pricesFor(templateId);
+  const price = orderPrice(templateId, plan, addons);
   const [codes, setCodes] = useState<{ ref: string | null; credit: string | null }>({ ref: null, credit: null });
   const [q, setQ] = useState<{ price: number; discount: number; credit: number } | null>(null);
   useEffect(() => {
@@ -85,7 +99,21 @@ export function CheckoutView({
   // Test mode: the paid order waits until the payment sheet is closed, so its success screen shows.
   const [mockPaid, setMockPaid] = useState<Paid | null>(null);
 
+  // After the account step, carry straight on to payment.
+  const [payNext, setPayNext] = useState(false);
+  useEffect(() => {
+    if (!payNext || !signedIn) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot hand-off from the account step
+    setPayNext(false);
+    void pay();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- pay reads the latest state when it runs
+  }, [payNext, signedIn]);
+
   async function pay() {
+    if (!signedIn) {
+      setAskAccount(true);
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -143,7 +171,7 @@ export function CheckoutView({
               )}
               <span className="flex items-baseline justify-between gap-2">
                 <span className="font-medium">{p.name}</span>
-                <span className="text-lg font-semibold tabular-nums">{inr(p.price)}</span>
+                <span className="text-lg font-semibold tabular-nums">{inr(prices[id])}</span>
               </span>
               <span className="text-xs text-stone-500">{p.blurb}</span>
               <ul className="mt-1 flex flex-col gap-0.5">
@@ -162,7 +190,7 @@ export function CheckoutView({
         <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-amber-50 p-3 ring-1 ring-amber-200">
           <input type="checkbox" checked={bump} onChange={(e) => setBump(e.target.checked)} className="mt-1 size-4 accent-[#7a1230]" />
           <span className="text-sm">
-            <span className="font-medium">Add {ADDONS.matchingPdf.name} for {inr(ADDONS.matchingPdf.price)}</span>
+            <span className="font-medium">Add {ADDONS.matchingPdf.name} for {inr(prices.matchingPdf)}</span>
             <span className="block text-xs text-stone-600">{ADDONS.matchingPdf.blurb}</span>
           </span>
         </label>
@@ -193,7 +221,25 @@ export function CheckoutView({
         </dl>
       )}
 
-      {testOrder ? (
+      {askAccount && !signedIn ? (
+        <section aria-labelledby="buy-account" className="flex flex-col gap-3 rounded-2xl bg-stone-50 p-4 ring-1 ring-stone-200">
+          <div>
+            <h3 id="buy-account" className="font-medium text-stone-900">
+              One quick step: save this purchase to your account
+            </h3>
+            <p className="text-sm text-stone-600">So you can re-download your invite on any phone, any time. Takes about 20 seconds; your design stays as it is.</p>
+          </div>
+          <SignInForm
+            submitLabel={`Continue to pay ${inr(total)}`}
+            onDone={() => {
+              forgetJson("/api/auth/me");
+              setSignedIn(true);
+              setAskAccount(false);
+              setPayNext(true);
+            }}
+          />
+        </section>
+      ) : testOrder ? (
         <MockPaySheet
           amount={testOrder.amount}
           description={`${PLANS[plan].name}${addons.length ? " + PDF card" : ""}`}
@@ -207,7 +253,7 @@ export function CheckoutView({
       ) : (
         <Button size="lg" className="h-12 bg-gradient-to-br from-[#9b2335] to-[#6b1020] text-base text-amber-50 hover:brightness-110" onClick={pay} disabled={busy}>
           {busy ? <Loader2 className="animate-spin" /> : <Lock />}
-          {total === 0 ? "Get it with your credit" : `Pay ${inr(total)} with UPI or card`}
+          {total === 0 ? "Get it with your credit" : signedIn === false ? `Continue to pay ${inr(total)}` : `Pay ${inr(total)} with UPI or card`}
         </Button>
       )}
       {error && (

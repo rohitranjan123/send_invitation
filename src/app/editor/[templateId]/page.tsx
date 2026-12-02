@@ -25,7 +25,9 @@ async function EditorForTemplate({ params, searchParams }: { params: Props["para
   const occasion = OCCASION_IDS.includes(query.occasion as OccasionId) ? (query.occasion as OccasionId) : undefined;
   // Library props are picked and inlined here, on the server.
   const draftId = typeof query.draft === "string" && /^[A-Za-z0-9]{10}$/.test(query.draft) ? query.draft : undefined;
-  return <Editor key={`${format}-${occasion}-${draftId}`} template={resolveTemplateProps(template)} format={format} occasion={occasion} draftId={draftId} />;
+  // ?quick=1: arrived from the guided start with names filled in, so lead with "ready to download".
+  const quick = query.quick === "1";
+  return <Editor key={`${format}-${occasion}-${draftId}`} template={resolveTemplateProps(template)} format={format} occasion={occasion} draftId={draftId} quick={quick} />;
 }
 
 export default function EditorPage({ params, searchParams }: Props) {

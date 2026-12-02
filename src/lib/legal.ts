@@ -14,5 +14,5 @@ export const LEGAL = {
   /** Courts with exclusive jurisdiction, and the seat of arbitration. */
   city: "[City]",
   website: "[yourdomain.in]",
-  updated: "1 December 2026",
+  updated: "2 December 2026",
 };

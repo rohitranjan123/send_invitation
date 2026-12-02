@@ -3,7 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
-import { ExternalLink, Settings } from "lucide-react";
+import { ArrowRight, ExternalLink, Plus, Settings } from "lucide-react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { currentUser } from "@/lib/auth/session";
 import { inr, PLANS } from "@/lib/commerce/config";
@@ -25,9 +25,17 @@ async function Account() {
 
   return (
     <main id="main" className="mx-auto flex max-w-5xl flex-col gap-8 px-5 py-10">
-      <header>
-        <p className="text-xs font-semibold tracking-[0.3em] text-[#9b2335] uppercase">My account</p>
-        <h1 className="font-display text-5xl">{user.name || "Welcome"}</h1>
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.3em] text-[#9b2335] uppercase">My account</p>
+          <h1 className="font-display text-5xl">{user.name || "Welcome"}</h1>
+        </div>
+        <Link
+          href="/start"
+          className="inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-br from-[#9b2335] to-[#6b1020] px-5 font-medium text-amber-50 shadow-[0_12px_30px_-12px_rgba(107,16,32,0.7)] hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b]"
+        >
+          <Plus className="size-4" aria-hidden /> Create a new invitation
+        </Link>
       </header>
 
       <section aria-labelledby="invites" className="flex flex-col gap-3">
@@ -35,9 +43,12 @@ async function Account() {
           Live invites
         </h2>
         {invites.length === 0 ? (
-          <p className="rounded-2xl bg-white p-5 text-sm text-stone-600 ring-1 ring-stone-200">
-            None yet. After you buy a design, “Create my invite link” makes a page with RSVPs; it will be listed here.
-          </p>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5 text-sm text-stone-600 ring-1 ring-stone-200">
+            <p>None yet. After you buy a design, “Create my invite link” makes a page with RSVPs; it will be listed here.</p>
+            <Link href="/start" className="inline-flex items-center gap-1 font-medium text-[#7a1230] underline-offset-4 hover:underline">
+              Make your first invite <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2">
             {invites.map((i) => (

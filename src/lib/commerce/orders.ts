@@ -2,7 +2,8 @@ import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { markLeadConverted } from "@/lib/growth/store";
-import { ADDONS, PLANS, unlocksOf, type AddonId, type PlanId } from "./config";
+import { PLANS, unlocksOf, type AddonId, type PlanId } from "./config";
+import { orderPrice } from "./prices";
 import { holdCredit, quote, releaseHolds, settle } from "./referrals";
 import { findUser } from "@/lib/auth/store";
 import { addDevMessage } from "@/lib/dev/inbox";
@@ -56,8 +57,9 @@ export const razorpayConfigured = () => !!(process.env.RAZORPAY_KEY_ID && proces
 /** Test checkout (no money moves) only in development and only without real keys. */
 export const testModeAllowed = () => process.env.NODE_ENV !== "production" && !razorpayConfigured();
 
-export function priceOf(plan: PlanId, addons: AddonId[]) {
-  return PLANS[plan].price + addons.reduce((s, a) => s + ADDONS[a].price, 0);
+/** Charged from the server-side price table, per design. */
+export function priceOf(templateId: string, plan: PlanId, addons: AddonId[]) {
+  return orderPrice(templateId, plan, addons);
 }
 
 export async function createOrder(
@@ -67,7 +69,7 @@ export async function createOrder(
   draftId?: string,
   extras: { ref?: string | null; creditKey?: string | null; userId?: string } = {},
 ): Promise<Order> {
-  const price = priceOf(plan, addons);
+  const price = priceOf(templateId, plan, addons);
   releaseHolds(extras.creditKey);
   const q = quote(price, extras.ref, extras.creditKey);
   const order: Order = {

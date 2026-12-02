@@ -11,7 +11,7 @@ export type User = {
   email: string; // lowercased, "" if none
   phone: string; // digits with country code, "" if none
   passwordHash?: string; // scrypt:salt:hash
-  photos: { src: string; aspect: number; cutout: boolean; at: number }[];
+  photos: { src: string; original?: string; aspect: number; cutout: boolean; at: number }[];
   createdAt: number;
   lastLoginAt: number;
 };

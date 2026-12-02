@@ -16,6 +16,7 @@ const sections: LegalSection[] = [
     body: [
       "Because the unlocked files are delivered instantly and can't be returned, all sales of designs, add-ons and plans are final once the purchase is complete. We do not offer refunds for change of mind, typing mistakes you didn't catch in the preview, a change or cancellation of your event, or not using the files.",
       "You can keep editing and re-downloading the same design for your event after purchase at no extra cost, so most corrections need no refund.",
+      "A lower price, sale or new offer after your purchase does not entitle you to a refund or credit of the difference.",
     ],
   },
   {
@@ -27,7 +28,9 @@ const sections: LegalSection[] = [
         "you were charged twice for the same order;",
         "a technical fault on our side stops you downloading the files you paid for, and we cannot fix it within 3 working days.",
       ],
+      "We may first fix the problem, re-deliver the files or unlock the same design again; a refund is due only if that is not possible. A refund never exceeds the amount you paid for that order.",
       "Report the problem within 7 days of payment, with your order reference. Approved refunds are started within 5 working days; your bank or payment app may take a further 5 to 7 working days to show it.",
+      "A payment that fails but is debited from your account is normally reversed automatically by your bank or payment app within the time set by the Reserve Bank of India; if not, tell us and we will help.",
     ],
   },
   {
@@ -43,7 +46,8 @@ const sections: LegalSection[] = [
   {
     title: "Chargebacks",
     body: [
-      "Please contact us before raising a dispute with your bank, so we can help quickly. If a chargeback is raised for a purchase that was delivered, we may suspend access to the related files and account while it is resolved.",
+      "Please contact us before raising a dispute with your bank, so we can help quickly. If a chargeback is raised for a purchase that was delivered, we may suspend access to the related files, live invite page and account while it is resolved, and recover the amount and any charges if the dispute is found to be without basis.",
+      "We may refuse refunds and close accounts where we see repeated or abusive refund requests, or a purchase made with a payment method you were not authorised to use.",
     ],
   },
 ];

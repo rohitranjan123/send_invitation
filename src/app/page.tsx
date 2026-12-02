@@ -9,9 +9,14 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { TrackView } from "@/components/site/TrackView";
 import { WhatsAppHelp } from "@/components/site/WhatsAppHelp";
 import { TemplateGallery } from "@/components/TemplateGallery";
-import { inr, PLANS } from "@/lib/commerce/config";
+import { inr } from "@/lib/commerce/config";
+import { lowestPrice } from "@/lib/commerce/prices";
 import { resolveTemplateProps } from "@/lib/props/resolve";
+import { OCCASIONS, type OccasionId } from "@/remotion/occasions";
 import { TEMPLATES } from "@/remotion/templates";
+
+/** One tap from the home page straight to "whose is it?" for the most common occasions. */
+const QUICK_OCCASIONS: OccasionId[] = ["wedding", "engagement", "birthday", "housewarming", "religious", "baby"];
 
 const FEATURES = [
   { icon: Clock, title: "Ready in minutes", text: "No 48-hour wait for a designer" },
@@ -57,8 +62,23 @@ export default function Home() {
                   Browse templates
                 </a>
               </div>
+              <nav aria-label="Start with an occasion" className="flex flex-col gap-2">
+                <span className="text-sm text-stone-600">Or start straight from your occasion:</span>
+                <ul className="flex flex-wrap gap-2">
+                  {QUICK_OCCASIONS.map((id) => (
+                    <li key={id}>
+                      <Link
+                        href={`/start?occasion=${id}`}
+                        className="inline-flex h-9 items-center rounded-full bg-white/80 px-3.5 text-sm text-stone-800 ring-1 ring-stone-900/10 transition hover:bg-white hover:ring-[#9b2335]/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b]"
+                      >
+                        {OCCASIONS[id].label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
               <p className="text-sm text-stone-600">
-                Pay only to download: video {inr(PLANS.video.price)}, PDF {inr(PLANS.pdf.price)}, GST included.
+                Pay only to download: videos from {inr(lowestPrice("video", templates.map((t) => t.id)))}, PDFs from {inr(lowestPrice("pdf", templates.map((t) => t.id)))}, GST included.
               </p>
             </div>
             <HeroShowcase templates={templates} />

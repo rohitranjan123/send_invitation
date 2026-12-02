@@ -10,6 +10,7 @@ const sections: LegalSection[] = [
   {
     title: "Who is responsible",
     body: [
+      "This policy forms part of our Terms of service. By using the Service you consent to the processing described here.",
       `${LEGAL.company} operates ${B} and is the "data fiduciary" for personal data collected through the Service, under India's Digital Personal Data Protection Act, 2023 and the rules made under it. For guest data on live invite pages, we process data on behalf of the host who created the invite.`,
     ],
   },
@@ -34,7 +35,8 @@ const sections: LegalSection[] = [
         "To provide the Service: build, preview, render and deliver your invitations, run live invite pages and RSVPs, and keep your account.",
         "To process payments, prevent fraud and keep the Service secure.",
         "To send messages you asked for (sign-in codes, receipts, draft links, reminders about your event) and service updates.",
-        "To improve the Service, using aggregated or de-identified data wherever possible.",
+        "To improve the Service, using aggregated or de-identified data wherever possible. De-identified and aggregated data is no longer personal data, and we may keep and use it without limit.",
+        "With your consent, which you can withdraw at any time, to tell you about offers and new designs.",
         "To meet legal obligations, such as tax records, and to establish, exercise or defend legal claims.",
       ],
       "We rely on your consent, or on legitimate uses permitted by law, such as completing a purchase you asked for. You can withdraw consent at any time (see your rights below); this does not affect processing already done.",
@@ -69,7 +71,8 @@ const sections: LegalSection[] = [
     body: [
       "You can ask to access a summary of your personal data, correct or update it, delete it, withdraw consent, and nominate someone to exercise your rights if you die or become incapacitated. Write to our Grievance Officer at the address below.",
       "We may need to verify your identity before acting, and we may keep some data where the law requires or allows us to (for example records of a purchase).",
-      "Guests who RSVP'd should contact the host first; we will help the host respond. If you are not satisfied with our response, you may approach the Data Protection Board of India.",
+      "Guests who RSVP'd should contact the host first; we will help the host respond. If you are not satisfied with our response, you may approach the Data Protection Board of India after first using our grievance process.",
+      "The law also gives you duties: to give accurate information, not to impersonate anyone, not to suppress material information, and not to file false or frivolous complaints with us or the Board.",
     ],
   },
   {

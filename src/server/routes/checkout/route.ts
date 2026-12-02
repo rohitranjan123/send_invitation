@@ -24,6 +24,8 @@ export async function POST(request: Request) {
   try {
     const { templateId, plan, addons, draftId, ref, creditKey } = parsed.data;
     const user = await currentUser();
+    // Buying needs an account (made at checkout), so the purchase can always be found again.
+    if (!user) return Response.json({ error: "Please sign in or create an account to buy." }, { status: 401 });
     const order = await createOrder(templateId, plan, addons, draftId, { ref, creditKey, userId: user?.id });
     return Response.json({
       orderId: order.id,

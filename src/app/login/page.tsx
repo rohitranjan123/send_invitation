@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { LoginPanel } from "./LoginPanel";
 
@@ -29,7 +30,9 @@ export default function LoginPage() {
           <h2 id="signin" className="mb-5 font-display text-3xl">
             Sign in or sign up
           </h2>
-          <LoginPanel />
+          <Suspense fallback={<div className="h-64" aria-hidden />}>
+            <LoginPanel />
+          </Suspense>
         </section>
       </main>
     </div>

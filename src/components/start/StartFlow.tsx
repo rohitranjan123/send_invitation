@@ -23,7 +23,8 @@ import {
   Store,
   type LucideIcon,
 } from "lucide-react";
-import { inr, PLANS } from "@/lib/commerce/config";
+import { inr } from "@/lib/commerce/config";
+import { pricesFor } from "@/lib/commerce/prices";
 import { track } from "@/lib/growth/client";
 import { defaultProject, withOccasion } from "@/remotion/build";
 import { LANGUAGE_CODES, LANGUAGES, type LanguageCode } from "@/remotion/i18n";
@@ -51,6 +52,9 @@ const ICONS: Record<OccasionId, LucideIcon> = {
 };
 
 type Step = 1 | 2 | 3;
+type Format = "video" | "pdf";
+/** Designs shown at first: few enough to decide quickly. */
+const FIRST_DESIGNS = 3;
 
 /** Build the invite a visitor described, for one template. */
 function projectFor(t: Template, occasion: OccasionId, language: LanguageCode, name1: string, name2: string, date: string): Project {
@@ -76,17 +80,33 @@ export function StartFlow({ templates }: { templates: Template[] }) {
   const [name1, setName1] = useState("");
   const [name2, setName2] = useState("");
   const [date, setDate] = useState("");
+  const [format, setFormat] = useState<Format>("video");
+  const [showAll, setShowAll] = useState(false);
+  // A marketing link can name the design (?t=rang-mahal): then details go straight to it.
+  const [chosen, setChosen] = useState<Template | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
 
-  // Links such as /start?occasion=anniversary (from reminders) skip the first step.
+  // Links skip what they already answer, e.g. from ads, WhatsApp shares or reminders:
+  //   /start?occasion=wedding&format=video&lang=hi&t=rang-mahal&utm_source=instagram
+  /* eslint-disable react-hooks/set-state-in-effect -- the query only exists in the browser */
   useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("occasion");
-    if (q && (OCCASION_IDS as readonly string[]).includes(q)) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- the query only exists in the browser
-      setOccasion(q as OccasionId);
+    const q = new URLSearchParams(window.location.search);
+    const occ = q.get("occasion");
+    const lang = q.get("lang");
+    const fmt = q.get("format");
+    const t = templates.find((x) => x.id === q.get("t"));
+    if (lang && (LANGUAGE_CODES as readonly string[]).includes(lang)) setLanguage(lang as LanguageCode);
+    if (fmt === "video" || fmt === "pdf") setFormat(fmt);
+    if (t) setChosen(t);
+    const occasionFromLink = occ && (OCCASION_IDS as readonly string[]).includes(occ) ? (occ as OccasionId) : t ? t.occasions[0] : null;
+    if (occasionFromLink) {
+      setOccasion(occasionFromLink);
       setStep(2);
     }
-  }, []);
+    const source = q.get("utm_source") ?? q.get("src");
+    if (source || occasionFromLink) track("start_landing", { source: (source ?? "link").slice(0, 40), occasion: occasionFromLink ?? "", template: t?.id ?? "" });
+  }, [templates]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // Move focus to the new step's heading, for keyboard and screen-reader users.
   useEffect(() => {
@@ -101,15 +121,16 @@ export function StartFlow({ templates }: { templates: Template[] }) {
   );
   const fallbackDesigns = useMemo(() => (designs.length ? designs : templates.slice(0, 6)), [designs, templates]);
 
-  const open = (t: Template, format: "video" | "pdf") => {
+  const open = (t: Template, format: Format) => {
     if (!occasion) return;
+    track("design_chosen", { templateId: t.id, format, occasion });
     const project = projectFor(t, occasion, language, name1, name2, date);
     try {
       localStorage.setItem(`invite-draft:${t.id}:${format}`, JSON.stringify(project));
     } catch {
       // The editor falls back to sample text
     }
-    router.push(`/editor/${t.id}?format=${format}&occasion=${occasion}`);
+    router.push(`/editor/${t.id}?format=${format}&occasion=${occasion}&quick=1`);
   };
 
   const steps = ["Occasion", "Your details", "Pick a design"];
@@ -202,8 +223,9 @@ export function StartFlow({ templates }: { templates: Template[] }) {
             className="flex flex-col gap-4 rounded-3xl bg-white p-6 ring-1 ring-stone-900/10 sm:p-8"
             onSubmit={(e) => {
               e.preventDefault();
-              setStep(3);
               track("start_details", { occasion: o.id });
+              if (chosen) return open(chosen, chosen.formats.includes(format) ? format : chosen.formats[0]);
+              setStep(3);
               track("start_previews", { occasion: o.id });
             }}
           >
@@ -239,7 +261,7 @@ export function StartFlow({ templates }: { templates: Template[] }) {
                 type="submit"
                 className="ml-auto inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-br from-[#9b2335] to-[#6b1020] px-6 font-medium text-amber-50 shadow-[0_12px_30px_-12px_rgba(107,16,32,0.7)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b]"
               >
-                See my invites <ArrowRight className="size-4" aria-hidden />
+                {chosen ? `See my ${chosen.name} invite` : "See my invites"} <ArrowRight className="size-4" aria-hidden />
               </button>
             </div>
           </form>
@@ -248,48 +270,69 @@ export function StartFlow({ templates }: { templates: Template[] }) {
 
       {step === 3 && occasion && (
         <section className="flex flex-col gap-8">
-          <div className="flex flex-col items-center gap-2 text-center">
+          <div className="flex flex-col items-center gap-3 text-center">
             <h1 ref={heading} tabIndex={-1} className="font-display text-4xl text-stone-900 outline-none sm:text-5xl">
-              Here&apos;s your invite, in {fallbackDesigns.length} designs
+              Your invite is ready. Pick the look.
             </h1>
-            <p className="text-stone-500">
-              Free to edit and preview. Pay only when you download: video {inr(PLANS.video.price)}, PDF {inr(PLANS.pdf.price)}, GST included.
-            </p>
+            <p className="max-w-lg text-stone-500">Each one already has your names. Free to edit and preview; you pay only when you download, GST included.</p>
+            <div role="radiogroup" aria-label="Format" className="inline-flex rounded-full bg-white p-1 ring-1 ring-stone-900/10">
+              {(
+                [
+                  ["video", "Video invite", Film],
+                  ["pdf", "PDF card", FileText],
+                ] as const
+              ).map(([id, label, Icon]) => (
+                <button
+                  key={id}
+                  role="radio"
+                  aria-checked={format === id}
+                  onClick={() => setFormat(id)}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium transition ${format === id ? "bg-stone-900 text-white" : "text-stone-600 hover:text-stone-900"}`}
+                >
+                  <Icon className="size-4" aria-hidden /> {label}
+                </button>
+              ))}
+            </div>
             <button onClick={() => setStep(2)} className="text-sm text-stone-600 underline-offset-4 hover:underline">
               Change names or date
             </button>
           </div>
-          <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-            {fallbackDesigns.map((t, i) => (
-              <article key={t.id} className="flex flex-col gap-3">
-                <div className="overflow-hidden rounded-[28px] bg-black shadow-[0_24px_50px_-20px_rgba(60,30,10,0.5)] ring-[6px] ring-stone-900">
-                  <Preview template={t} project={projectFor(t, occasion, language, name1, name2, date)} />
+          {(() => {
+            const list = fallbackDesigns.filter((t) => t.formats.includes(format));
+            const shown = showAll ? list : list.slice(0, FIRST_DESIGNS);
+            return (
+              <>
+                <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                  {shown.map((t, i) => {
+                    const price = pricesFor(t.id)[format];
+                    return (
+                      <article key={`${t.id}-${format}`} className="flex flex-col gap-3">
+                        <div className={`overflow-hidden bg-black shadow-[0_24px_50px_-20px_rgba(60,30,10,0.5)] ${format === "video" ? "rounded-[28px] ring-[6px] ring-stone-900" : "rounded-md ring-1 ring-black/10"}`}>
+                          <Preview template={t} project={projectFor(t, occasion, language, name1, name2, date)} still={format === "pdf"} />
+                        </div>
+                        <div className="flex items-baseline justify-between gap-2 px-1">
+                          <h2 className="font-display text-2xl text-stone-900">{t.name}</h2>
+                          {i === 0 && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">Our pick for you</span>}
+                        </div>
+                        <button
+                          onClick={() => open(t, format)}
+                          className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-br from-[#9b2335] to-[#6b1020] px-5 font-medium text-amber-50 shadow-[0_12px_30px_-12px_rgba(107,16,32,0.7)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b]"
+                        >
+                          Choose this design · {inr(price)}
+                          <ArrowRight className="size-4" aria-hidden />
+                        </button>
+                      </article>
+                    );
+                  })}
                 </div>
-                <div className="flex items-baseline justify-between px-1">
-                  <h2 className="font-display text-2xl text-stone-900">{t.name}</h2>
-                  {i === 0 && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">Suggested</span>}
-                </div>
-                <div className="flex gap-2">
-                  {t.formats.includes("video") && (
-                    <button
-                      onClick={() => open(t, "video")}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-stone-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b]"
-                    >
-                      <Film className="size-4" aria-hidden /> Customize video
-                    </button>
-                  )}
-                  {t.formats.includes("pdf") && (
-                    <button
-                      onClick={() => open(t, "pdf")}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-stone-900 ring-1 ring-stone-900/15 transition hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b]"
-                    >
-                      <FileText className="size-4" aria-hidden /> PDF card
-                    </button>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
+                {list.length > FIRST_DESIGNS && !showAll && (
+                  <button onClick={() => setShowAll(true)} className="self-center rounded-full bg-white px-5 py-2.5 text-sm font-medium text-stone-800 ring-1 ring-stone-900/10 hover:bg-stone-50">
+                    Show {list.length - FIRST_DESIGNS} more design{list.length - FIRST_DESIGNS === 1 ? "" : "s"}
+                  </button>
+                )}
+              </>
+            );
+          })()}
           <p className="text-center text-sm text-stone-500">
             Want to see everything? <Link href="/#templates" className="font-medium text-stone-800 underline underline-offset-4">Browse all templates</Link>
           </p>

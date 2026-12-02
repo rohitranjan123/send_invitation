@@ -11,7 +11,7 @@ export async function GET() {
 const patchSchema = z.object({
   name: z.string().trim().max(60).optional(),
   photos: z
-    .array(z.object({ src: z.string().regex(/^\/api\/photos\/[a-f0-9]{40}(-cutout\.png|\.webp)$/), aspect: z.number().positive().max(20), cutout: z.boolean(), at: z.number() }))
+    .array(z.object({ src: z.string().regex(/^\/api\/photos\/[a-f0-9]{40}(-cutout\.png|\.webp)$/), original: z.string().regex(/^\/api\/photos\/[a-f0-9]{40}\.webp$/).optional(), aspect: z.number().positive().max(20), cutout: z.boolean(), at: z.number() }))
     .max(200)
     .optional(),
 });

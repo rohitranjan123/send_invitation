@@ -191,7 +191,7 @@ export function SlidePhotos({ template, project, slide, onChange }: { template: 
               current={mainPhoto}
               onApply={(r) => {
                 onChange({ ...slide, values: { ...slide.values, photo: r.src, photoOriginal: slide.values.photoOriginal || mainPhoto } });
-                addToLibrary({ src: r.src, aspect: r.aspect, cutout: true });
+                addToLibrary({ src: r.src, original: slide.values.photoOriginal || mainPhoto, aspect: r.aspect, cutout: true });
                 setCutMain(false);
               }}
             />

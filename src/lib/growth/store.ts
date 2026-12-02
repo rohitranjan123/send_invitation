@@ -102,6 +102,8 @@ export function markLeadConverted(draftId: string) {
 
 export const FUNNEL_EVENTS = [
   "home_view",
+  "start_landing",
+  "design_chosen",
   "start_occasion",
   "start_details",
   "start_previews",

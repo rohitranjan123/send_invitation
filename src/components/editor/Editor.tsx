@@ -26,7 +26,8 @@ import { useOrder } from "@/components/commerce/useOrder";
 import { WhatsAppHelp } from "@/components/site/WhatsAppHelp";
 import { track } from "@/lib/growth/client";
 import { ShareDialog } from "./ShareDialog";
-import { PLANS, inr } from "@/lib/commerce/config";
+import { inr } from "@/lib/commerce/config";
+import { pricesFor } from "@/lib/commerce/prices";
 import { projectSchema } from "@/remotion/slides";
 import { ExportPanel } from "./ExportPanel";
 import { SetupPanel } from "./SetupPanel";
@@ -47,7 +48,19 @@ const PreviewPlayer = dynamic(() => import("./PreviewPlayer"), {
 
 type Tab = "setup" | "slides" | "music";
 
-export function Editor({ template, format = "video", occasion, draftId: sharedDraftId }: { template: Template; format?: "video" | "pdf"; occasion?: OccasionId; draftId?: string }) {
+export function Editor({
+  template,
+  format = "video",
+  occasion,
+  draftId: sharedDraftId,
+  quick = false,
+}: {
+  template: Template;
+  format?: "video" | "pdf";
+  occasion?: OccasionId;
+  draftId?: string;
+  quick?: boolean;
+}) {
   const isPdf = format === "pdf";
   const noun = isPdf ? "Page" : "Slide";
   const [project, setProject] = useState<Project>(() => defaultProject(template, occasion));
@@ -57,6 +70,7 @@ export function Editor({ template, format = "video", occasion, draftId: sharedDr
   const [confirmDuplicate, setConfirmDuplicate] = useState(false);
   const [savedAt, setSavedAt] = useState<number | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
+  const [readyBanner, setReadyBanner] = useState(quick);
   const playerRef = useRef<PlayerRef>(null);
   const formRef = useRef<HTMLDivElement>(null);
   const voice = useVoiceInput();
@@ -329,7 +343,7 @@ export function Editor({ template, format = "video", occasion, draftId: sharedDr
         <div className="flex items-center justify-end gap-2">
           {!paid && (
             <span className="hidden rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium whitespace-nowrap text-amber-900 xl:inline">
-              Free preview · from {inr(isPdf ? PLANS.pdf.price : PLANS.video.price)}
+              Free preview · {inr(isPdf ? pricesFor(template.id).pdf : pricesFor(template.id).video)} to download
             </span>
           )}
           <Button variant="outline" onClick={() => setShareOpen(true)}>
@@ -387,7 +401,7 @@ export function Editor({ template, format = "video", occasion, draftId: sharedDr
                   className="mb-3 w-full rounded-xl bg-white p-3 text-left text-xs text-stone-700 ring-1 ring-[#b8860b]/40 transition hover:ring-[#b8860b]"
                 >
                   <span className="block font-medium text-stone-900">{eventCount} functions in one invite?</span>
-                  The Event pack covers every function as video and PDF for {inr(PLANS.eventPack.price)}.
+                  The Event pack covers every function as video and PDF for {inr(pricesFor(template.id).eventPack)}.
                 </button>
               )}
               <AddSlideDialog template={template} project={deferredProject} disabled={project.slides.length >= 12} onAdd={addSlide} noun={noun} />
@@ -400,6 +414,27 @@ export function Editor({ template, format = "video", occasion, draftId: sharedDr
         <main className="flex min-w-0 flex-1 flex-col">
           <div ref={formRef} className="flex-1 overflow-y-auto">
             <div className="mx-auto w-full max-w-xl px-6 py-6">
+              {readyBanner && !paid && (
+                <section aria-labelledby="ready-title" className="mb-6 flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-[#7a1230] to-[#4f0b1f] p-5 text-amber-50 shadow-[0_20px_40px_-20px_rgba(107,16,32,0.7)]">
+                  <div>
+                    <h2 id="ready-title" className="font-display text-2xl text-white">
+                      Your invite is ready
+                    </h2>
+                    <p className="text-sm text-amber-100/90">
+                      Your names{project.slides.some((s) => s.values.date) ? " and date are" : " are"} in. Check the preview, then download it without the watermark for{" "}
+                      {inr(isPdf ? pricesFor(template.id).pdf : pricesFor(template.id).video)}, GST included.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Button onClick={openExport} className="h-11 bg-white px-5 text-stone-900 hover:bg-amber-50">
+                      <Download /> Download now · {inr(isPdf ? pricesFor(template.id).pdf : pricesFor(template.id).video)}
+                    </Button>
+                    <Button variant="ghost" onClick={() => setReadyBanner(false)} className="h-11 text-amber-50 hover:bg-white/10 hover:text-white">
+                      Personalise more first
+                    </Button>
+                  </div>
+                </section>
+              )}
               {tab === "setup" && <SetupPanel template={template} project={project} setProject={setProject} voice={voice} />}
 
               {tab === "slides" && activeSlide && (

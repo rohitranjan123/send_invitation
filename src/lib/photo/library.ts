@@ -4,7 +4,7 @@
  * "My photos": uploads the user chose to keep, remembered in this browser
  * (and, once signed in, on their account).
  */
-export type LibraryPhoto = { src: string; aspect: number; cutout: boolean; at: number };
+export type LibraryPhoto = { src: string; original?: string; aspect: number; cutout: boolean; at: number };
 const KEY = "photo-library";
 
 export function readLibrary(): LibraryPhoto[] {
@@ -24,6 +24,18 @@ export function addToLibrary(p: Omit<LibraryPhoto, "at">) {
   } catch {
     // storage unavailable
   }
+}
+
+/** Replace the whole list (the account page's edits), here and on the account. */
+export async function saveLibrary(list: LibraryPhoto[]) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(list.slice(0, 200)));
+    window.dispatchEvent(new Event("photo-library"));
+  } catch {
+    // storage unavailable: the account copy below still saves
+  }
+  const res = await fetch("/api/auth/me", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ photos: forAccount(list) }) });
+  if (!res.ok) throw new Error("Couldn't save your photos");
 }
 
 export function removeFromLibrary(src: string) {
@@ -56,10 +68,18 @@ export function imageAspect(src: string): Promise<number> {
   });
 }
 
+/** Only uploaded photos go to the account (and only an uploaded original). */
+function forAccount(list: LibraryPhoto[]): LibraryPhoto[] {
+  return list
+    .filter((p) => p.src.startsWith("/api/photos/"))
+    .slice(0, 200)
+    .map(({ original, ...p }) => (original && /^\/api\/photos\/[a-f0-9]{40}\.webp$/.test(original) ? { ...p, original } : p));
+}
+
 /** Keep "My photos" on the account when signed in (no-op otherwise). */
 export async function pushLibrary() {
   try {
-    await fetch("/api/auth/me", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ photos: readLibrary().filter((p) => p.src.startsWith("/api/photos/")) }) });
+    await fetch("/api/auth/me", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ photos: forAccount(readLibrary()) }) });
   } catch {
     // offline or signed out: the browser copy stays
   }
