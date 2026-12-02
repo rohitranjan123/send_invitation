@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Search } from "lucide-react";
 import { AccountButton } from "@/components/auth/AccountButton";
 import { StartButton } from "@/components/start/StartModal";
 import { OfferBar } from "./OfferBar";
@@ -17,7 +17,7 @@ export function SiteHeader({ cta = true }: { cta?: boolean }) {
       >
         Skip to content
       </a>
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-6 px-4 pt-[env(safe-area-inset-top)] md:h-16 md:px-5">
         <Link
           href="/"
           className="flex items-baseline gap-1.5 rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b8860b]"
@@ -50,11 +50,17 @@ export function SiteHeader({ cta = true }: { cta?: boolean }) {
         <div
           className={`flex items-center gap-3 ${cta ? "" : "ml-auto sm:ml-0"}`}
         >
-          <CartButton />
-          <AccountButton />
+          {/* On phones these live in the bottom tab bar. */}
+          <span className="hidden md:contents">
+            <CartButton />
+            <AccountButton />
+          </span>
+          <Link href="/templates" aria-label="Search templates" className="flex size-10 items-center justify-center rounded-full text-stone-700 ring-1 ring-stone-300 md:hidden">
+            <Search className="size-4" aria-hidden />
+          </Link>
           {cta && (
             <StartButton
-              className="inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b] sm:ml-0"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-stone-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-stone-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b] sm:ml-0"
             >
               Start free <ArrowRight className="size-4" aria-hidden />
             </StartButton>

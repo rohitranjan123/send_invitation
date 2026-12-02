@@ -57,7 +57,8 @@ export function OfferBar() {
     content = (
       <>
         <span>
-          <span className="font-semibold">First invite? Extra {Math.round(welcome.pct * 100)}% off</span>, applied at checkout. Ends in
+          <span className="font-semibold">First invite? Extra {Math.round(welcome.pct * 100)}% off</span>
+          <span className="hidden md:inline">, applied at checkout.</span> <span className="hidden sm:inline">Ends in</span>
         </span>
         <span className="font-mono font-semibold tabular-nums" role="timer" aria-label={`${h} hours ${m} minutes left`}>
           {two(h)}:{two(m)}:{two(s)}
@@ -76,7 +77,7 @@ export function OfferBar() {
 
   return (
     <div className="relative bg-gradient-to-r from-[#6b1020] via-[#8f1d33] to-[#6b1020] text-amber-50">
-      <button onClick={() => (CONTENT.announcementLink && left <= 0 && !sale ? window.location.assign(CONTENT.announcementLink) : openStart())} className="mx-auto flex min-h-10 max-w-7xl flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-12 py-2 text-center text-sm hover:underline">
+      <button onClick={() => (CONTENT.announcementLink && left <= 0 && !sale ? window.location.assign(CONTENT.announcementLink) : openStart())} className="mx-auto flex min-h-9 max-w-7xl items-center justify-center gap-x-2 truncate px-10 py-1.5 text-center text-xs hover:underline md:min-h-10 md:flex-wrap md:px-12 md:py-2 md:text-sm">
         <Gift className="size-4 shrink-0 text-amber-300" aria-hidden />
         {content}
       </button>

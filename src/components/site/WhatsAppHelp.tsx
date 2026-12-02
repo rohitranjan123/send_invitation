@@ -26,7 +26,7 @@ export function WhatsAppHelp({ context }: { context?: string }) {
   const link = (text: string) => `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(context ? `${text} (${context})` : text)}`;
 
   return (
-    <div className="fixed right-4 bottom-4 z-50 flex flex-col items-end gap-3 sm:right-6 sm:bottom-6">
+    <div className={`fixed right-4 z-40 flex flex-col items-end gap-3 sm:right-6 md:bottom-6 ${context?.startsWith("editor") ? "max-md:hidden" : "bottom-[calc(5.5rem+env(safe-area-inset-bottom))]"}`}>
       {open && (
         <div role="dialog" aria-label="WhatsApp help" className="w-72 overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-stone-900/10">
           <div className="bg-[#075e54] px-4 py-3 text-white">

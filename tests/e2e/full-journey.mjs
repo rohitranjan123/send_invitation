@@ -339,6 +339,35 @@ try {
     const reset = await admin.request.post(`${BASE}/api/admin/settings/reset`, { data: { section: "commerce" } });
     if (!reset.ok()) throw new Error("reset failed");
   }, admin);
+  await check("Phone app: manifest, service worker, tab bar, start sheet, editor preview", async () => {
+    const manifest = await (await page.request.get(`${BASE}/manifest.webmanifest`)).json();
+    if (manifest.display !== "standalone" || !manifest.icons?.some((i) => i.purpose === "maskable")) throw new Error("manifest incomplete");
+    const sw = await page.request.get(`${BASE}/sw.js`);
+    if (!sw.ok()) throw new Error("no service worker");
+    const phone = await (await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" })).newPage();
+    await phone.goto(`${BASE}/`);
+    const tabs = phone.getByRole("navigation", { name: "App" });
+    await tabs.getByRole("link", { name: "Templates" }).waitFor();
+    await tabs.getByRole("button", { name: "Make an invitation" }).click();
+    await phone.getByRole("heading", { name: "What would you like to make?" }).waitFor();
+    await phone.keyboard.press("Escape");
+    await phone.goto(`${BASE}/editor/rang-mahal?format=video`);
+    if (await phone.getByRole("navigation", { name: "App" }).count()) throw new Error("tab bar shown in the editor");
+    await phone.getByRole("button", { name: /Slides/ }).first().click();
+    await phone.getByRole("list", { name: "Slides" }).waitFor();
+    await phone.getByRole("button", { name: "Preview", exact: true }).click();
+    await phone.getByRole("heading", { name: "Preview" }).waitFor();
+    await phone.context().close();
+  }, page);
+
+  await check("Inside Instagram on Android: offer to open in Chrome", async () => {
+    const ig = await (await browser.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36 Instagram 312.0.0.0 Android" })).newPage();
+    await ig.goto(`${BASE}/?utm_source=instagram`);
+    const open = ig.getByRole("region", { name: "Open in your browser" }).getByRole("link", { name: "Open" });
+    await open.waitFor();
+    if (!(await open.getAttribute("href"))?.startsWith("intent://")) throw new Error("not a Chrome intent link");
+    await ig.context().close();
+  }, page);
 } finally {
   const ok = results.filter((r) => r.ok).length;
   console.log(`\n${ok} of ${results.length} steps passed`);

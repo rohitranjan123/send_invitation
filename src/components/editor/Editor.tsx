@@ -4,7 +4,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import type { PlayerRef } from "@remotion/player";
-import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, Download, FileText, Film, Globe, Layers, Music2, Pencil, Settings2, Share2, X } from "lucide-react";
+import { ArrowLeft, Check, ChevronLeft, ChevronRight, Copy, Download, Eye, FileText, Film, Globe, Layers, Music2, Pencil, Settings2, Share2, X } from "lucide-react";
 import { MusicPanel, initialMusic, type MusicState } from "@/components/music/MusicPanel";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -121,6 +121,9 @@ export function Editor({
   const [draftLoaded, setDraftLoaded] = useState(false);
   const [serverDraftId, setServerDraftId] = useState<string | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
+  // Phones and tablets: the preview opens as a full sheet from a floating button.
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const mobilePlayerRef = useRef<PlayerRef>(null);
   const [nudgeShown, setNudgeShown] = useState(false);
   const edits = useRef(0);
 
@@ -287,9 +290,9 @@ export function Editor({
   const inviteNames = slideValues(template, project, project.slides[0]).names || template.name;
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#f4efe7] text-stone-900">
+    <div className="flex h-dvh flex-col overflow-hidden bg-[#f4efe7] text-stone-900">
       {/* Top bar: where you are (left), the steps (centre), share and download (right) */}
-      <header className="grid h-16 shrink-0 grid-cols-[1fr_auto_1fr] items-center gap-3 border-b border-stone-200 bg-white px-4">
+      <header className="grid shrink-0 grid-cols-[1fr_auto] items-center gap-x-3 gap-y-2 border-b border-stone-200 bg-white px-3 pt-[calc(0.5rem+env(safe-area-inset-top))] pb-2 md:h-16 md:grid-cols-[1fr_auto_1fr] md:px-4 md:py-0">
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/"
@@ -314,7 +317,7 @@ export function Editor({
         </div>
 
         {/* The steps: always visible, so Basics and Music are never hidden behind Slides */}
-        <nav aria-label="Steps">
+        <nav aria-label="Steps" className="order-3 col-span-2 justify-self-center md:order-none md:col-span-1">
           <ol className="flex items-center gap-1 rounded-full bg-stone-100 p-1">
             {steps.map((st, i) => {
               const current = st.id === tab;
@@ -360,11 +363,17 @@ export function Editor({
               Free preview · <PriceTag templateId={template.id} item={format} /> to download
             </span>
           )}
-          <Button variant="outline" onClick={() => setShareOpen(true)}>
+          <Button variant="outline" onClick={() => setShareOpen(true)} aria-label="Share">
             <Share2 /> <span className="hidden sm:inline">Share</span>
           </Button>
-          <AccountButton compact />
-          <Button onClick={openExport} className={paid ? "" : "bg-gradient-to-br from-[#9b2335] to-[#6b1020] text-amber-50 hover:brightness-110"}>
+          <span className="hidden md:contents">
+            <AccountButton compact />
+          </span>
+          <Button
+            onClick={openExport}
+            aria-label={paid ? (isSite ? "Publish website" : `Download ${kindLabel}`) : isSite ? "Get the website invite" : "Get it without watermark"}
+            className={paid ? "" : "bg-gradient-to-br from-[#9b2335] to-[#6b1020] text-amber-50 hover:brightness-110"}
+          >
             {isPdf ? <FileText /> : isSite ? <Globe /> : <Film />}{" "}
             <span className="hidden sm:inline">{paid ? (isSite ? "Publish website" : `Download ${kindLabel}`) : isSite ? "Get the website invite" : "Get it without watermark"}</span>
           </Button>
@@ -374,7 +383,7 @@ export function Editor({
       <div className="flex min-h-0 flex-1">
         {/* Slides rail, only on the Slides tab */}
         {tab === "slides" && (
-          <aside className="flex w-72 shrink-0 flex-col border-r border-stone-200 bg-[#ede6db]/60">
+          <aside className="hidden w-72 shrink-0 flex-col border-r border-stone-200 bg-[#ede6db]/60 md:flex">
             {/* What's set for the whole invite, one click from changing it */}
             <div className="flex flex-col gap-1.5 border-b border-stone-200 p-3">
               <button
@@ -427,8 +436,32 @@ export function Editor({
 
         {/* Editing panel */}
         <main className="flex min-w-0 flex-1 flex-col">
-          <div ref={formRef} className="flex-1 overflow-y-auto">
-            <div className="mx-auto w-full max-w-xl px-6 py-6">
+          <div ref={formRef} className="flex-1 overflow-y-auto overscroll-contain">
+            {/* Phones: the slides as a swipeable strip, like a native editor */}
+            {tab === "slides" && (
+              <div className="sticky top-0 z-10 border-b border-stone-200 bg-[#f4efe7]/95 backdrop-blur md:hidden">
+                <ol className="flex snap-x gap-2 overflow-x-auto px-3 py-2.5" aria-label={`${noun}s`}>
+                  {deferredProject.slides.map((sl, i) => (
+                    <li key={sl.id} className="snap-start">
+                      <button
+                        type="button"
+                        onClick={() => selectSlide(sl.id)}
+                        aria-current={sl.id === activeId ? "true" : undefined}
+                        aria-label={`${noun} ${i + 1}`}
+                        className={`relative block w-14 overflow-hidden rounded-lg bg-black ring-2 transition ${sl.id === activeId ? "ring-[#7a1230]" : "ring-transparent opacity-80"}`}
+                      >
+                        <SlideThumb template={template} project={deferredProject} slide={sl} />
+                        <span className="absolute bottom-0.5 left-1 text-[10px] font-semibold text-white drop-shadow">{i + 1}</span>
+                      </button>
+                    </li>
+                  ))}
+                  <li className="flex w-14 shrink-0 snap-start items-center justify-center">
+                    <AddSlideDialog template={template} project={deferredProject} disabled={project.slides.length >= 12} onAdd={addSlide} noun={noun} compact />
+                  </li>
+                </ol>
+              </div>
+            )}
+            <div className="mx-auto w-full max-w-xl px-4 py-5 md:px-6 md:py-6">
               {readyBanner && !paid && (
                 <section aria-labelledby="ready-title" className="mb-6 flex flex-col gap-3 rounded-2xl bg-gradient-to-br from-[#7a1230] to-[#4f0b1f] p-5 text-amber-50 shadow-[0_20px_40px_-20px_rgba(107,16,32,0.7)]">
                   <div>
@@ -494,10 +527,10 @@ export function Editor({
           </div>
 
           {/* Footer: back, where you are, and the next step */}
-          <div className="flex items-center justify-between gap-3 border-t border-stone-200 bg-white px-6 py-3">
+          <div className="flex items-center justify-between gap-2 border-t border-stone-200 bg-white px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] md:gap-3 md:px-6 md:py-3">
             {tab === "slides" && slideIndex > 0 ? (
               <Button variant="outline" onClick={() => selectSlide(project.slides[slideIndex - 1].id)}>
-                <ChevronLeft /> Previous {noun.toLowerCase()}
+                <ChevronLeft /> <span className="max-md:sr-only">Previous {noun.toLowerCase()}</span>
               </Button>
             ) : stepIndex > 0 ? (
               <Button variant="outline" onClick={() => setTab(steps[stepIndex - 1].id)}>
@@ -520,14 +553,15 @@ export function Editor({
                 ))}
               </div>
             ) : (
-              <span className="text-xs text-stone-500">
+              <span className="hidden text-xs text-stone-500 md:inline">
                 Step {stepIndex + 1} of {steps.length + 1} · {steps[stepIndex]?.hint}
               </span>
             )}
 
             {tab === "slides" && slideIndex < project.slides.length - 1 ? (
               <Button variant="outline" onClick={() => selectSlide(project.slides[slideIndex + 1].id)}>
-                Next {noun.toLowerCase()} <ChevronRight />
+                <span className="max-md:hidden">Next {noun.toLowerCase()}</span>
+                <span className="md:hidden">Next</span> <ChevronRight />
               </Button>
             ) : stepIndex < steps.length - 1 ? (
               <Button onClick={() => setTab(steps[stepIndex + 1].id)}>
@@ -585,6 +619,56 @@ export function Editor({
           {!isPdf && <p className="text-center text-[11px] text-stone-500">Unmute the player to hear the music</p>}
         </aside>
       </div>
+
+      {/* Phones and tablets: a floating Preview button and a full-height preview sheet */}
+      <button
+        type="button"
+        onClick={() => setPreviewOpen(true)}
+        className="fixed right-4 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-30 inline-flex h-12 items-center gap-2 rounded-full bg-stone-900 px-5 text-sm font-medium text-white shadow-[0_12px_30px_-10px_rgba(0,0,0,0.6)] active:scale-95 lg:hidden"
+      >
+        <Eye className="size-4" aria-hidden /> Preview
+      </button>
+      <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
+        <DialogContent className="bg-[#1c1917] text-white ring-0 sm:max-w-md lg:hidden">
+          <DialogHeader>
+            <DialogTitle className="text-white">Preview</DialogTitle>
+            <DialogDescription className="text-stone-400">{paid ? "Your design, as it will download." : "With a watermark until you download it."}</DialogDescription>
+          </DialogHeader>
+          <div className="mx-auto w-full max-w-[min(340px,calc((92dvh-11rem)*0.5625))]">
+            {previewOpen &&
+              (isSite ? (
+                <div className="overflow-hidden rounded-[28px] bg-white ring-4 ring-stone-700">
+                  <iframe title="Website invite preview" src={`/site-preview/${template.id}?embed=1`} className="aspect-[9/17] w-full" />
+                </div>
+              ) : isPdf ? (
+                <div className="overflow-hidden rounded-md bg-white">
+                  <SlideThumb template={template} project={deferredProject} slide={tab === "slides" ? activeSlide : deferredProject.slides[0]} watermark={!paid} mapQr={inputProps.mapQr} />
+                </div>
+              ) : (
+                <div className="overflow-hidden rounded-[24px] bg-black ring-4 ring-stone-700">
+                  <PreviewPlayer playerRef={mobilePlayerRef} inputProps={inputProps} loop={loop} />
+                </div>
+              ))}
+          </div>
+          {!isPdf && !isSite && tab === "slides" && (
+            <div className="flex justify-center">
+              <Tabs value={previewAll ? "all" : "slide"} onValueChange={(v) => setPreviewAll(v === "all")}>
+                <TabsList>
+                  <TabsTrigger value="slide" className="px-3 text-xs">
+                    This slide
+                  </TabsTrigger>
+                  <TabsTrigger value="all" className="px-3 text-xs">
+                    Whole video
+                  </TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </div>
+          )}
+          <Button onClick={() => (setPreviewOpen(false), openExport())} className="h-11 bg-gradient-to-br from-[#9b2335] to-[#6b1020] text-amber-50">
+            {paid ? (isSite ? "Publish website" : `Download ${kindLabel}`) : isSite ? "Get the website invite" : "Get it without watermark"}
+          </Button>
+        </DialogContent>
+      </Dialog>
 
       <WhatsAppHelp context={`editor: ${template.name}`} />
       <ShareDialog

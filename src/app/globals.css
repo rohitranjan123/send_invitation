@@ -135,3 +135,25 @@
   50% { transform: translate3d(30px, 55vh, 0) rotate(160deg); }
   100% { transform: translate3d(-20px, 110vh, 0) rotate(340deg); }
 }
+
+/* App feel on phones */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+a,
+button,
+[role="button"] {
+  touch-action: manipulation;
+}
+/* Installed app: no rubber-band pull on the whole page, like a native app */
+html.standalone body {
+  overscroll-behavior-y: none;
+}
+/* iPhone zooms into fields with text under 16px; keep the page steady while typing */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: max(16px, 1em) !important;
+  }
+}

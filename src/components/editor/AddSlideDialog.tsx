@@ -24,10 +24,12 @@ type Props = {
   disabled?: boolean;
   onAdd: (type: SlideType, eventType: EventType) => void;
   noun?: string;
+  /** A small square button (the phone slide strip). */
+  compact?: boolean;
 };
 
 /** Pick a slide type from live previews in the invite's own language and fonts. */
-export function AddSlideDialog({ template, project, disabled, onAdd, noun = "Slide" }: Props) {
+export function AddSlideDialog({ template, project, disabled, onAdd, noun = "Slide", compact = false }: Props) {
   const n = noun.toLowerCase();
   const [open, setOpen] = useState(false);
   const [type, setType] = useState<SlideType>("event");
@@ -44,14 +46,15 @@ export function AddSlideDialog({ template, project, disabled, onAdd, noun = "Sli
     <>
       <Button
         variant="outline"
-        className="w-full justify-center border-dashed"
+        aria-label={`Add ${n}`}
+        className={compact ? "aspect-[9/16] h-auto w-14 flex-col gap-0.5 border-dashed px-0 text-[10px]" : "w-full justify-center border-dashed"}
         onClick={() => {
           setEventType(OCCASIONS[project.occasion].events[0]);
           setOpen(true);
         }}
         disabled={disabled}
       >
-        <Plus /> Add {n}
+        <Plus /> {compact ? "Add" : `Add ${n}`}
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="sm:max-w-3xl">

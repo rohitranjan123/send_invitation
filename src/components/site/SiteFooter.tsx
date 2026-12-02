@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { CONTACT, socialLinks, whatsappLink } from "@/lib/site/contact";
+import { InstallButton } from "@/components/app/AppShell";
 
 /** Footer shared by the marketing pages. */
 export function SiteFooter() {
@@ -53,6 +54,7 @@ export function SiteFooter() {
           <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-2 break-all hover:text-stone-900">
             <Mail className="size-4 shrink-0" aria-hidden /> {CONTACT.email}
           </a>
+          <InstallButton className="mt-1 inline-flex items-center gap-2 self-start rounded-full bg-stone-900 px-4 py-2 text-white hover:bg-stone-800" />
           {social.length > 0 && (
             <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1" aria-label="Follow us">
               {social.map((s) => (
