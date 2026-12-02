@@ -10,7 +10,9 @@ import { photoItemSchema } from "./photos";
  * language, so switching language updates every untouched field.
  */
 
-export const SLIDE_TYPES = ["invocation", "couple", "photo", "event", "saveTheDate", "blessings", "closing"] as const;
+export const SLIDE_TYPES = ["invocation", "couple", "photo", "event", "saveTheDate", "blessings", "closing", "monogram", "invitation", "schedule"] as const;
+/** Every template draws these; the others are only offered by templates that have a layout for them (PDF cards). */
+export const CORE_SLIDE_TYPES = ["invocation", "couple", "photo", "event", "saveTheDate", "blessings", "closing"] as const;
 export type SlideType = (typeof SLIDE_TYPES)[number];
 
 export type SlideField = {
@@ -24,6 +26,14 @@ export type SlideField = {
 };
 
 const P = (lang: LanguageCode) => LANGUAGES[lang].phrases;
+/** The n-th function of an occasion (for the schedule page's defaults). */
+const nthEvent = (lang: LanguageCode, occasion: OccasionId, n: number) => {
+  // The main event (listed first) comes last, after the functions leading up to it.
+  const list = OCCASIONS[occasion].events;
+  const ev = (list.length > 1 ? [...list.slice(1, 4), list[0]] : list)[n];
+  return ev ? LANGUAGES[lang].events[ev] : "";
+};
+const SCHEDULE_DEFAULT_WHEN = ["Friday, 12 February · 10 am", "Friday, 12 February · 4 pm", "Saturday, 13 February · 7 pm", "Sunday, 14 February · 7:30 pm"];
 const S = (lang: LanguageCode) => LANGUAGES[lang].samples;
 const date = () => "2027-02-14";
 
@@ -118,6 +128,41 @@ export const SLIDE_DEFS: Record<SlideType, { label: string; description: string;
       { key: "heading", label: "Heading", type: "text", maxLength: 32, default: (l) => P(l).withBlessings },
       { key: "families", label: "Families", type: "textarea", maxLength: 100, default: (l) => S(l).families, help: "One family per line" },
       { key: "message", label: "Closing line", type: "text", maxLength: 48, default: (l) => P(l).presenceBlessing },
+    ],
+  },
+  monogram: {
+    label: "Monogram cover",
+    description: "Initials, names and the date: the card's cover",
+    durationInFrames: 150,
+    fields: [
+      { key: "heading", label: "Heading", type: "text", maxLength: 28, default: (l) => P(l).saveTheDate },
+      { key: "date", label: "Date", type: "date", default: date },
+      { key: "place", label: "City or place", type: "text", maxLength: 40, default: () => "Udaipur" },
+    ],
+  },
+  invitation: {
+    label: "Invitation with parents",
+    description: "The formal invitation: names with their parents",
+    durationInFrames: 170,
+    fields: [
+      { key: "intro", label: "Opening line", type: "text", maxLength: 60, default: (l) => P(l).together },
+      { key: "heading", label: "Heading", type: "text", maxLength: 40, default: (l) => P(l).requestPleasure },
+      { key: "parents1", label: "First name's parents", type: "textarea", maxLength: 90, default: () => "D/o Mrs. Kavita & Mr. Rakesh Sharma" },
+      { key: "parents2", label: "Second name's parents", type: "textarea", maxLength: 90, default: () => "S/o Mrs. Neelam & Mr. Vikram Mehta" },
+      { key: "message", label: "Closing line", type: "text", maxLength: 70, default: (l) => P(l).presenceBlessing },
+    ],
+  },
+  schedule: {
+    label: "Functions",
+    description: "Every function on one page",
+    durationInFrames: 170,
+    fields: [
+      { key: "heading", label: "Heading", type: "text", maxLength: 30, default: () => "Wedding functions" },
+      ...[0, 1, 2, 3].flatMap((i) => [
+        { key: `f${i + 1}`, label: `Function ${i + 1}`, type: "text" as const, maxLength: 28, default: (l: LanguageCode, _e: EventType, o: OccasionId) => nthEvent(l, o, i) },
+        { key: `f${i + 1}When`, label: `Function ${i + 1}: when`, type: "text" as const, maxLength: 40, default: (l: LanguageCode, _e: EventType, o: OccasionId) => (nthEvent(l, o, i) ? SCHEDULE_DEFAULT_WHEN[i] : "") },
+        { key: `f${i + 1}Where`, label: `Function ${i + 1}: where`, type: "text" as const, maxLength: 40, default: (l: LanguageCode, _e: EventType, o: OccasionId) => (nthEvent(l, o, i) ? S(l).venue : "") },
+      ]),
     ],
   },
   closing: {

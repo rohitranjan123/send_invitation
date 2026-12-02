@@ -37,14 +37,14 @@ export const FAQ: FaqGroup[] = [
     items: [
       {
         q: "What's the difference between a video, a PDF card and a website invite?",
-        a: "A video invite is an animated film with music, ideal for WhatsApp and Instagram. A PDF card is a set of elegant pages for sharing or printing. A website invite is a link guests open on their phone: doors open to reveal your invite, the page moves as they scroll, and it has every function with maps and calendar buttons, RSVPs and a shared photo album.",
+        a: "A video invite is an animated film with music, ideal for WhatsApp and Instagram. A PDF card is a set of elegant pages (a monogram cover, the invitation with parents' names, and the functions) for sharing or printing; PDF cards are designed separately from videos. A website invite is a link guests open on their phone: doors open to reveal your invite, the page moves as they scroll, and it has every function with maps and calendar buttons, RSVPs and a shared photo album.",
         top: true,
       },
       { q: "What files do I get with a video?", a: "An HD video (1080 × 1920, MP4) for the best quality and a smaller WhatsApp-size copy (720p) that sends quickly. Both without the watermark." },
       { q: "Can I print the PDF?", a: "Yes. Choose the print-ready PDF: the text stays sharp at any size and the fonts are embedded. There's also an image PDF that looks identical on every phone." },
       { q: "How long does a website invite stay online?", a: "Until 12 months after your last function, so guests can keep using the photo album afterwards. You can download anything you want to keep." },
       { q: "Can I send each guest a personal invite?", a: "Yes. From your website invite's dashboard you can create a link for each guest or family; the page and video greet them by name, and their RSVP is matched to them." },
-      { q: "Can I add more functions, like haldi, mehendi and sangeet?", a: "Yes. Add a slide for each function with its own date, time, venue and note. The Event pack is the best value when you have several functions: video, PDF and website invite together." },
+      { q: "Can I add more functions, like haldi, mehendi and sangeet?", a: "Yes. Add a slide for each function with its own date, time, venue and note. The Event pack is the best value when you have several functions: the video and website invite of a design together, with the map QR." },
       {
         q: "What is the Map location and QR code add-on?",
         a: `For ${"₹"}${ADDONS.mapQr.price} (included in the Event pack), every function in your video and PDF shows a QR code that opens Google Maps directions to the venue, the website invite shows it too, and you get print-ready QR images for cards, standees or the venue gate. Paste your venue's Google Maps link in the event slide, or we search for the venue and address you typed.`,

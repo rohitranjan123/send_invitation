@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowRight, Clock, FileText, Languages, Music2, PartyPopper } from "lucide-react";
 import { HeroShowcase } from "@/components/home/HeroShowcase";
@@ -10,7 +11,7 @@ import { Reviews } from "@/components/home/Reviews";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { TrackView } from "@/components/site/TrackView";
 import { WhatsAppHelp } from "@/components/site/WhatsAppHelp";
-import { TemplateGallery } from "@/components/TemplateGallery";
+import { FeaturedTemplates } from "@/components/home/FeaturedTemplates";
 import { FromPrice } from "@/components/commerce/PriceTag";
 import { resolveTemplateProps } from "@/lib/props/resolve";
 import { OCCASIONS, type OccasionId } from "@/remotion/occasions";
@@ -28,7 +29,11 @@ const FEATURES = [
 ];
 
 export default function Home() {
-  const templates = TEMPLATES.map((t) => resolveTemplateProps(t));
+  // Only the three designs in the hero are sent in full; the rest of the page uses posters.
+  const templates = TEMPLATES;
+  const hero = TEMPLATES.filter((t) => t.formats.includes("video"))
+    .slice(0, 3)
+    .map((t) => resolveTemplateProps(t));
   return (
     <div className="min-h-screen bg-[#fbf7f1] text-stone-900">
       <SiteHeader />
@@ -55,12 +60,12 @@ export default function Home() {
                 >
                   See your names on an invite <ArrowRight className="size-4" aria-hidden />
                 </StartButton>
-                <a
-                  href="#templates"
+                <Link
+                  href="/templates"
                   className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-medium text-stone-900 ring-1 ring-stone-900/10 transition hover:bg-stone-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b8860b]"
                 >
                   Browse templates
-                </a>
+                </Link>
               </div>
               <nav aria-label="Start with an occasion" className="flex flex-col gap-2">
                 <span className="text-sm text-stone-600">Or start straight from your occasion:</span>
@@ -78,10 +83,10 @@ export default function Home() {
                 </ul>
               </nav>
               <p className="text-sm text-stone-600">
-                Free to try. Pay only to download: videos from <FromPrice item="video" templateIds={templates.map((t) => t.id)} />, PDFs from <FromPrice item="pdf" templateIds={templates.map((t) => t.id)} />, website invites from <FromPrice item="website" templateIds={templates.map((t) => t.id)} />, GST included.
+                Free to try. Pay only to download: videos from <FromPrice item="video" templateIds={templates.filter((t) => (t.formats as string[]).includes("video")).map((t) => t.id)} />, PDFs from <FromPrice item="pdf" templateIds={templates.filter((t) => (t.formats as string[]).includes("pdf")).map((t) => t.id)} />, website invites from <FromPrice item="website" templateIds={templates.filter((t) => (t.formats as string[]).includes("website")).map((t) => t.id)} />, GST included.
               </p>
             </div>
-            <HeroShowcase templates={templates} />
+            <HeroShowcase templates={hero} />
           </div>
         </section>
 
@@ -103,7 +108,9 @@ export default function Home() {
         </section>
 
         <div className="mx-auto max-w-7xl px-5 py-20">
-          <TemplateGallery templates={templates} />
+          <Suspense fallback={<div className="h-96 animate-pulse rounded-3xl bg-white/60" />}>
+            <FeaturedTemplates />
+          </Suspense>
         </div>
 
         <HowItWorks />

@@ -74,7 +74,43 @@ try {
     await page.locator("#faq").waitFor();
   }, page);
 
+  await check("Templates page: format tabs, filters, preview with like and share", async () => {
+    await page.goto(`${BASE}/templates`);
+    await page.getByRole("link", { name: /PDF cards/ }).click();
+    await page.waitForURL("**/templates?format=pdf");
+    const pdfCards = await page.locator("article").count();
+    if (pdfCards < 6) throw new Error(`only ${pdfCards} PDF cards`);
+    await page.getByRole("link", { name: /^Website/ }).click();
+    await page.waitForURL("**/templates?format=website");
+    await page.getByRole("link", { name: /^All/ }).click();
+    await page.waitForURL((u) => !u.search.includes("format="));
+    await page.getByLabel("Muslim").click();
+    await page.waitForURL("**tradition=muslim**");
+    await page.getByRole("heading", { name: "Noor Mahal" }).waitFor();
+    if ((await page.locator("article").count()) !== 1) throw new Error("tradition filter didn't narrow the list");
+    // Buttons sit below the picture, and preview opens in a window.
+    await page.getByRole("button", { name: "Preview", exact: true }).first().click();
+    await page.getByRole("heading", { name: "Preview of Noor Mahal" }).waitFor();
+    const likeBtn = page.getByRole("button", { name: "Like" });
+    const before = Number(await likeBtn.innerText());
+    await likeBtn.click();
+    await page.getByRole("button", { name: "Unlike" }).waitFor();
+    if (Number(await page.getByRole("button", { name: "Unlike" }).innerText()) !== before + 1) throw new Error("like not counted");
+    await page.getByRole("button", { name: "Unlike" }).click(); // take it back
+    await page.getByRole("button", { name: "Like" }).waitFor();
+    await page.keyboard.press("Escape");
+  }, page);
+
+  await check("PDF cards are their own designs: PDF plan only at checkout", async () => {
+    await page.goto(`${BASE}/editor/gulabi-bagh?format=pdf`);
+    await page.getByRole("button", { name: /Get it without watermark/ }).click();
+    await page.getByRole("radio", { name: /PDF card/ }).waitFor();
+    if (await page.getByRole("radio", { name: /Event pack/ }).count()) throw new Error("Event pack offered for a PDF card");
+    await page.keyboard.press("Escape");
+  }, page);
+
   await check("Start window: video, occasion, names, pick a design", async () => {
+    await page.goto(`${BASE}/`);
     await page.getByRole("link", { name: /Start free/ }).first().click();
     await page.getByRole("heading", { name: "What would you like to make?" }).waitFor();
     await page.getByRole("listitem").filter({ hasText: "Video invite" }).click();

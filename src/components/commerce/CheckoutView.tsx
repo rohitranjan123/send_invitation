@@ -43,7 +43,10 @@ export function CheckoutView({
   onPaid,
   onFreePreview,
   draftId,
+  formats = ["video", "pdf", "website"],
 }: {
+  /** What this design comes as (the Event pack is for video designs; PDF cards are separate designs). */
+  formats?: ("video" | "pdf" | "website")[];
   templateId: string;
   format: "video" | "pdf" | "website";
   eventCount: number;
@@ -51,8 +54,8 @@ export function CheckoutView({
   onFreePreview: () => void;
   draftId?: string;
 }) {
-  const options: PlanId[] = [format, "eventPack"];
-  const [plan, setPlan] = useState<PlanId>(eventCount > 1 ? "eventPack" : options[0]);
+  const options: PlanId[] = [format, ...(formats.includes("video") ? (["eventPack"] as const) : [])];
+  const [plan, setPlan] = useState<PlanId>(eventCount > 1 && options.includes("eventPack") ? "eventPack" : options[0]);
   const [pdfBump, setPdfBump] = useState(false);
   const [mapBump, setMapBump] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -69,7 +72,7 @@ export function CheckoutView({
     };
   }, [signedIn]);
 
-  const addons: AddonId[] = [...(pdfBump && plan === "video" ? (["matchingPdf"] as const) : []), ...(mapBump && plan !== "eventPack" ? (["mapQr"] as const) : [])];
+  const addons: AddonId[] = [...(pdfBump && plan === "video" && formats.includes("pdf") ? (["matchingPdf"] as const) : []), ...(mapBump && plan !== "eventPack" ? (["mapQr"] as const) : [])];
   const [codes, setCodes] = useState<{ ref: string | null; credit: string | null; anon: string | null }>({ ref: null, credit: null, anon: null });
   const [codeInput, setCodeInput] = useState("");
   const [code, setCode] = useState<string | null>(null);
@@ -195,7 +198,7 @@ export function CheckoutView({
       </div>
 
       <div className="flex flex-col gap-2">
-        {plan === "video" && (
+        {plan === "video" && formats.includes("pdf") && (
           <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-amber-50 p-3 ring-1 ring-amber-200">
             <input type="checkbox" checked={pdfBump} onChange={(e) => setPdfBump(e.target.checked)} className="mt-1 size-4 accent-[#7a1230]" />
             <span className="text-sm">

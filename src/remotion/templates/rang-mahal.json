@@ -1,1476 +1,1484 @@
 {
- "id": "rang-mahal",
- "name": "Rang Mahal",
- "description": "Hand-painted Rajasthani wedding: the couple under a lit mandap, a palace courtyard at dusk, Ganesha, kalash, diyas and marigold torans that recolour with your palette.",
- "category": "wedding",
- "width": 1080,
- "height": 1920,
- "fps": 30,
- "transitionFrames": 18,
- "formats": [
-  "video",
-  "pdf"
- ],
- "occasions": [
-  "wedding"
- ],
- "defaultMusic": {
-  "trackId": "import-maksymmalko-sentimental-marriage-bride-music-294410",
-  "start": 0
- },
- "fields": [
-  {
-   "key": "goldColor",
-   "label": "Gold text",
-   "type": "color",
-   "default": "#F2C76B",
-   "group": "Colours"
+  "id": "rang-mahal",
+  "name": "Rang Mahal",
+  "description": "Hand-painted Rajasthani wedding: the couple under a lit mandap, a palace courtyard at dusk, Ganesha, kalash, diyas and marigold torans that recolour with your palette.",
+  "category": "wedding",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "transitionFrames": 18,
+  "formats": [
+    "video",
+    "website"
+  ],
+  "occasions": [
+    "wedding"
+  ],
+  "defaultMusic": {
+    "trackId": "import-maksymmalko-sentimental-marriage-bride-music-294410",
+    "start": 0
   },
-  {
-   "key": "textColor",
-   "label": "Light text",
-   "type": "color",
-   "default": "#FBEFD5",
-   "group": "Colours"
-  },
-  {
-   "key": "primaryColor",
-   "label": "Decor main",
-   "type": "color",
-   "default": "#7A1230",
-   "group": "Colours"
-  },
-  {
-   "key": "accentColor",
-   "label": "Decor marigold",
-   "type": "color",
-   "default": "#F2A900",
-   "group": "Colours"
-  },
-  {
-   "key": "metalColor",
-   "label": "Decor gold",
-   "type": "color",
-   "default": "#C9A227",
-   "group": "Colours"
-  },
-  {
-   "key": "softColor",
-   "label": "Decor cream",
-   "type": "color",
-   "default": "#FBEFD5",
-   "group": "Colours"
-  },
-  {
-   "key": "petalColor",
-   "label": "Petals",
-   "type": "color",
-   "default": "#C2304F",
-   "group": "Colours"
-  }
- ],
- "layouts": {
-  "invocation": {
-   "durationInFrames": 150,
-   "camera": {
-    "driftX": 0,
-    "driftY": -18,
-    "zoomFrom": 1,
-    "zoomTo": 1.08
-   },
-   "layers": [
+  "fields": [
     {
-     "kind": "image",
-     "id": "bg",
-     "src": "art/rang-mahal/courtyard.webp",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 1,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
+      "key": "goldColor",
+      "label": "Gold text",
+      "type": "color",
+      "default": "#F2C76B",
+      "group": "Colours"
     },
     {
-     "kind": "image",
-     "id": "shade",
-     "src": "art/rang-mahal/shade-top.png",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 0.95,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
+      "key": "textColor",
+      "label": "Light text",
+      "type": "color",
+      "default": "#FBEFD5",
+      "group": "Colours"
     },
     {
-     "kind": "image",
-     "id": "shade2",
-     "src": "art/rang-mahal/shade-even.png",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 0.55,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
+      "key": "primaryColor",
+      "label": "Decor main",
+      "type": "color",
+      "default": "#7A1230",
+      "group": "Colours"
     },
     {
-     "kind": "prop",
-     "id": "toran",
-     "prop": "traced-rang-mahal-toran",
-     "x": 50,
-     "y": 5.6,
-     "width": 72,
-     "depth": 0.3,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": false,
-     "flipY": false,
-     "rotation": 0,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 4,
-      "duration": 26,
-      "loop": "sway"
-     }
+      "key": "accentColor",
+      "label": "Decor marigold",
+      "type": "color",
+      "default": "#F2A900",
+      "group": "Colours"
     },
     {
-     "kind": "prop",
-     "id": "ganesha",
-     "prop": "traced-rang-mahal-ganesha",
-     "x": 50,
-     "y": 28,
-     "width": 40,
-     "depth": 0.45,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": false,
-     "flipY": false,
-     "rotation": 0,
-     "animation": {
-      "type": "scaleIn",
-      "delay": 14,
-      "duration": 40,
-      "loop": "float"
-     }
+      "key": "metalColor",
+      "label": "Decor gold",
+      "type": "color",
+      "default": "#C9A227",
+      "group": "Colours"
     },
     {
-     "kind": "text",
-     "id": "header",
-     "text": "{{blessing}}",
-     "x": 50,
-     "y": 47.5,
-     "font": "accent",
-     "size": 80,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 48,
-      "duration": 28
-     },
-     "maxLines": 2,
-     "glow": "rgba(242,199,107,0.45)",
-     "width": 84
+      "key": "softColor",
+      "label": "Decor cream",
+      "type": "color",
+      "default": "#FBEFD5",
+      "group": "Colours"
     },
     {
-     "kind": "text",
-     "id": "invite",
-     "text": "{{message}}",
-     "x": 50,
-     "y": 54.5,
-     "font": "body",
-     "size": 50,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 64,
-      "duration": 28
-     },
-     "italic": true,
-     "maxLines": 2,
-     "width": 74
-    },
-    {
-     "kind": "particles",
-     "id": "sparkles",
-     "particle": "sparkle",
-     "count": 22,
-     "colors": [
-      "{{goldColor}}",
-      "#FFF4D6"
-     ],
-     "minSize": 8,
-     "maxSize": 18,
-     "speed": 0.03,
-     "seed": "inv",
-     "depth": 1.2,
-     "delay": 10,
-     "opacity": 0.8
+      "key": "petalColor",
+      "label": "Petals",
+      "type": "color",
+      "default": "#C2304F",
+      "group": "Colours"
     }
-   ]
-  },
-  "couple": {
-   "durationInFrames": 190,
-   "camera": {
-    "driftX": 0,
-    "driftY": -28,
-    "zoomFrom": 1,
-    "zoomTo": 1.06
-   },
-   "layers": [
-    {
-     "kind": "image",
-     "id": "bg",
-     "src": "art/rang-mahal/mandap.webp",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 1,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
+  ],
+  "layouts": {
+    "invocation": {
+      "durationInFrames": 150,
+      "camera": {
+        "driftX": 0,
+        "driftY": -18,
+        "zoomFrom": 1,
+        "zoomTo": 1.08
+      },
+      "layers": [
+        {
+          "kind": "image",
+          "id": "bg",
+          "src": "art/rang-mahal/courtyard.webp",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 1,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "image",
+          "id": "shade",
+          "src": "art/rang-mahal/shade-top.png",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 0.95,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "image",
+          "id": "shade2",
+          "src": "art/rang-mahal/shade-even.png",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 0.55,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "toran",
+          "prop": "traced-rang-mahal-toran",
+          "x": 50,
+          "y": 5.6,
+          "width": 72,
+          "depth": 0.3,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": false,
+          "flipY": false,
+          "rotation": 0,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 4,
+            "duration": 26,
+            "loop": "sway"
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "ganesha",
+          "prop": "traced-rang-mahal-ganesha",
+          "x": 50,
+          "y": 28,
+          "width": 40,
+          "depth": 0.45,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": false,
+          "flipY": false,
+          "rotation": 0,
+          "animation": {
+            "type": "scaleIn",
+            "delay": 14,
+            "duration": 40,
+            "loop": "float"
+          }
+        },
+        {
+          "kind": "text",
+          "id": "header",
+          "text": "{{blessing}}",
+          "x": 50,
+          "y": 47.5,
+          "font": "accent",
+          "size": 80,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 48,
+            "duration": 28
+          },
+          "maxLines": 2,
+          "glow": "rgba(242,199,107,0.45)",
+          "width": 84
+        },
+        {
+          "kind": "text",
+          "id": "invite",
+          "text": "{{message}}",
+          "x": 50,
+          "y": 54.5,
+          "font": "body",
+          "size": 50,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 64,
+            "duration": 28
+          },
+          "italic": true,
+          "maxLines": 2,
+          "width": 74
+        },
+        {
+          "kind": "particles",
+          "id": "sparkles",
+          "particle": "sparkle",
+          "count": 22,
+          "colors": [
+            "{{goldColor}}",
+            "#FFF4D6"
+          ],
+          "minSize": 8,
+          "maxSize": 18,
+          "speed": 0.03,
+          "seed": "inv",
+          "depth": 1.2,
+          "delay": 10,
+          "opacity": 0.8
+        }
+      ]
     },
-    {
-     "kind": "image",
-     "id": "shade",
-     "src": "art/rang-mahal/shade-top.png",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 0.92,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
+    "couple": {
+      "durationInFrames": 190,
+      "camera": {
+        "driftX": 0,
+        "driftY": -28,
+        "zoomFrom": 1,
+        "zoomTo": 1.06
+      },
+      "layers": [
+        {
+          "kind": "image",
+          "id": "bg",
+          "src": "art/rang-mahal/mandap.webp",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 1,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "image",
+          "id": "shade",
+          "src": "art/rang-mahal/shade-top.png",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 0.92,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "image",
+          "id": "couple",
+          "src": "art/rang-mahal/couple-wedding.webp",
+          "x": 50,
+          "y": 73,
+          "width": 62,
+          "depth": 0.32,
+          "opacity": 1,
+          "animation": {
+            "type": "scaleIn",
+            "delay": 44,
+            "duration": 46,
+            "loop": "float"
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "toran",
+          "prop": "traced-rang-mahal-toran",
+          "x": 50,
+          "y": 5.6,
+          "width": 72,
+          "depth": 0.3,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": false,
+          "flipY": false,
+          "rotation": 0,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 4,
+            "duration": 26,
+            "loop": "sway"
+          }
+        },
+        {
+          "kind": "text",
+          "id": "pre",
+          "text": "{{heading}}",
+          "x": 50,
+          "y": 15.5,
+          "font": "accent",
+          "size": 30,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 12,
+            "duration": 28
+          },
+          "uppercase": true,
+          "letterSpacing": 8,
+          "maxLines": 1
+        },
+        {
+          "kind": "text",
+          "id": "bride",
+          "text": "{{name1}}",
+          "x": 50,
+          "y": 20.5,
+          "font": "script",
+          "size": 118,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "letterStagger",
+            "delay": 20,
+            "duration": 38
+          },
+          "glow": "rgba(242,199,107,0.45)",
+          "lineHeight": 1,
+          "maxLines": 1
+        },
+        {
+          "kind": "text",
+          "id": "amp",
+          "text": "{{amp}}",
+          "x": 50,
+          "y": 26,
+          "font": "script",
+          "size": 74,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "scaleIn",
+            "delay": 44,
+            "duration": 28
+          },
+          "maxLines": 1
+        },
+        {
+          "kind": "text",
+          "id": "groom",
+          "text": "{{name2}}",
+          "x": 50,
+          "y": 31.5,
+          "font": "script",
+          "size": 118,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "letterStagger",
+            "delay": 52,
+            "duration": 38
+          },
+          "glow": "rgba(242,199,107,0.45)",
+          "lineHeight": 1,
+          "maxLines": 1
+        },
+        {
+          "kind": "text",
+          "id": "tagline",
+          "text": "{{message}}",
+          "x": 50,
+          "y": 37.5,
+          "font": "body",
+          "size": 34,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 86,
+            "duration": 28
+          },
+          "italic": true,
+          "maxLines": 1,
+          "width": 80
+        },
+        {
+          "kind": "particles",
+          "id": "petals",
+          "particle": "petal",
+          "count": 26,
+          "colors": [
+            "{{accentColor}}",
+            "{{petalColor}}",
+            "#F6A6B8"
+          ],
+          "minSize": 18,
+          "maxSize": 36,
+          "speed": 0.09,
+          "seed": "couple",
+          "depth": 1.5,
+          "delay": 40,
+          "opacity": 0.9
+        }
+      ]
     },
-    {
-     "kind": "image",
-     "id": "couple",
-     "src": "art/rang-mahal/couple-wedding.webp",
-     "x": 50,
-     "y": 73,
-     "width": 62,
-     "depth": 0.32,
-     "opacity": 1,
-     "animation": {
-      "type": "scaleIn",
-      "delay": 44,
-      "duration": 46,
-      "loop": "float"
-     }
+    "photo": {
+      "durationInFrames": 160,
+      "camera": {
+        "driftX": 0,
+        "driftY": -20,
+        "zoomFrom": 1,
+        "zoomTo": 1.06
+      },
+      "layers": [
+        {
+          "kind": "image",
+          "id": "bg",
+          "src": "art/rang-mahal/courtyard.webp",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 1,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "image",
+          "id": "shade",
+          "src": "art/rang-mahal/shade-even.png",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 0.9,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "photo",
+          "id": "photo",
+          "src": "{{photo}}",
+          "x": 50,
+          "y": 49,
+          "width": 40,
+          "aspect": 1.45,
+          "shape": "arch",
+          "ringColor": "{{goldColor}}",
+          "depth": 0.35,
+          "animation": {
+            "type": "scaleIn",
+            "delay": 26,
+            "duration": 40,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "frame",
+          "prop": "traced-rang-mahal-mandap-arch",
+          "x": 50,
+          "y": 43,
+          "width": 76,
+          "depth": 0.4,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": false,
+          "flipY": false,
+          "rotation": 0,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 6,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "text",
+          "id": "names",
+          "text": "{{names}}",
+          "x": 50,
+          "y": 80.5,
+          "font": "script",
+          "size": 104,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "blurIn",
+            "delay": 60,
+            "duration": 36
+          },
+          "glow": "rgba(242,199,107,0.45)",
+          "maxLines": 1,
+          "width": 88
+        },
+        {
+          "kind": "text",
+          "id": "caption",
+          "text": "{{caption}}",
+          "x": 50,
+          "y": 87,
+          "font": "body",
+          "size": 36,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 80,
+            "duration": 28
+          },
+          "italic": true,
+          "maxLines": 1
+        },
+        {
+          "kind": "particles",
+          "id": "petals",
+          "particle": "petal",
+          "count": 20,
+          "colors": [
+            "{{accentColor}}",
+            "{{petalColor}}",
+            "#F6A6B8"
+          ],
+          "minSize": 18,
+          "maxSize": 36,
+          "speed": 0.09,
+          "seed": "photo",
+          "depth": 1.5,
+          "delay": 30,
+          "opacity": 0.9
+        }
+      ]
     },
-    {
-     "kind": "prop",
-     "id": "toran",
-     "prop": "traced-rang-mahal-toran",
-     "x": 50,
-     "y": 5.6,
-     "width": 72,
-     "depth": 0.3,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": false,
-     "flipY": false,
-     "rotation": 0,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 4,
-      "duration": 26,
-      "loop": "sway"
-     }
+    "event": {
+      "durationInFrames": 190,
+      "camera": {
+        "driftX": 0,
+        "driftY": -22,
+        "zoomFrom": 1,
+        "zoomTo": 1.05
+      },
+      "layers": [
+        {
+          "kind": "image",
+          "id": "bg",
+          "src": "art/rang-mahal/courtyard.webp",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 1,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "image",
+          "id": "shade",
+          "src": "art/rang-mahal/shade-even.png",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 0.94,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "corner-l",
+          "prop": "traced-rang-mahal-floral-corner",
+          "x": 20,
+          "y": 11.5,
+          "width": 42,
+          "depth": 0.3,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": false,
+          "flipY": false,
+          "rotation": 0,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 4,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "corner-r",
+          "prop": "traced-rang-mahal-floral-corner",
+          "x": 80,
+          "y": 11.5,
+          "width": 42,
+          "depth": 0.3,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": true,
+          "flipY": false,
+          "rotation": 0,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 4,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "text",
+          "id": "save",
+          "text": "{{title}}",
+          "x": 50,
+          "y": 22,
+          "font": "script",
+          "size": 128,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "blurIn",
+            "delay": 14,
+            "duration": 36
+          },
+          "glow": "rgba(242,199,107,0.45)",
+          "maxLines": 1
+        },
+        {
+          "kind": "text",
+          "id": "date",
+          "text": "{{date|dotDate}}",
+          "x": 50,
+          "y": 31.5,
+          "font": "heading",
+          "size": 66,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 34,
+            "duration": 28
+          },
+          "maxLines": 1,
+          "letterSpacing": 4
+        },
+        {
+          "kind": "text",
+          "id": "longdate",
+          "text": "{{date|longDate}}",
+          "x": 50,
+          "y": 36.5,
+          "font": "body",
+          "size": 34,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 44,
+            "duration": 28
+          },
+          "italic": true,
+          "maxLines": 1
+        },
+        {
+          "kind": "text",
+          "id": "ceremony",
+          "text": "{{time|time12}}",
+          "x": 50,
+          "y": 44,
+          "font": "accent",
+          "size": 36,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 62,
+            "duration": 28
+          },
+          "uppercase": true,
+          "letterSpacing": 6,
+          "maxLines": 1
+        },
+        {
+          "kind": "text",
+          "id": "venue",
+          "text": "{{venue}}",
+          "x": 50,
+          "y": 51.5,
+          "font": "heading",
+          "size": 54,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 72,
+            "duration": 28
+          },
+          "maxLines": 1,
+          "width": 86
+        },
+        {
+          "kind": "text",
+          "id": "address",
+          "text": "{{address}}",
+          "x": 50,
+          "y": 57.5,
+          "font": "body",
+          "size": 34,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 80,
+            "duration": 28
+          },
+          "maxLines": 2,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "message",
+          "text": "{{message}}",
+          "x": 50,
+          "y": 65,
+          "font": "body",
+          "size": 40,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 92,
+            "duration": 28
+          },
+          "italic": true,
+          "maxLines": 2,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "note",
+          "text": "{{note}}",
+          "x": 50,
+          "y": 72,
+          "font": "accent",
+          "size": 28,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 102,
+            "duration": 28
+          },
+          "uppercase": true,
+          "letterSpacing": 5,
+          "maxLines": 1
+        },
+        {
+          "kind": "particles",
+          "id": "petals",
+          "particle": "petal",
+          "count": 18,
+          "colors": [
+            "{{accentColor}}",
+            "{{petalColor}}",
+            "#F6A6B8"
+          ],
+          "minSize": 18,
+          "maxSize": 36,
+          "speed": 0.09,
+          "seed": "event",
+          "depth": 1.5,
+          "delay": 40,
+          "opacity": 0.9
+        }
+      ]
     },
-    {
-     "kind": "text",
-     "id": "pre",
-     "text": "{{heading}}",
-     "x": 50,
-     "y": 15.5,
-     "font": "accent",
-     "size": 30,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 12,
-      "duration": 28
-     },
-     "uppercase": true,
-     "letterSpacing": 8,
-     "maxLines": 1
+    "saveTheDate": {
+      "durationInFrames": 160,
+      "camera": {
+        "driftX": 0,
+        "driftY": -20,
+        "zoomFrom": 1,
+        "zoomTo": 1.07
+      },
+      "layers": [
+        {
+          "kind": "image",
+          "id": "bg",
+          "src": "art/rang-mahal/mandap.webp",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 1,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "image",
+          "id": "shade",
+          "src": "art/rang-mahal/shade-even.png",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 0.9,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "toran",
+          "prop": "traced-rang-mahal-toran",
+          "x": 50,
+          "y": 5.6,
+          "width": 72,
+          "depth": 0.3,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": false,
+          "flipY": false,
+          "rotation": 0,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 4,
+            "duration": 26,
+            "loop": "sway"
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "kalash",
+          "prop": "traced-rang-mahal-kalash",
+          "x": 50,
+          "y": 27,
+          "width": 26,
+          "depth": 0.45,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": false,
+          "flipY": false,
+          "rotation": 0,
+          "animation": {
+            "type": "scaleIn",
+            "delay": 12,
+            "duration": 36,
+            "loop": "float"
+          }
+        },
+        {
+          "kind": "text",
+          "id": "save",
+          "text": "{{heading}}",
+          "x": 50,
+          "y": 43,
+          "font": "accent",
+          "size": 42,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 40,
+            "duration": 28
+          },
+          "uppercase": true,
+          "letterSpacing": 10,
+          "maxLines": 1
+        },
+        {
+          "kind": "text",
+          "id": "date",
+          "text": "{{date|dotDate}}",
+          "x": 50,
+          "y": 52,
+          "font": "heading",
+          "size": 118,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "scaleIn",
+            "delay": 54,
+            "duration": 34
+          },
+          "glow": "rgba(242,199,107,0.45)",
+          "maxLines": 1,
+          "letterSpacing": 4
+        },
+        {
+          "kind": "text",
+          "id": "longdate",
+          "text": "{{date|longDate}}",
+          "x": 50,
+          "y": 59.5,
+          "font": "body",
+          "size": 40,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 70,
+            "duration": 28
+          },
+          "italic": true,
+          "maxLines": 1
+        },
+        {
+          "kind": "text",
+          "id": "message",
+          "text": "{{message}}",
+          "x": 50,
+          "y": 67,
+          "font": "body",
+          "size": 40,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 84,
+            "duration": 28
+          },
+          "italic": true,
+          "maxLines": 2,
+          "width": 78
+        },
+        {
+          "kind": "prop",
+          "id": "diyas",
+          "prop": "traced-rang-mahal-diyas",
+          "x": 50,
+          "y": 86,
+          "width": 44,
+          "depth": 0.6,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": false,
+          "flipY": false,
+          "rotation": 0,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 90,
+            "duration": 30,
+            "loop": "pulse"
+          }
+        },
+        {
+          "kind": "particles",
+          "id": "sparkles",
+          "particle": "sparkle",
+          "count": 22,
+          "colors": [
+            "{{goldColor}}",
+            "#FFF4D6"
+          ],
+          "minSize": 8,
+          "maxSize": 18,
+          "speed": 0.03,
+          "seed": "std",
+          "depth": 1.2,
+          "delay": 10,
+          "opacity": 0.8
+        }
+      ]
     },
-    {
-     "kind": "text",
-     "id": "bride",
-     "text": "{{name1}}",
-     "x": 50,
-     "y": 20.5,
-     "font": "script",
-     "size": 118,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "letterStagger",
-      "delay": 20,
-      "duration": 38
-     },
-     "glow": "rgba(242,199,107,0.45)",
-     "lineHeight": 1,
-     "maxLines": 1
+    "blessings": {
+      "durationInFrames": 170,
+      "camera": {
+        "driftX": 0,
+        "driftY": -20,
+        "zoomFrom": 1,
+        "zoomTo": 1.06
+      },
+      "layers": [
+        {
+          "kind": "image",
+          "id": "bg",
+          "src": "art/rang-mahal/courtyard.webp",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 1,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "image",
+          "id": "shade",
+          "src": "art/rang-mahal/shade-even.png",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 0.94,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "toran",
+          "prop": "traced-rang-mahal-toran",
+          "x": 50,
+          "y": 5.6,
+          "width": 72,
+          "depth": 0.3,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": false,
+          "flipY": false,
+          "rotation": 0,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 4,
+            "duration": 26,
+            "loop": "sway"
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "kalash",
+          "prop": "traced-rang-mahal-kalash",
+          "x": 50,
+          "y": 26,
+          "width": 22,
+          "depth": 0.45,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": false,
+          "flipY": false,
+          "rotation": 0,
+          "animation": {
+            "type": "scaleIn",
+            "delay": 10,
+            "duration": 34,
+            "loop": "float"
+          }
+        },
+        {
+          "kind": "text",
+          "id": "with",
+          "text": "{{heading}}",
+          "x": 50,
+          "y": 40,
+          "font": "script",
+          "size": 78,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "blurIn",
+            "delay": 34,
+            "duration": 34
+          },
+          "glow": "rgba(242,199,107,0.45)",
+          "maxLines": 1,
+          "width": 86
+        },
+        {
+          "kind": "text",
+          "id": "families",
+          "text": "{{families}}",
+          "x": 50,
+          "y": 51,
+          "font": "heading",
+          "size": 50,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 54,
+            "duration": 28
+          },
+          "maxLines": 4,
+          "lineHeight": 1.45,
+          "width": 82
+        },
+        {
+          "kind": "text",
+          "id": "closing",
+          "text": "{{message}}",
+          "x": 50,
+          "y": 65,
+          "font": "script",
+          "size": 66,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "blurIn",
+            "delay": 84,
+            "duration": 34
+          },
+          "glow": "rgba(242,199,107,0.45)",
+          "maxLines": 2,
+          "width": 84
+        },
+        {
+          "kind": "prop",
+          "id": "corner-l",
+          "prop": "traced-rang-mahal-floral-corner",
+          "x": 20,
+          "y": 88.5,
+          "width": 42,
+          "depth": 0.3,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": false,
+          "flipY": true,
+          "rotation": 0,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 20,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "corner-r",
+          "prop": "traced-rang-mahal-floral-corner",
+          "x": 80,
+          "y": 88.5,
+          "width": 42,
+          "depth": 0.3,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": true,
+          "flipY": true,
+          "rotation": 0,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 20,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "particles",
+          "id": "petals",
+          "particle": "petal",
+          "count": 18,
+          "colors": [
+            "{{accentColor}}",
+            "{{petalColor}}",
+            "#F6A6B8"
+          ],
+          "minSize": 18,
+          "maxSize": 36,
+          "speed": 0.09,
+          "seed": "bless",
+          "depth": 1.5,
+          "delay": 30,
+          "opacity": 0.9
+        }
+      ]
     },
-    {
-     "kind": "text",
-     "id": "amp",
-     "text": "{{amp}}",
-     "x": 50,
-     "y": 26,
-     "font": "script",
-     "size": 74,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "scaleIn",
-      "delay": 44,
-      "duration": 28
-     },
-     "maxLines": 1
-    },
-    {
-     "kind": "text",
-     "id": "groom",
-     "text": "{{name2}}",
-     "x": 50,
-     "y": 31.5,
-     "font": "script",
-     "size": 118,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "letterStagger",
-      "delay": 52,
-      "duration": 38
-     },
-     "glow": "rgba(242,199,107,0.45)",
-     "lineHeight": 1,
-     "maxLines": 1
-    },
-    {
-     "kind": "text",
-     "id": "tagline",
-     "text": "{{message}}",
-     "x": 50,
-     "y": 37.5,
-     "font": "body",
-     "size": 34,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 86,
-      "duration": 28
-     },
-     "italic": true,
-     "maxLines": 1,
-     "width": 80
-    },
-    {
-     "kind": "particles",
-     "id": "petals",
-     "particle": "petal",
-     "count": 26,
-     "colors": [
-      "{{accentColor}}",
-      "{{petalColor}}",
-      "#F6A6B8"
-     ],
-     "minSize": 18,
-     "maxSize": 36,
-     "speed": 0.09,
-     "seed": "couple",
-     "depth": 1.5,
-     "delay": 40,
-     "opacity": 0.9
+    "closing": {
+      "durationInFrames": 160,
+      "camera": {
+        "driftX": 0,
+        "driftY": -26,
+        "zoomFrom": 1,
+        "zoomTo": 1.06
+      },
+      "layers": [
+        {
+          "kind": "image",
+          "id": "bg",
+          "src": "art/rang-mahal/mandap.webp",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 1,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "image",
+          "id": "shade",
+          "src": "art/rang-mahal/shade-top.png",
+          "x": 50,
+          "y": 50,
+          "width": 104,
+          "depth": 0.0,
+          "opacity": 0.92,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 30,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "image",
+          "id": "couple",
+          "src": "art/rang-mahal/couple-haldi.webp",
+          "x": 50,
+          "y": 75,
+          "width": 58,
+          "depth": 0.32,
+          "opacity": 1,
+          "animation": {
+            "type": "scaleIn",
+            "delay": 30,
+            "duration": 44,
+            "loop": "float"
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "toran",
+          "prop": "traced-rang-mahal-toran",
+          "x": 50,
+          "y": 5.6,
+          "width": 72,
+          "depth": 0.3,
+          "colors": {
+            "metal": "{{metalColor}}",
+            "primary": "{{primaryColor}}",
+            "accent": "{{accentColor}}",
+            "soft": "{{softColor}}"
+          },
+          "flipX": false,
+          "flipY": false,
+          "rotation": 0,
+          "animation": {
+            "type": "fadeIn",
+            "delay": 4,
+            "duration": 26,
+            "loop": "sway"
+          }
+        },
+        {
+          "kind": "text",
+          "id": "closing",
+          "text": "{{message}}",
+          "x": 50,
+          "y": 18,
+          "font": "script",
+          "size": 84,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "blurIn",
+            "delay": 12,
+            "duration": 34
+          },
+          "glow": "rgba(242,199,107,0.45)",
+          "maxLines": 2,
+          "width": 70,
+          "lineHeight": 1.05
+        },
+        {
+          "kind": "text",
+          "id": "rsvp",
+          "text": "{{t.rsvp}}",
+          "x": 50,
+          "y": 26,
+          "font": "accent",
+          "size": 28,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 44,
+            "duration": 28
+          },
+          "uppercase": true,
+          "letterSpacing": 8,
+          "maxLines": 1
+        },
+        {
+          "kind": "text",
+          "id": "contact",
+          "text": "{{contact}}",
+          "x": 50,
+          "y": 30,
+          "font": "heading",
+          "size": 44,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 54,
+            "duration": 28
+          },
+          "maxLines": 1
+        },
+        {
+          "kind": "text",
+          "id": "contact2",
+          "text": "{{contact2}}",
+          "x": 50,
+          "y": 34,
+          "font": "heading",
+          "size": 44,
+          "color": "{{goldColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "fadeUp",
+            "delay": 62,
+            "duration": 28
+          },
+          "maxLines": 1
+        },
+        {
+          "kind": "text",
+          "id": "names",
+          "text": "{{names}}",
+          "x": 50,
+          "y": 40,
+          "font": "script",
+          "size": 64,
+          "color": "{{textColor}}",
+          "depth": 0.5,
+          "animation": {
+            "type": "blurIn",
+            "delay": 76,
+            "duration": 28
+          },
+          "maxLines": 1
+        },
+        {
+          "kind": "particles",
+          "id": "petals",
+          "particle": "petal",
+          "count": 26,
+          "colors": [
+            "{{accentColor}}",
+            "{{petalColor}}",
+            "#F6A6B8"
+          ],
+          "minSize": 18,
+          "maxSize": 36,
+          "speed": 0.09,
+          "seed": "closing",
+          "depth": 1.5,
+          "delay": 30,
+          "opacity": 0.9
+        }
+      ]
     }
-   ]
   },
-  "photo": {
-   "durationInFrames": 160,
-   "camera": {
-    "driftX": 0,
-    "driftY": -20,
-    "zoomFrom": 1,
-    "zoomTo": 1.06
-   },
-   "layers": [
+  "defaultSlides": [
     {
-     "kind": "image",
-     "id": "bg",
-     "src": "art/rang-mahal/courtyard.webp",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 1,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
+      "id": "s1",
+      "type": "invocation",
+      "eventType": "wedding",
+      "values": {}
     },
     {
-     "kind": "image",
-     "id": "shade",
-     "src": "art/rang-mahal/shade-even.png",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 0.9,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
+      "id": "s2",
+      "type": "couple",
+      "eventType": "wedding",
+      "values": {}
     },
     {
-     "kind": "photo",
-     "id": "photo",
-     "src": "{{photo}}",
-     "x": 50,
-     "y": 49,
-     "width": 40,
-     "aspect": 1.45,
-     "shape": "arch",
-     "ringColor": "{{goldColor}}",
-     "depth": 0.35,
-     "animation": {
-      "type": "scaleIn",
-      "delay": 26,
-      "duration": 40,
-      "loop": "none"
-     }
+      "id": "s3",
+      "type": "event",
+      "eventType": "haldi",
+      "values": {}
     },
     {
-     "kind": "prop",
-     "id": "frame",
-     "prop": "traced-rang-mahal-mandap-arch",
-     "x": 50,
-     "y": 43,
-     "width": 76,
-     "depth": 0.4,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": false,
-     "flipY": false,
-     "rotation": 0,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 6,
-      "duration": 30,
-      "loop": "none"
-     }
+      "id": "s4",
+      "type": "event",
+      "eventType": "wedding",
+      "values": {}
     },
     {
-     "kind": "text",
-     "id": "names",
-     "text": "{{names}}",
-     "x": 50,
-     "y": 80.5,
-     "font": "script",
-     "size": 104,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "blurIn",
-      "delay": 60,
-      "duration": 36
-     },
-     "glow": "rgba(242,199,107,0.45)",
-     "maxLines": 1,
-     "width": 88
+      "id": "s5",
+      "type": "blessings",
+      "eventType": "wedding",
+      "values": {}
     },
     {
-     "kind": "text",
-     "id": "caption",
-     "text": "{{caption}}",
-     "x": 50,
-     "y": 87,
-     "font": "body",
-     "size": 36,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 80,
-      "duration": 28
-     },
-     "italic": true,
-     "maxLines": 1
-    },
-    {
-     "kind": "particles",
-     "id": "petals",
-     "particle": "petal",
-     "count": 20,
-     "colors": [
-      "{{accentColor}}",
-      "{{petalColor}}",
-      "#F6A6B8"
-     ],
-     "minSize": 18,
-     "maxSize": 36,
-     "speed": 0.09,
-     "seed": "photo",
-     "depth": 1.5,
-     "delay": 30,
-     "opacity": 0.9
+      "id": "s6",
+      "type": "closing",
+      "eventType": "wedding",
+      "values": {}
     }
-   ]
-  },
-  "event": {
-   "durationInFrames": 190,
-   "camera": {
-    "driftX": 0,
-    "driftY": -22,
-    "zoomFrom": 1,
-    "zoomTo": 1.05
-   },
-   "layers": [
-    {
-     "kind": "image",
-     "id": "bg",
-     "src": "art/rang-mahal/courtyard.webp",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 1,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
-    },
-    {
-     "kind": "image",
-     "id": "shade",
-     "src": "art/rang-mahal/shade-even.png",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 0.94,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
-    },
-    {
-     "kind": "prop",
-     "id": "corner-l",
-     "prop": "traced-rang-mahal-floral-corner",
-     "x": 20,
-     "y": 11.5,
-     "width": 42,
-     "depth": 0.3,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": false,
-     "flipY": false,
-     "rotation": 0,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 4,
-      "duration": 30,
-      "loop": "none"
-     }
-    },
-    {
-     "kind": "prop",
-     "id": "corner-r",
-     "prop": "traced-rang-mahal-floral-corner",
-     "x": 80,
-     "y": 11.5,
-     "width": 42,
-     "depth": 0.3,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": true,
-     "flipY": false,
-     "rotation": 0,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 4,
-      "duration": 30,
-      "loop": "none"
-     }
-    },
-    {
-     "kind": "text",
-     "id": "save",
-     "text": "{{title}}",
-     "x": 50,
-     "y": 22,
-     "font": "script",
-     "size": 128,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "blurIn",
-      "delay": 14,
-      "duration": 36
-     },
-     "glow": "rgba(242,199,107,0.45)",
-     "maxLines": 1
-    },
-    {
-     "kind": "text",
-     "id": "date",
-     "text": "{{date|dotDate}}",
-     "x": 50,
-     "y": 31.5,
-     "font": "heading",
-     "size": 66,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 34,
-      "duration": 28
-     },
-     "maxLines": 1,
-     "letterSpacing": 4
-    },
-    {
-     "kind": "text",
-     "id": "longdate",
-     "text": "{{date|longDate}}",
-     "x": 50,
-     "y": 36.5,
-     "font": "body",
-     "size": 34,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 44,
-      "duration": 28
-     },
-     "italic": true,
-     "maxLines": 1
-    },
-    {
-     "kind": "text",
-     "id": "ceremony",
-     "text": "{{time|time12}}",
-     "x": 50,
-     "y": 44,
-     "font": "accent",
-     "size": 36,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 62,
-      "duration": 28
-     },
-     "uppercase": true,
-     "letterSpacing": 6,
-     "maxLines": 1
-    },
-    {
-     "kind": "text",
-     "id": "venue",
-     "text": "{{venue}}",
-     "x": 50,
-     "y": 51.5,
-     "font": "heading",
-     "size": 54,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 72,
-      "duration": 28
-     },
-     "maxLines": 1,
-     "width": 86
-    },
-    {
-     "kind": "text",
-     "id": "address",
-     "text": "{{address}}",
-     "x": 50,
-     "y": 57.5,
-     "font": "body",
-     "size": 34,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 80,
-      "duration": 28
-     },
-     "maxLines": 2,
-     "width": 78
-    },
-    {
-     "kind": "text",
-     "id": "message",
-     "text": "{{message}}",
-     "x": 50,
-     "y": 65,
-     "font": "body",
-     "size": 40,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 92,
-      "duration": 28
-     },
-     "italic": true,
-     "maxLines": 2,
-     "width": 78
-    },
-    {
-     "kind": "text",
-     "id": "note",
-     "text": "{{note}}",
-     "x": 50,
-     "y": 72,
-     "font": "accent",
-     "size": 28,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 102,
-      "duration": 28
-     },
-     "uppercase": true,
-     "letterSpacing": 5,
-     "maxLines": 1
-    },
-    {
-     "kind": "particles",
-     "id": "petals",
-     "particle": "petal",
-     "count": 18,
-     "colors": [
-      "{{accentColor}}",
-      "{{petalColor}}",
-      "#F6A6B8"
-     ],
-     "minSize": 18,
-     "maxSize": 36,
-     "speed": 0.09,
-     "seed": "event",
-     "depth": 1.5,
-     "delay": 40,
-     "opacity": 0.9
-    }
-   ]
-  },
-  "saveTheDate": {
-   "durationInFrames": 160,
-   "camera": {
-    "driftX": 0,
-    "driftY": -20,
-    "zoomFrom": 1,
-    "zoomTo": 1.07
-   },
-   "layers": [
-    {
-     "kind": "image",
-     "id": "bg",
-     "src": "art/rang-mahal/mandap.webp",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 1,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
-    },
-    {
-     "kind": "image",
-     "id": "shade",
-     "src": "art/rang-mahal/shade-even.png",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 0.9,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
-    },
-    {
-     "kind": "prop",
-     "id": "toran",
-     "prop": "traced-rang-mahal-toran",
-     "x": 50,
-     "y": 5.6,
-     "width": 72,
-     "depth": 0.3,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": false,
-     "flipY": false,
-     "rotation": 0,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 4,
-      "duration": 26,
-      "loop": "sway"
-     }
-    },
-    {
-     "kind": "prop",
-     "id": "kalash",
-     "prop": "traced-rang-mahal-kalash",
-     "x": 50,
-     "y": 27,
-     "width": 26,
-     "depth": 0.45,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": false,
-     "flipY": false,
-     "rotation": 0,
-     "animation": {
-      "type": "scaleIn",
-      "delay": 12,
-      "duration": 36,
-      "loop": "float"
-     }
-    },
-    {
-     "kind": "text",
-     "id": "save",
-     "text": "{{heading}}",
-     "x": 50,
-     "y": 43,
-     "font": "accent",
-     "size": 42,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 40,
-      "duration": 28
-     },
-     "uppercase": true,
-     "letterSpacing": 10,
-     "maxLines": 1
-    },
-    {
-     "kind": "text",
-     "id": "date",
-     "text": "{{date|dotDate}}",
-     "x": 50,
-     "y": 52,
-     "font": "heading",
-     "size": 118,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "scaleIn",
-      "delay": 54,
-      "duration": 34
-     },
-     "glow": "rgba(242,199,107,0.45)",
-     "maxLines": 1,
-     "letterSpacing": 4
-    },
-    {
-     "kind": "text",
-     "id": "longdate",
-     "text": "{{date|longDate}}",
-     "x": 50,
-     "y": 59.5,
-     "font": "body",
-     "size": 40,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 70,
-      "duration": 28
-     },
-     "italic": true,
-     "maxLines": 1
-    },
-    {
-     "kind": "text",
-     "id": "message",
-     "text": "{{message}}",
-     "x": 50,
-     "y": 67,
-     "font": "body",
-     "size": 40,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 84,
-      "duration": 28
-     },
-     "italic": true,
-     "maxLines": 2,
-     "width": 78
-    },
-    {
-     "kind": "prop",
-     "id": "diyas",
-     "prop": "traced-rang-mahal-diyas",
-     "x": 50,
-     "y": 86,
-     "width": 44,
-     "depth": 0.6,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": false,
-     "flipY": false,
-     "rotation": 0,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 90,
-      "duration": 30,
-      "loop": "pulse"
-     }
-    },
-    {
-     "kind": "particles",
-     "id": "sparkles",
-     "particle": "sparkle",
-     "count": 22,
-     "colors": [
-      "{{goldColor}}",
-      "#FFF4D6"
-     ],
-     "minSize": 8,
-     "maxSize": 18,
-     "speed": 0.03,
-     "seed": "std",
-     "depth": 1.2,
-     "delay": 10,
-     "opacity": 0.8
-    }
-   ]
-  },
-  "blessings": {
-   "durationInFrames": 170,
-   "camera": {
-    "driftX": 0,
-    "driftY": -20,
-    "zoomFrom": 1,
-    "zoomTo": 1.06
-   },
-   "layers": [
-    {
-     "kind": "image",
-     "id": "bg",
-     "src": "art/rang-mahal/courtyard.webp",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 1,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
-    },
-    {
-     "kind": "image",
-     "id": "shade",
-     "src": "art/rang-mahal/shade-even.png",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 0.94,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
-    },
-    {
-     "kind": "prop",
-     "id": "toran",
-     "prop": "traced-rang-mahal-toran",
-     "x": 50,
-     "y": 5.6,
-     "width": 72,
-     "depth": 0.3,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": false,
-     "flipY": false,
-     "rotation": 0,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 4,
-      "duration": 26,
-      "loop": "sway"
-     }
-    },
-    {
-     "kind": "prop",
-     "id": "kalash",
-     "prop": "traced-rang-mahal-kalash",
-     "x": 50,
-     "y": 26,
-     "width": 22,
-     "depth": 0.45,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": false,
-     "flipY": false,
-     "rotation": 0,
-     "animation": {
-      "type": "scaleIn",
-      "delay": 10,
-      "duration": 34,
-      "loop": "float"
-     }
-    },
-    {
-     "kind": "text",
-     "id": "with",
-     "text": "{{heading}}",
-     "x": 50,
-     "y": 40,
-     "font": "script",
-     "size": 78,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "blurIn",
-      "delay": 34,
-      "duration": 34
-     },
-     "glow": "rgba(242,199,107,0.45)",
-     "maxLines": 1,
-     "width": 86
-    },
-    {
-     "kind": "text",
-     "id": "families",
-     "text": "{{families}}",
-     "x": 50,
-     "y": 51,
-     "font": "heading",
-     "size": 50,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 54,
-      "duration": 28
-     },
-     "maxLines": 4,
-     "lineHeight": 1.45,
-     "width": 82
-    },
-    {
-     "kind": "text",
-     "id": "closing",
-     "text": "{{message}}",
-     "x": 50,
-     "y": 65,
-     "font": "script",
-     "size": 66,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "blurIn",
-      "delay": 84,
-      "duration": 34
-     },
-     "glow": "rgba(242,199,107,0.45)",
-     "maxLines": 2,
-     "width": 84
-    },
-    {
-     "kind": "prop",
-     "id": "corner-l",
-     "prop": "traced-rang-mahal-floral-corner",
-     "x": 20,
-     "y": 88.5,
-     "width": 42,
-     "depth": 0.3,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": false,
-     "flipY": true,
-     "rotation": 0,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 20,
-      "duration": 30,
-      "loop": "none"
-     }
-    },
-    {
-     "kind": "prop",
-     "id": "corner-r",
-     "prop": "traced-rang-mahal-floral-corner",
-     "x": 80,
-     "y": 88.5,
-     "width": 42,
-     "depth": 0.3,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": true,
-     "flipY": true,
-     "rotation": 0,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 20,
-      "duration": 30,
-      "loop": "none"
-     }
-    },
-    {
-     "kind": "particles",
-     "id": "petals",
-     "particle": "petal",
-     "count": 18,
-     "colors": [
-      "{{accentColor}}",
-      "{{petalColor}}",
-      "#F6A6B8"
-     ],
-     "minSize": 18,
-     "maxSize": 36,
-     "speed": 0.09,
-     "seed": "bless",
-     "depth": 1.5,
-     "delay": 30,
-     "opacity": 0.9
-    }
-   ]
-  },
-  "closing": {
-   "durationInFrames": 160,
-   "camera": {
-    "driftX": 0,
-    "driftY": -26,
-    "zoomFrom": 1,
-    "zoomTo": 1.06
-   },
-   "layers": [
-    {
-     "kind": "image",
-     "id": "bg",
-     "src": "art/rang-mahal/mandap.webp",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 1,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
-    },
-    {
-     "kind": "image",
-     "id": "shade",
-     "src": "art/rang-mahal/shade-top.png",
-     "x": 50,
-     "y": 50,
-     "width": 104,
-     "depth": 0.0,
-     "opacity": 0.92,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 0,
-      "duration": 30,
-      "loop": "none"
-     }
-    },
-    {
-     "kind": "image",
-     "id": "couple",
-     "src": "art/rang-mahal/couple-haldi.webp",
-     "x": 50,
-     "y": 75,
-     "width": 58,
-     "depth": 0.32,
-     "opacity": 1,
-     "animation": {
-      "type": "scaleIn",
-      "delay": 30,
-      "duration": 44,
-      "loop": "float"
-     }
-    },
-    {
-     "kind": "prop",
-     "id": "toran",
-     "prop": "traced-rang-mahal-toran",
-     "x": 50,
-     "y": 5.6,
-     "width": 72,
-     "depth": 0.3,
-     "colors": {
-      "metal": "{{metalColor}}",
-      "primary": "{{primaryColor}}",
-      "accent": "{{accentColor}}",
-      "soft": "{{softColor}}"
-     },
-     "flipX": false,
-     "flipY": false,
-     "rotation": 0,
-     "animation": {
-      "type": "fadeIn",
-      "delay": 4,
-      "duration": 26,
-      "loop": "sway"
-     }
-    },
-    {
-     "kind": "text",
-     "id": "closing",
-     "text": "{{message}}",
-     "x": 50,
-     "y": 18,
-     "font": "script",
-     "size": 84,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "blurIn",
-      "delay": 12,
-      "duration": 34
-     },
-     "glow": "rgba(242,199,107,0.45)",
-     "maxLines": 2,
-     "width": 70,
-     "lineHeight": 1.05
-    },
-    {
-     "kind": "text",
-     "id": "rsvp",
-     "text": "{{t.rsvp}}",
-     "x": 50,
-     "y": 26,
-     "font": "accent",
-     "size": 28,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 44,
-      "duration": 28
-     },
-     "uppercase": true,
-     "letterSpacing": 8,
-     "maxLines": 1
-    },
-    {
-     "kind": "text",
-     "id": "contact",
-     "text": "{{contact}}",
-     "x": 50,
-     "y": 30,
-     "font": "heading",
-     "size": 44,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 54,
-      "duration": 28
-     },
-     "maxLines": 1
-    },
-    {
-     "kind": "text",
-     "id": "contact2",
-     "text": "{{contact2}}",
-     "x": 50,
-     "y": 34,
-     "font": "heading",
-     "size": 44,
-     "color": "{{goldColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "fadeUp",
-      "delay": 62,
-      "duration": 28
-     },
-     "maxLines": 1
-    },
-    {
-     "kind": "text",
-     "id": "names",
-     "text": "{{names}}",
-     "x": 50,
-     "y": 40,
-     "font": "script",
-     "size": 64,
-     "color": "{{textColor}}",
-     "depth": 0.5,
-     "animation": {
-      "type": "blurIn",
-      "delay": 76,
-      "duration": 28
-     },
-     "maxLines": 1
-    },
-    {
-     "kind": "particles",
-     "id": "petals",
-     "particle": "petal",
-     "count": 26,
-     "colors": [
-      "{{accentColor}}",
-      "{{petalColor}}",
-      "#F6A6B8"
-     ],
-     "minSize": 18,
-     "maxSize": 36,
-     "speed": 0.09,
-     "seed": "closing",
-     "depth": 1.5,
-     "delay": 30,
-     "opacity": 0.9
-    }
-   ]
-  }
- },
- "defaultSlides": [
-  {
-   "id": "s1",
-   "type": "invocation",
-   "eventType": "wedding",
-   "values": {}
-  },
-  {
-   "id": "s2",
-   "type": "couple",
-   "eventType": "wedding",
-   "values": {}
-  },
-  {
-   "id": "s3",
-   "type": "event",
-   "eventType": "haldi",
-   "values": {}
-  },
-  {
-   "id": "s4",
-   "type": "event",
-   "eventType": "wedding",
-   "values": {}
-  },
-  {
-   "id": "s5",
-   "type": "blessings",
-   "eventType": "wedding",
-   "values": {}
-  },
-  {
-   "id": "s6",
-   "type": "closing",
-   "eventType": "wedding",
-   "values": {}
-  }
- ]
+  ],
+  "tradition": "hindu",
+  "style": [
+    "royal",
+    "illustrated",
+    "traditional"
+  ],
+  "featured": true,
+  "addedAt": "2026-12-01"
 }

@@ -19,6 +19,13 @@ export const TEMPLATE_PRICES: Record<string, Partial<PriceList>> = {
   "ivory-elegance": { video: 449, pdf: 229, website: 399, eventPack: 899, matchingPdf: 149 },
   // Simple, playful design for smaller functions
   "haldi-hues": { video: 349, pdf: 179, website: 299, eventPack: 699, matchingPdf: 99 },
+  // PDF cards (PDF only)
+  "gulabi-bagh": { pdf: 199 },
+  panna: { pdf: 249 },
+  "noor-mahal": { pdf: 249 },
+  "ivory-minimal": { pdf: 149 },
+  "genda-phool": { pdf: 179 },
+  "lavender-haze": { pdf: 179 },
 };
 
 /** Every regular price for one design. */

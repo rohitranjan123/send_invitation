@@ -61,6 +61,10 @@ function makeFilters(locale: string): Record<string, (v: string) => string> {
       const t = parseTime(v);
       return t ? fmt(locale, { hour: "numeric", minute: "2-digit", hour12: true }).format(t) : v;
     },
+    year: (v) => {
+      const d = parseDate(v);
+      return d ? String(d.getUTCFullYear()) : v;
+    },
     initial: (v) => Array.from(v.trim())[0] ?? "",
   };
 }

@@ -26,7 +26,7 @@ function sourceHash(dir) {
 }
 
 /** Webpack bundle of src/remotion, rebuilt only when the sources change. */
-async function ensureBundle(onProgress) {
+export async function ensureBundle(onProgress = () => {}) {
   const dir = path.join(ROOT, ".remotion-cache", `bundle-${sourceHash(path.join(ROOT, "src/remotion"))}`);
   if (existsSync(path.join(dir, "index.html"))) return dir;
   onProgress({ stage: "bundling", progress: 0 });
@@ -118,9 +118,9 @@ export async function renderPdf(inputProps, outPath, onProgress) {
       logLevel,
     });
     const img = await pdf.embedJpg(readFileSync(still));
-    // Page in points: the 9:16 canvas at 72 dpi of the base 1080 px width / 2
-    const w = composition.width / 2;
-    const h = composition.height / 2;
+        // Same page size as the print-ready PDF: 192 canvas px per inch (960 x 1344 -> 5 x 7 in).
+    const w = (composition.width / 192) * 72;
+    const h = (composition.height / 192) * 72;
     const page = pdf.addPage([w, h]);
     page.drawImage(img, { x: 0, y: 0, width: w, height: h });
     unlinkSync(still);

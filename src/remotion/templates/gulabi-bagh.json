@@ -1,0 +1,2736 @@
+{
+  "id": "gulabi-bagh",
+  "name": "Gulabi Bagh",
+  "description": "Blush roses and soft leaves on a cream card, with a rose-gold monogram.",
+  "category": "wedding",
+  "formats": [
+    "pdf"
+  ],
+  "occasions": [
+    "wedding",
+    "engagement",
+    "anniversary"
+  ],
+  "tradition": "hindu",
+  "style": [
+    "floral",
+    "elegant"
+  ],
+  "featured": true,
+  "addedAt": "2026-12-02",
+  "width": 960,
+  "height": 1344,
+  "fps": 30,
+  "transitionFrames": 0,
+  "fields": [
+    {
+      "key": "bgLight",
+      "label": "Background",
+      "type": "color",
+      "default": "#FFFDFB",
+      "group": "Colours"
+    },
+    {
+      "key": "bgDeep",
+      "label": "Background edge",
+      "type": "color",
+      "default": "#FBEDEE",
+      "group": "Colours"
+    },
+    {
+      "key": "ink",
+      "label": "Text",
+      "type": "color",
+      "default": "#4A2C33",
+      "group": "Colours"
+    },
+    {
+      "key": "metal",
+      "label": "Gold accent",
+      "type": "color",
+      "default": "#B9805F",
+      "group": "Colours"
+    },
+    {
+      "key": "primary",
+      "label": "Leaves and lines",
+      "type": "color",
+      "default": "#7FA382",
+      "group": "Colours"
+    },
+    {
+      "key": "accent",
+      "label": "Flowers",
+      "type": "color",
+      "default": "#D96C82",
+      "group": "Colours"
+    }
+  ],
+  "layouts": {
+    "monogram": {
+      "camera": {
+        "driftX": 0,
+        "driftY": 0,
+        "zoomFrom": 1,
+        "zoomTo": 1
+      },
+      "durationInFrames": 150,
+      "layers": [
+        {
+          "kind": "background",
+          "id": "bg",
+          "colors": [
+            "{{bgLight}}",
+            "{{bgLight}}",
+            "{{bgDeep}}"
+          ],
+          "style": "radial",
+          "texture": "none",
+          "textureColor": "rgba(120,80,20,0.06)",
+          "vignette": false
+        },
+        {
+          "kind": "prop",
+          "id": "c-tl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "c-br",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true,
+          "flipY": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-tr",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-bl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipY": true
+        },
+        {
+          "kind": "text",
+          "id": "heading",
+          "text": "{{heading}}",
+          "x": 50,
+          "y": 18,
+          "font": "accent",
+          "size": 39,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "uppercase": true,
+          "letterSpacing": 8
+        },
+        {
+          "kind": "text",
+          "id": "mono",
+          "text": "{{name1|initial}}{{amp}}{{name2|initial}}",
+          "x": 50,
+          "y": 32,
+          "font": "script",
+          "size": 195,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "lineHeight": 1
+        },
+        {
+          "kind": "prop",
+          "id": "divider",
+          "query": {
+            "category": "divider",
+            "tags": [
+              "centre-heart"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 50,
+          "y": 44,
+          "width": 30,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 6,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "text",
+          "id": "names",
+          "text": "{{names}}",
+          "x": 50,
+          "y": 53,
+          "font": "heading",
+          "size": 78,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 80
+        },
+        {
+          "kind": "text",
+          "id": "weekday",
+          "text": "{{date|weekday}}",
+          "x": 50,
+          "y": 66,
+          "font": "accent",
+          "size": 34,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "uppercase": true,
+          "letterSpacing": 6
+        },
+        {
+          "kind": "text",
+          "id": "date",
+          "text": "{{date|day}} {{date|month}} {{date|year}}",
+          "x": 50,
+          "y": 71.5,
+          "font": "heading",
+          "size": 65,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "place",
+          "text": "{{place}}",
+          "x": 50,
+          "y": 78,
+          "font": "body",
+          "size": 39,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "italic": true
+        }
+      ]
+    },
+    "invitation": {
+      "camera": {
+        "driftX": 0,
+        "driftY": 0,
+        "zoomFrom": 1,
+        "zoomTo": 1
+      },
+      "durationInFrames": 150,
+      "layers": [
+        {
+          "kind": "background",
+          "id": "bg",
+          "colors": [
+            "{{bgLight}}",
+            "{{bgLight}}",
+            "{{bgDeep}}"
+          ],
+          "style": "radial",
+          "texture": "none",
+          "textureColor": "rgba(120,80,20,0.06)",
+          "vignette": false
+        },
+        {
+          "kind": "prop",
+          "id": "c-tl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "c-br",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true,
+          "flipY": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-tr",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-bl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipY": true
+        },
+        {
+          "kind": "text",
+          "id": "intro",
+          "text": "{{intro}}",
+          "x": 50,
+          "y": 13,
+          "font": "body",
+          "size": 39,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 70,
+          "italic": true
+        },
+        {
+          "kind": "text",
+          "id": "heading",
+          "text": "{{heading}}",
+          "x": 50,
+          "y": 19,
+          "font": "body",
+          "size": 36,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 70
+        },
+        {
+          "kind": "text",
+          "id": "name1",
+          "text": "{{name1}}",
+          "x": 50,
+          "y": 31,
+          "font": "script",
+          "size": 135,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "lineHeight": 1
+        },
+        {
+          "kind": "text",
+          "id": "parents1",
+          "text": "{{parents1}}",
+          "x": 50,
+          "y": 38.5,
+          "font": "body",
+          "size": 34,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 68
+        },
+        {
+          "kind": "text",
+          "id": "amp",
+          "text": "{{amp}}",
+          "x": 50,
+          "y": 46,
+          "font": "script",
+          "size": 99,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "name2",
+          "text": "{{name2}}",
+          "x": 50,
+          "y": 53.5,
+          "font": "script",
+          "size": 135,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "lineHeight": 1
+        },
+        {
+          "kind": "text",
+          "id": "parents2",
+          "text": "{{parents2}}",
+          "x": 50,
+          "y": 61,
+          "font": "body",
+          "size": 34,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 68
+        },
+        {
+          "kind": "prop",
+          "id": "divider",
+          "query": {
+            "category": "divider",
+            "tags": [
+              "centre-heart"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 50,
+          "y": 69,
+          "width": 32,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 6,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "text",
+          "id": "message",
+          "text": "{{message}}",
+          "x": 50,
+          "y": 76,
+          "font": "body",
+          "size": 39,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 68,
+          "italic": true
+        }
+      ]
+    },
+    "schedule": {
+      "camera": {
+        "driftX": 0,
+        "driftY": 0,
+        "zoomFrom": 1,
+        "zoomTo": 1
+      },
+      "durationInFrames": 150,
+      "layers": [
+        {
+          "kind": "background",
+          "id": "bg",
+          "colors": [
+            "{{bgLight}}",
+            "{{bgLight}}",
+            "{{bgDeep}}"
+          ],
+          "style": "radial",
+          "texture": "none",
+          "textureColor": "rgba(120,80,20,0.06)",
+          "vignette": false
+        },
+        {
+          "kind": "prop",
+          "id": "c-tl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "c-br",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true,
+          "flipY": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-tr",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-bl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipY": true
+        },
+        {
+          "kind": "text",
+          "id": "heading",
+          "text": "{{heading}}",
+          "x": 50,
+          "y": 12,
+          "font": "heading",
+          "size": 65,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "f1",
+          "text": "{{f1}}",
+          "x": 50,
+          "y": 23.0,
+          "font": "script",
+          "size": 65,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "lineHeight": 1
+        },
+        {
+          "kind": "text",
+          "id": "f1w",
+          "text": "{{f1When}}",
+          "x": 50,
+          "y": 28.5,
+          "font": "body",
+          "size": 34,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "f1p",
+          "text": "{{f1Where}}",
+          "x": 50,
+          "y": 32.5,
+          "font": "body",
+          "size": 31,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "italic": true
+        },
+        {
+          "kind": "text",
+          "id": "f2",
+          "text": "{{f2}}",
+          "x": 50,
+          "y": 40.5,
+          "font": "script",
+          "size": 65,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "lineHeight": 1
+        },
+        {
+          "kind": "text",
+          "id": "f2w",
+          "text": "{{f2When}}",
+          "x": 50,
+          "y": 46.0,
+          "font": "body",
+          "size": 34,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "f2p",
+          "text": "{{f2Where}}",
+          "x": 50,
+          "y": 50.0,
+          "font": "body",
+          "size": 31,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "italic": true
+        },
+        {
+          "kind": "text",
+          "id": "f3",
+          "text": "{{f3}}",
+          "x": 50,
+          "y": 58.0,
+          "font": "script",
+          "size": 65,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "lineHeight": 1
+        },
+        {
+          "kind": "text",
+          "id": "f3w",
+          "text": "{{f3When}}",
+          "x": 50,
+          "y": 63.5,
+          "font": "body",
+          "size": 34,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "f3p",
+          "text": "{{f3Where}}",
+          "x": 50,
+          "y": 67.5,
+          "font": "body",
+          "size": 31,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "italic": true
+        },
+        {
+          "kind": "text",
+          "id": "f4",
+          "text": "{{f4}}",
+          "x": 50,
+          "y": 75.5,
+          "font": "script",
+          "size": 65,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "lineHeight": 1
+        },
+        {
+          "kind": "text",
+          "id": "f4w",
+          "text": "{{f4When}}",
+          "x": 50,
+          "y": 81.0,
+          "font": "body",
+          "size": 34,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "f4p",
+          "text": "{{f4Where}}",
+          "x": 50,
+          "y": 85.0,
+          "font": "body",
+          "size": 31,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "italic": true
+        },
+        {
+          "kind": "prop",
+          "id": "div1",
+          "query": {
+            "category": "divider",
+            "tags": [
+              "centre-heart"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 50,
+          "y": 36.5,
+          "width": 16,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 6,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "div2",
+          "query": {
+            "category": "divider",
+            "tags": [
+              "centre-heart"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 50,
+          "y": 54.0,
+          "width": 16,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 6,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "div3",
+          "query": {
+            "category": "divider",
+            "tags": [
+              "centre-heart"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 50,
+          "y": 71.5,
+          "width": 16,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 6,
+            "duration": 18
+          }
+        }
+      ]
+    },
+    "event": {
+      "camera": {
+        "driftX": 0,
+        "driftY": 0,
+        "zoomFrom": 1,
+        "zoomTo": 1
+      },
+      "durationInFrames": 150,
+      "layers": [
+        {
+          "kind": "background",
+          "id": "bg",
+          "colors": [
+            "{{bgLight}}",
+            "{{bgLight}}",
+            "{{bgDeep}}"
+          ],
+          "style": "radial",
+          "texture": "none",
+          "textureColor": "rgba(120,80,20,0.06)",
+          "vignette": false
+        },
+        {
+          "kind": "prop",
+          "id": "c-tl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "c-br",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true,
+          "flipY": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-tr",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-bl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipY": true
+        },
+        {
+          "kind": "text",
+          "id": "title",
+          "text": "{{title}}",
+          "x": 50,
+          "y": 17,
+          "font": "script",
+          "size": 125,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "lineHeight": 1
+        },
+        {
+          "kind": "prop",
+          "id": "divider",
+          "query": {
+            "category": "divider",
+            "tags": [
+              "centre-heart"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 50,
+          "y": 25,
+          "width": 30,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 6,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "text",
+          "id": "date",
+          "text": "{{date|longDate}}",
+          "x": 50,
+          "y": 33,
+          "font": "heading",
+          "size": 49,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 74
+        },
+        {
+          "kind": "text",
+          "id": "time",
+          "text": "{{time|time12}}",
+          "x": 50,
+          "y": 39.5,
+          "font": "body",
+          "size": 42,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "venue",
+          "text": "{{venue}}",
+          "x": 50,
+          "y": 50,
+          "font": "heading",
+          "size": 60,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 74
+        },
+        {
+          "kind": "text",
+          "id": "address",
+          "text": "{{address}}",
+          "x": 50,
+          "y": 57.5,
+          "font": "body",
+          "size": 35,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 68
+        },
+        {
+          "kind": "text",
+          "id": "message",
+          "text": "{{message}}",
+          "x": 50,
+          "y": 68,
+          "font": "body",
+          "size": 42,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 70,
+          "italic": true
+        },
+        {
+          "kind": "text",
+          "id": "note",
+          "text": "{{note}}",
+          "x": 50,
+          "y": 77,
+          "font": "accent",
+          "size": 31,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "uppercase": true,
+          "letterSpacing": 4
+        }
+      ]
+    },
+    "couple": {
+      "camera": {
+        "driftX": 0,
+        "driftY": 0,
+        "zoomFrom": 1,
+        "zoomTo": 1
+      },
+      "durationInFrames": 150,
+      "layers": [
+        {
+          "kind": "background",
+          "id": "bg",
+          "colors": [
+            "{{bgLight}}",
+            "{{bgLight}}",
+            "{{bgDeep}}"
+          ],
+          "style": "radial",
+          "texture": "none",
+          "textureColor": "rgba(120,80,20,0.06)",
+          "vignette": false
+        },
+        {
+          "kind": "prop",
+          "id": "c-tl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "c-br",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true,
+          "flipY": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-tr",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-bl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipY": true
+        },
+        {
+          "kind": "text",
+          "id": "heading",
+          "text": "{{t.weddingOf}}",
+          "x": 50,
+          "y": 26,
+          "font": "accent",
+          "size": 42,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "uppercase": true,
+          "letterSpacing": 6
+        },
+        {
+          "kind": "text",
+          "id": "name1",
+          "text": "{{name1}}",
+          "x": 50,
+          "y": 38,
+          "font": "script",
+          "size": 156,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "lineHeight": 1
+        },
+        {
+          "kind": "text",
+          "id": "amp",
+          "text": "{{amp}}",
+          "x": 50,
+          "y": 47.5,
+          "font": "script",
+          "size": 104,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "name2",
+          "text": "{{name2}}",
+          "x": 50,
+          "y": 57,
+          "font": "script",
+          "size": 156,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "lineHeight": 1
+        },
+        {
+          "kind": "prop",
+          "id": "divider",
+          "query": {
+            "category": "divider",
+            "tags": [
+              "centre-heart"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 50,
+          "y": 66,
+          "width": 30,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 6,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "text",
+          "id": "caption",
+          "text": "{{caption}}",
+          "x": 50,
+          "y": 72,
+          "font": "body",
+          "size": 39,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 70,
+          "italic": true
+        }
+      ]
+    },
+    "invocation": {
+      "camera": {
+        "driftX": 0,
+        "driftY": 0,
+        "zoomFrom": 1,
+        "zoomTo": 1
+      },
+      "durationInFrames": 150,
+      "layers": [
+        {
+          "kind": "background",
+          "id": "bg",
+          "colors": [
+            "{{bgLight}}",
+            "{{bgLight}}",
+            "{{bgDeep}}"
+          ],
+          "style": "radial",
+          "texture": "none",
+          "textureColor": "rgba(120,80,20,0.06)",
+          "vignette": false
+        },
+        {
+          "kind": "prop",
+          "id": "c-tl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "c-br",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true,
+          "flipY": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-tr",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-bl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipY": true
+        },
+        {
+          "kind": "prop",
+          "id": "icon",
+          "query": {
+            "category": "icon",
+            "tags": [
+              "kalash"
+            ],
+            "seed": "gulabi-bagh"
+          },
+          "x": 50,
+          "y": 20,
+          "width": 14,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 2,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "text",
+          "id": "blessing",
+          "text": "{{blessing}}",
+          "x": 50,
+          "y": 32,
+          "font": "heading",
+          "size": 60,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 74
+        },
+        {
+          "kind": "prop",
+          "id": "divider",
+          "query": {
+            "category": "divider",
+            "tags": [
+              "centre-heart"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 50,
+          "y": 40,
+          "width": 30,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 6,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "text",
+          "id": "message",
+          "text": "{{message}}",
+          "x": 50,
+          "y": 48,
+          "font": "body",
+          "size": 42,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 3,
+          "width": 70,
+          "italic": true
+        }
+      ]
+    },
+    "photo": {
+      "camera": {
+        "driftX": 0,
+        "driftY": 0,
+        "zoomFrom": 1,
+        "zoomTo": 1
+      },
+      "durationInFrames": 150,
+      "layers": [
+        {
+          "kind": "background",
+          "id": "bg",
+          "colors": [
+            "{{bgLight}}",
+            "{{bgLight}}",
+            "{{bgDeep}}"
+          ],
+          "style": "radial",
+          "texture": "none",
+          "textureColor": "rgba(120,80,20,0.06)",
+          "vignette": false
+        },
+        {
+          "kind": "prop",
+          "id": "c-tl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "c-br",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true,
+          "flipY": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-tr",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-bl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipY": true
+        },
+        {
+          "kind": "photo",
+          "id": "photo",
+          "src": "{{photo}}",
+          "x": 50,
+          "y": 42,
+          "width": 58,
+          "aspect": 1.25,
+          "shape": "arch",
+          "ringColor": "{{metal}}",
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18,
+            "loop": "none"
+          }
+        },
+        {
+          "kind": "text",
+          "id": "names",
+          "text": "{{names}}",
+          "x": 50,
+          "y": 75,
+          "font": "script",
+          "size": 70,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "caption",
+          "text": "{{caption}}",
+          "x": 50,
+          "y": 81.5,
+          "font": "body",
+          "size": 36,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 70,
+          "italic": true
+        }
+      ]
+    },
+    "saveTheDate": {
+      "camera": {
+        "driftX": 0,
+        "driftY": 0,
+        "zoomFrom": 1,
+        "zoomTo": 1
+      },
+      "durationInFrames": 150,
+      "layers": [
+        {
+          "kind": "background",
+          "id": "bg",
+          "colors": [
+            "{{bgLight}}",
+            "{{bgLight}}",
+            "{{bgDeep}}"
+          ],
+          "style": "radial",
+          "texture": "none",
+          "textureColor": "rgba(120,80,20,0.06)",
+          "vignette": false
+        },
+        {
+          "kind": "prop",
+          "id": "c-tl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "c-br",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true,
+          "flipY": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-tr",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-bl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipY": true
+        },
+        {
+          "kind": "text",
+          "id": "heading",
+          "text": "{{heading}}",
+          "x": 50,
+          "y": 18,
+          "font": "accent",
+          "size": 44,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "uppercase": true,
+          "letterSpacing": 8
+        },
+        {
+          "kind": "text",
+          "id": "day",
+          "text": "{{date|day}}",
+          "x": 50,
+          "y": 38,
+          "font": "heading",
+          "size": 299,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "lineHeight": 1
+        },
+        {
+          "kind": "text",
+          "id": "month",
+          "text": "{{date|month}}",
+          "x": 50,
+          "y": 51,
+          "font": "heading",
+          "size": 73,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "year",
+          "text": "{{date|year}}",
+          "x": 50,
+          "y": 57,
+          "font": "accent",
+          "size": 44,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "letterSpacing": 8
+        },
+        {
+          "kind": "prop",
+          "id": "divider",
+          "query": {
+            "category": "divider",
+            "tags": [
+              "centre-heart"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 50,
+          "y": 64,
+          "width": 30,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 6,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "text",
+          "id": "names",
+          "text": "{{names}}",
+          "x": 50,
+          "y": 71,
+          "font": "script",
+          "size": 68,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "message",
+          "text": "{{message}}",
+          "x": 50,
+          "y": 79,
+          "font": "body",
+          "size": 36,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 70,
+          "italic": true
+        }
+      ]
+    },
+    "blessings": {
+      "camera": {
+        "driftX": 0,
+        "driftY": 0,
+        "zoomFrom": 1,
+        "zoomTo": 1
+      },
+      "durationInFrames": 150,
+      "layers": [
+        {
+          "kind": "background",
+          "id": "bg",
+          "colors": [
+            "{{bgLight}}",
+            "{{bgLight}}",
+            "{{bgDeep}}"
+          ],
+          "style": "radial",
+          "texture": "none",
+          "textureColor": "rgba(120,80,20,0.06)",
+          "vignette": false
+        },
+        {
+          "kind": "prop",
+          "id": "c-tl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "c-br",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true,
+          "flipY": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-tr",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-bl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipY": true
+        },
+        {
+          "kind": "text",
+          "id": "heading",
+          "text": "{{heading}}",
+          "x": 50,
+          "y": 22,
+          "font": "heading",
+          "size": 52,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 74
+        },
+        {
+          "kind": "prop",
+          "id": "divider",
+          "query": {
+            "category": "divider",
+            "tags": [
+              "centre-heart"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 50,
+          "y": 29,
+          "width": 30,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 6,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "text",
+          "id": "families",
+          "text": "{{families}}",
+          "x": 50,
+          "y": 43,
+          "font": "body",
+          "size": 44,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 5,
+          "width": 76,
+          "lineHeight": 1.5
+        },
+        {
+          "kind": "text",
+          "id": "message",
+          "text": "{{message}}",
+          "x": 50,
+          "y": 62,
+          "font": "body",
+          "size": 39,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 2,
+          "width": 70,
+          "italic": true
+        }
+      ]
+    },
+    "closing": {
+      "camera": {
+        "driftX": 0,
+        "driftY": 0,
+        "zoomFrom": 1,
+        "zoomTo": 1
+      },
+      "durationInFrames": 150,
+      "layers": [
+        {
+          "kind": "background",
+          "id": "bg",
+          "colors": [
+            "{{bgLight}}",
+            "{{bgLight}}",
+            "{{bgDeep}}"
+          ],
+          "style": "radial",
+          "texture": "none",
+          "textureColor": "rgba(120,80,20,0.06)",
+          "vignette": false
+        },
+        {
+          "kind": "prop",
+          "id": "c-tl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "prop",
+          "id": "c-br",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true,
+          "flipY": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-tr",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 81.0,
+          "y": 13.785714285714286,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipX": true
+        },
+        {
+          "kind": "prop",
+          "id": "c-bl",
+          "query": {
+            "category": "corner",
+            "tags": [
+              "filled",
+              "heart-flower"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 19.0,
+          "y": 86.21428571428571,
+          "width": 40,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 0,
+            "duration": 18
+          },
+          "flipY": true
+        },
+        {
+          "kind": "text",
+          "id": "message",
+          "text": "{{message}}",
+          "x": 50,
+          "y": 30,
+          "font": "body",
+          "size": 47,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 3,
+          "width": 70,
+          "italic": true
+        },
+        {
+          "kind": "prop",
+          "id": "divider",
+          "query": {
+            "category": "divider",
+            "tags": [
+              "centre-heart"
+            ],
+            "seed": "gulabi"
+          },
+          "x": 50,
+          "y": 40,
+          "width": 30,
+          "colors": {
+            "metal": "{{metal}}",
+            "primary": "{{primary}}",
+            "accent": "{{accent}}",
+            "soft": "{{bgLight}}"
+          },
+          "animation": {
+            "type": "fadeIn",
+            "delay": 6,
+            "duration": 18
+          }
+        },
+        {
+          "kind": "text",
+          "id": "rsvp",
+          "text": "{{t.rsvp}}",
+          "x": 50,
+          "y": 48,
+          "font": "accent",
+          "size": 39,
+          "color": "{{metal}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78,
+          "uppercase": true,
+          "letterSpacing": 8
+        },
+        {
+          "kind": "text",
+          "id": "contact",
+          "text": "{{contact}}",
+          "x": 50,
+          "y": 55,
+          "font": "heading",
+          "size": 55,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "contact2",
+          "text": "{{contact2}}",
+          "x": 50,
+          "y": 61,
+          "font": "heading",
+          "size": 44,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        },
+        {
+          "kind": "text",
+          "id": "names",
+          "text": "{{names}}",
+          "x": 50,
+          "y": 74,
+          "font": "script",
+          "size": 65,
+          "color": "{{ink}}",
+          "animation": {
+            "type": "fadeUp",
+            "delay": 4,
+            "duration": 18
+          },
+          "maxLines": 1,
+          "width": 78
+        }
+      ]
+    }
+  },
+  "defaultSlides": [
+    {
+      "id": "p1",
+      "type": "monogram",
+      "eventType": "wedding",
+      "values": {}
+    },
+    {
+      "id": "p2",
+      "type": "invitation",
+      "eventType": "wedding",
+      "values": {}
+    },
+    {
+      "id": "p3",
+      "type": "schedule",
+      "eventType": "wedding",
+      "values": {}
+    }
+  ]
+}

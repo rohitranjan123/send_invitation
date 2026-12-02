@@ -29,6 +29,7 @@ import { ShareDialog } from "./ShareDialog";
 import { inr } from "@/lib/commerce/config";
 import { pricesFor } from "@/lib/commerce/prices";
 import { PriceTag } from "@/components/commerce/PriceTag";
+import { slideTypesOf } from "@/remotion/schema";
 import { projectSchema } from "@/remotion/slides";
 import { ExportPanel } from "./ExportPanel";
 import { SetupPanel } from "./SetupPanel";
@@ -415,7 +416,7 @@ export function Editor({
                   className="mb-3 w-full rounded-xl bg-white p-3 text-left text-xs text-stone-700 ring-1 ring-[#b8860b]/40 transition hover:ring-[#b8860b]"
                 >
                   <span className="block font-medium text-stone-900">{eventCount} functions in one invite?</span>
-                  The Event pack covers every function as video and PDF for {inr(pricesFor(template.id).eventPack)}.
+                  The Event pack covers every function as a video and a website invite, with the map QR, for {inr(pricesFor(template.id).eventPack)}.
                 </button>
               )}
               <AddSlideDialog template={template} project={deferredProject} disabled={project.slides.length >= 12} onAdd={addSlide} noun={noun} />
@@ -454,6 +455,7 @@ export function Editor({
               {tab === "slides" && activeSlide && (
                 <div key={activeSlide.id} className="animate-in fade-in-0 duration-150">
                   <SlideForm
+                    types={slideTypesOf(template)}
                     slide={activeSlide}
                     index={slideIndex}
                     count={project.slides.length}
@@ -657,7 +659,7 @@ export function Editor({
                 : `${project.slides.length} slides, ${videoSeconds.toFixed(1)} seconds, in ${lang.name}${music ? `, with "${music.title}"` : ", no music"}.`}
             </DialogDescription>
           </DialogHeader>
-          <ExportPanel key={String(paid)} templateId={template.id} project={project} music={musicSettings} format={isSite ? "website" : isPdf ? "pdf" : "mp4"} orderState={orderState} draftId={serverDraftId} />
+          <ExportPanel key={String(paid)} templateId={template.id} formats={template.formats} project={project} music={musicSettings} format={isSite ? "website" : isPdf ? "pdf" : "mp4"} orderState={orderState} draftId={serverDraftId} />
         </DialogContent>
       </Dialog>
     </div>

@@ -41,7 +41,7 @@ export function PrintSheet({ id }: { id: string }) {
   return (
     <>
       <style>{`
-        @page { size: 5.625in 10in; margin: 0; }
+        @page { size: ${template.width / 192}in ${template.height / 192}in; margin: 0; }
         html, body { margin: 0; padding: 0; background: #fff; }
         .print-page { width: ${template.width}px; height: ${template.height}px; overflow: hidden; break-after: page; position: relative; }
         .print-page:last-child { break-after: auto; }

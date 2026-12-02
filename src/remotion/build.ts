@@ -43,7 +43,7 @@ export function slideValues(template: Template, project: Project, slide: Slide):
 }
 
 export function slideDuration(template: Template, slide: Slide) {
-  return template.layouts[slide.type].durationInFrames ?? SLIDE_DEFS[slide.type].durationInFrames;
+  return layoutFor(template, slide).durationInFrames ?? SLIDE_DEFS[slide.type].durationInFrames;
 }
 
 export function totalDuration(template: Template, project: Project): number {
@@ -62,10 +62,15 @@ export function slideStarts(template: Template, project: Project): number[] {
 }
 
 /** Turn the template's layouts and the invite's slides into ready-to-draw scenes. */
+/** The template's layout for a slide (a page type the template lacks falls back to the names layout). */
+export function layoutFor(template: Template, slide: Slide) {
+  return template.layouts[slide.type] ?? template.layouts.couple;
+}
+
 export function buildScenes(template: Template, project: Project): { scenes: Scene[]; fontSet: FontSet; dir: "ltr" | "rtl" } {
   const lang = LANGUAGES[project.language];
   const scenes = project.slides.map((slide) => {
-    const layout = template.layouts[slide.type];
+    const layout = layoutFor(template, slide);
     const resolved = resolveStrings(layout, slideValues(template, project, slide), lang.locale);
     return {
       id: slide.id,

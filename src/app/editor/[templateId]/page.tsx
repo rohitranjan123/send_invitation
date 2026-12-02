@@ -22,7 +22,7 @@ async function EditorForTemplate({ params, searchParams }: { params: Props["para
   const template = getTemplate(templateId);
   if (!template) notFound();
   // Every design can also be a website invite, built from the same slides.
-  const format = query.format === "website" ? "website" : query.format === "pdf" && template.formats.includes("pdf") ? "pdf" : template.formats.includes("video") ? "video" : "pdf";
+  const format = query.format === "website" && template.formats.includes("website") ? "website" : query.format === "pdf" && template.formats.includes("pdf") ? "pdf" : template.formats.includes("video") ? "video" : "pdf";
   const occasion = OCCASION_IDS.includes(query.occasion as OccasionId) ? (query.occasion as OccasionId) : undefined;
   // Library props are picked and inlined here, on the server.
   const draftId = typeof query.draft === "string" && /^[A-Za-z0-9]{10}$/.test(query.draft) ? query.draft : undefined;

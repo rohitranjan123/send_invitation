@@ -27,7 +27,7 @@ const OFFERS = [
 ];
 
 const EXTRAS = [
-  { icon: Sparkles, title: "Event pack", text: "Video, PDF and website together, for every function, with the map QR included. The best value for a wedding." },
+  { icon: Sparkles, title: "Event pack", text: "The video and the website invite of a design together, for every function, with the map QR included. The best value for a wedding." },
   { icon: MapPin, title: "Map location and QR code", text: "A scannable code on every function that opens Google Maps to the venue, plus print-ready QR images." },
   { icon: Gift, title: `${FREE_EDITS} rounds of changes`, text: "Included with every purchase: fix a spelling, move a date, swap a photo and download again." },
   { icon: PenTool, title: "Made for you", text: `Too busy? Our designers make it in your language, first draft in ${DONE_FOR_YOU.firstDraftDays} days.` },
@@ -43,7 +43,7 @@ export function Offerings() {
           <h2 id="offer-title" className="font-display text-4xl text-stone-900 sm:text-5xl">
             Three ways to invite. One design.
           </h2>
-          <p className="max-w-xl text-stone-600">Make the same design as a video, a card or a website, or all three. Try everything free; each design shows its price, with GST included.</p>
+          <p className="max-w-xl text-stone-600">Video designs also work as a website invite; PDF cards are their own designs, made for print and sharing. Try everything free; each design shows its price, with GST included.</p>
         </div>
         <ul className="grid gap-5 md:grid-cols-3">
           {OFFERS.map(({ icon: Icon, format, title, text, points }) => (

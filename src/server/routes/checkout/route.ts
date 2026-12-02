@@ -21,7 +21,12 @@ const bodySchema = z.object({
 export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Invalid request" }, { status: 400 });
-  if (!getTemplate(parsed.data.templateId)) return Response.json({ error: "Unknown template" }, { status: 404 });
+  const template = getTemplate(parsed.data.templateId);
+  if (!template) return Response.json({ error: "Unknown template" }, { status: 404 });
+  // Only what this design comes as: PDF cards and video designs are separate.
+  const { plan: p, addons: a } = parsed.data;
+  const offered = p === "eventPack" ? template.formats.includes("video") : template.formats.includes(p);
+  if (!offered || (a.includes("matchingPdf") && !template.formats.includes("pdf"))) return Response.json({ error: "This design doesn't come in that format" }, { status: 400 });
   if (!razorpayConfigured() && !testModeAllowed()) {
     return Response.json({ error: "Payments are not set up yet." }, { status: 503 });
   }

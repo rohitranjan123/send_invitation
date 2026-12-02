@@ -16,7 +16,10 @@ export function SitePreview({ template, friendDiscount }: { template: Template; 
   const [music, setMusic] = useState<MusicSettings | null>(null);
 
   useEffect(() => {
+    // ?sample=1 (the catalogue's preview) shows the design with sample details, not this browser's draft.
+    const sample = new URLSearchParams(window.location.search).get("sample") === "1";
     const load = () => {
+      if (sample) return setProject(defaultProject(template));
       try {
         const parsed = projectSchema.safeParse(JSON.parse(localStorage.getItem(key) ?? "null"));
         setProject(parsed.success ? parsed.data : defaultProject(template));

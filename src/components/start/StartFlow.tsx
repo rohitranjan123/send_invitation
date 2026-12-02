@@ -35,6 +35,7 @@ import { defaultProject, withOccasion } from "@/remotion/build";
 import { LANGUAGE_CODES, LANGUAGES, type LanguageCode } from "@/remotion/i18n";
 import { OCCASION_IDS, OCCASIONS, type OccasionId } from "@/remotion/occasions";
 import type { Template } from "@/remotion/schema";
+import type { CatalogItem } from "@/lib/catalog/shared";
 import { globalFields, type Project } from "@/remotion/slides";
 
 const Preview = dynamic(() => import("./StartPreview"), {
@@ -88,7 +89,29 @@ const KINDS: { id: StartFormat | "custom"; title: string; text: string; icon: Lu
  * → names and date → real designs with your names. No sign-up; the aim is a
  * personal preview in under a minute, then the editor.
  */
-export function StartFlow({ templates, preset = {}, onNavigate }: { templates: Template[]; preset?: StartPreset; onNavigate?: () => void }) {
+/** Full designs (layouts included) for the ones on screen, loaded as needed. */
+const fullCache = new Map<string, Promise<Template | null>>();
+function loadFull(id: string) {
+  if (!fullCache.has(id)) fullCache.set(id, fetch(`/api/templates/${id}`).then((r) => (r.ok ? r.json() : null)));
+  return fullCache.get(id)!;
+}
+function useFull(ids: string[]) {
+  const [full, setFull] = useState<Record<string, Template>>({});
+  const key = ids.join(",");
+  useEffect(() => {
+    let live = true;
+    for (const id of key.split(",").filter(Boolean))
+      loadFull(id).then((t) => {
+        if (live && t) setFull((f) => (f[id] ? f : { ...f, [id]: t }));
+      });
+    return () => {
+      live = false;
+    };
+  }, [key]);
+  return full;
+}
+
+export function StartFlow({ catalog: templates, preset = {}, onNavigate }: { catalog: CatalogItem[]; preset?: StartPreset; onNavigate?: () => void }) {
   const router = useRouter();
   const chosenFromPreset = templates.find((t) => t.id === preset.templateId) ?? null;
   const firstOccasion = preset.occasion ?? chosenFromPreset?.occasions[0] ?? null;
@@ -112,16 +135,23 @@ export function StartFlow({ templates, preset = {}, onNavigate }: { templates: T
 
   const o = occasion ? OCCASIONS[occasion] : null;
   const fields = occasion ? globalFields(occasion) : [];
-  const supports = (t: Template, f: Format) => f === "website" || t.formats.includes(f);
+  const supports = (t: CatalogItem, f: Format) => t.formats.includes(f);
   const designs = useMemo(
     () => (occasion ? [...templates.filter((t) => t.occasions[0] === occasion), ...templates.filter((t) => t.occasions[0] !== occasion && t.occasions.includes(occasion))] : []).slice(0, 6),
     [templates, occasion],
   );
   const fallbackDesigns = useMemo(() => (designs.length ? designs : templates.slice(0, 6)), [designs, templates]);
 
-  const open = (t: Template, f: Format) => {
+  // The designs on the last step, loaded in full only when that step shows.
+  const designList = fallbackDesigns.filter((t) => supports(t, format));
+  const shown = showAll ? designList : designList.slice(0, FIRST_DESIGNS);
+  const full = useFull(step === 3 ? shown.map((t) => t.id) : []);
+
+  const open = async (item: CatalogItem, f: Format) => {
     if (!occasion) return;
-    track("design_chosen", { templateId: t.id, format: f, occasion });
+    track("design_chosen", { templateId: item.id, format: f, occasion });
+    const t = await loadFull(item.id);
+    if (!t) return;
     const project = projectFor(t, occasion, language, name1, name2, date);
     try {
       localStorage.setItem(`invite-draft:${t.id}:${f}`, JSON.stringify(project));
@@ -193,7 +223,7 @@ export function StartFlow({ templates, preset = {}, onNavigate }: { templates: T
                   <span className="font-medium text-stone-900">{title}</span>
                   <span className="text-sm text-stone-600">{text}</span>
                   <span className="mt-1 text-sm text-stone-800">
-                    {id === "custom" ? `${inr(DONE_FOR_YOU.price)}, first draft in ${DONE_FOR_YOU.firstDraftDays} days` : now === null ? "\u00a0" : `from ${inr(lowestPrice(id, templates.map((t) => t.id), now))}`}
+                    {id === "custom" ? `${inr(DONE_FOR_YOU.price)}, first draft in ${DONE_FOR_YOU.firstDraftDays} days` : now === null ? "\u00a0" : `from ${inr(lowestPrice(id, templates.filter((t) => t.formats.includes(id)).map((t) => t.id), now))}`}
                   </span>
                 </span>
               </button>
@@ -358,15 +388,18 @@ export function StartFlow({ templates, preset = {}, onNavigate }: { templates: T
             </button>
           </div>
           {(() => {
-            const list = fallbackDesigns.filter((t) => supports(t, format));
-            const shown = showAll ? list : list.slice(0, FIRST_DESIGNS);
+            const list = designList;
             return (
               <>
                 <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
                   {shown.map((t, i) => (
                     <article key={`${t.id}-${format}`} className="flex flex-col gap-3">
                       <div className={`overflow-hidden bg-black shadow-[0_24px_50px_-20px_rgba(60,30,10,0.5)] ${format === "pdf" ? "rounded-md ring-1 ring-black/10" : "rounded-[28px] ring-[6px] ring-stone-900"}`}>
-                        <Preview template={t} project={projectFor(t, occasion, language, name1, name2, date)} still={format !== "video"} />
+                        {full[t.id] ? (
+                          <Preview template={full[t.id]} project={projectFor(full[t.id], occasion, language, name1, name2, date)} still={format !== "video"} />
+                        ) : (
+                          <div className={`w-full animate-pulse bg-stone-200 ${format === "pdf" ? "aspect-[5/7]" : "aspect-[9/16]"}`} />
+                        )}
                       </div>
                       <div className="flex items-baseline justify-between gap-2 px-1">
                         <h3 className="font-display text-2xl text-stone-900">{t.name}</h3>
@@ -394,7 +427,7 @@ export function StartFlow({ templates, preset = {}, onNavigate }: { templates: T
           })()}
           <p className="text-center text-sm text-stone-500">
             Want to see everything?{" "}
-            <Link href="/#templates" onClick={onNavigate} className="font-medium text-stone-800 underline underline-offset-4">
+            <Link href={`/templates?format=${format}${occasion ? `&occasion=${occasion}` : ""}`} onClick={onNavigate} className="font-medium text-stone-800 underline underline-offset-4">
               Browse all templates
             </Link>
           </p>

@@ -11,6 +11,7 @@ import { OCCASION_IDS, OCCASIONS } from "@/remotion/occasions";
 import { EVENT_TYPES, LANGUAGES, type EventType } from "@/remotion/i18n";
 import type { Template } from "@/remotion/schema";
 import { SLIDE_DEFS, SLIDE_TYPES, type Project, type SlideType } from "@/remotion/slides";
+import { slideTypesOf } from "@/remotion/schema";
 
 const SlideThumb = dynamic(() => import("./SlideThumb"), {
   ssr: false,
@@ -60,7 +61,7 @@ export function AddSlideDialog({ template, project, disabled, onAdd, noun = "Sli
           </DialogHeader>
 
           <div className="grid max-h-[60vh] grid-cols-2 gap-3 overflow-y-auto p-1 sm:grid-cols-3">
-            {SLIDE_TYPES.map((t) => (
+            {slideTypesOf(template).map((t) => (
               <button
                 key={t}
                 onClick={() => setType(t)}

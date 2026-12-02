@@ -25,7 +25,7 @@ export const WEEKEND_SALE = { pct: 0.1, name: "Weekend sale" };
 /** Design of the week: one design at the deepest discount, Monday to Sunday, rotating through the catalogue. */
 export const DESIGN_OF_THE_WEEK = { pct: 0.3, name: "Design of the week" };
 /** Designs in the rotation, in order. */
-export const ROTATION = ["rang-mahal", "shubh-vivah", "ivory-elegance", "haldi-hues"];
+export const ROTATION = ["rang-mahal", "gulabi-bagh", "shubh-vivah", "panna", "ivory-elegance", "noor-mahal", "haldi-hues", "genda-phool", "lavender-haze", "ivory-minimal"];
 
 const IST = 5.5 * 3_600_000;
 const DAY = 86_400_000;

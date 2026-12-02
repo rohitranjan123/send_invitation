@@ -33,7 +33,7 @@ export function SiteHeader({ cta = true }: { cta?: boolean }) {
           aria-label="Main"
           className="ml-auto hidden items-center gap-6 text-sm text-stone-700 sm:flex"
         >
-          <Link href="/#templates" className="hover:text-stone-950">
+          <Link href="/templates" className="hover:text-stone-950">
             Templates
           </Link>
           <Link href="/#offer" className="hover:text-stone-950">

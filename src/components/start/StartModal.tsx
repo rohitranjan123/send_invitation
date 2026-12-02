@@ -7,7 +7,7 @@ import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { OCCASION_IDS, type OccasionId } from "@/remotion/occasions";
 import { LANGUAGE_CODES, type LanguageCode } from "@/remotion/i18n";
-import type { Template } from "@/remotion/schema";
+import type { CatalogItem } from "@/lib/catalog/shared";
 import type { StartPreset } from "./StartFlow";
 
 const StartFlow = dynamic(() => import("./StartFlow").then((m) => m.StartFlow), { ssr: false, loading: () => <Loading /> });
@@ -27,7 +27,7 @@ function Loading() {
   );
 }
 
-let templatesCache: Promise<Template[]> | null = null;
+let templatesCache: Promise<CatalogItem[]> | null = null;
 const loadTemplates = () => (templatesCache ??= fetch("/api/templates").then((r) => (r.ok ? r.json() : [])));
 
 /** Read a preset from a link such as /?start=1&occasion=wedding&format=video&lang=hi&t=rang-mahal. */
@@ -59,7 +59,7 @@ export function StartModal() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [preset, setPreset] = useState<StartPreset>({});
-  const [templates, setTemplates] = useState<Template[] | null>(null);
+  const [templates, setTemplates] = useState<CatalogItem[] | null>(null);
   const [round, setRound] = useState(0); // fresh flow each time it opens
   const started = useRef(false);
 
@@ -123,7 +123,7 @@ export function StartModal() {
       <DialogContent className="max-h-[94vh] overflow-y-auto bg-[#fbf7f1] p-5 sm:max-w-5xl sm:p-8">
         <DialogTitle className="sr-only">Start your invitation</DialogTitle>
         <DialogDescription className="sr-only">Choose what to make, the occasion and a design. Free to try.</DialogDescription>
-        {templates ? <StartFlow key={round} templates={templates} preset={preset} onNavigate={() => setOpen(false)} /> : <Loading />}
+        {templates ? <StartFlow key={round} catalog={templates} preset={preset} onNavigate={() => setOpen(false)} /> : <Loading />}
       </DialogContent>
     </Dialog>
   );

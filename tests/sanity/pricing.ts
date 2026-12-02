@@ -10,6 +10,9 @@ import { pricesFor, shownPrice } from "../../src/lib/commerce/prices";
 import { priceQuote } from "../../src/lib/commerce/quote";
 import { activeSale, ROTATION } from "../../src/lib/commerce/sales";
 import { TEMPLATES } from "../../src/remotion/templates";
+import { catalog, filterCatalog } from "../../src/lib/catalog/catalog";
+import { slideTypesOf } from "../../src/remotion/schema";
+import { existsSync } from "node:fs";
 
 let checks = 0;
 const ok = (cond: unknown, msg: string) => {
@@ -73,4 +76,21 @@ ok(q2.discount?.code === "SHAADI15" && q2.total === q2.subtotal - q2.discount.am
 const q3 = priceQuote({ templateId: "haldi-hues", plan: "video", addons: ["mapQr"], firstOrder: false, now: Date.parse("2027-01-10T12:00:00+05:30") });
 ok(q3.regular === pricesFor("haldi-hues").video + pricesFor("haldi-hues").mapQr, "add-ons add their own price");
 
-console.log(`Pricing sanity: ${checks} checks passed`);
+// 6. Catalogue: PDF cards and video designs are separate; every design can draw its pages and has a poster.
+for (const t of TEMPLATES) {
+  ok(!(t.formats.includes("pdf") && t.formats.includes("video")), `${t.id}: a design is either a PDF card or a video design`);
+  ok(!t.formats.includes("website") || t.formats.includes("video"), `${t.id}: website invites come from video designs`);
+  for (const sl of t.defaultSlides) ok(slideTypesOf(t).includes(sl.type), `${t.id}: has a layout for its ${sl.type} page`);
+  ok(existsSync(`public/thumbs/${t.id}.webp`), `${t.id}: has a poster (npm run thumbs)`);
+  if (t.formats.includes("pdf")) ok(t.width / t.height > 0.7 && t.width / t.height < 0.73, `${t.id}: PDF pages are 5 x 7`);
+}
+const cat = catalog();
+const byFormat = (f: "video" | "pdf" | "website") => filterCatalog(cat, { format: f }).total;
+ok(byFormat("pdf") === TEMPLATES.filter((t) => t.formats.includes("pdf")).length, "PDF tab shows every PDF card");
+ok(byFormat("website") === TEMPLATES.filter((t) => t.formats.includes("website")).length, "Website tab shows every website design");
+ok(filterCatalog(cat, { badge: ["featured"] }).items.every((i) => i.badges.includes("featured")), "Featured filter shows only featured designs");
+const asc = filterCatalog(cat, { sort: "price-asc", format: "pdf" }).items.map((i) => i.prices.pdf);
+ok(asc.every((p, i) => i === 0 || asc[i - 1] <= p), "price sort is in order");
+ok(filterCatalog(cat, { q: "zzzz-nothing" }).total === 0, "search with no match shows nothing");
+
+console.log(`Pricing and catalogue sanity: ${checks} checks passed`);

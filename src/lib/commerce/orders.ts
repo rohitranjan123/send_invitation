@@ -223,3 +223,10 @@ export function checkVersion(orderId: string, fingerprint: string, commit: boole
   }
   return { status, allowance: editAllowance(order) };
 }
+
+/** Paid orders per design since a moment (for the "Best seller" badge). */
+export function paidCountsByTemplate(since: number): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const o of Object.values(readAll())) if (o.status === "paid" && (o.paidAt ?? 0) >= since) out[o.templateId] = (out[o.templateId] ?? 0) + 1;
+  return out;
+}

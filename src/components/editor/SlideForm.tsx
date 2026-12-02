@@ -24,6 +24,8 @@ type Props = {
   /** Move this slide to a position (0-based). */
   onMove: (to: number) => void;
   noun?: string;
+  /** Slide types this template can draw. */
+  types?: readonly SlideType[];
 };
 
 function IconAction({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
@@ -36,10 +38,10 @@ function IconAction({ label, onClick, disabled, children }: { label: string; onC
 }
 
 /** Edit one slide: its type, its event, and the fields that type needs. */
-export function SlideForm({ slide, index, count, language, occasion, voice, onChange, onDuplicate, onDelete, onMove, noun = "Slide" }: Props) {
+export function SlideForm({ slide, index, count, language, occasion, voice, onChange, onDuplicate, onDelete, onMove, noun = "Slide", types = SLIDE_TYPES }: Props) {
   const lang = LANGUAGES[language];
   const def = SLIDE_DEFS[slide.type];
-  const typeItems = Object.fromEntries(SLIDE_TYPES.map((t) => [t, SLIDE_DEFS[t].label]));
+  const typeItems = Object.fromEntries(types.map((t) => [t, SLIDE_DEFS[t].label]));
   const eventItems = Object.fromEntries(EVENT_TYPES.map((e) => [e, lang.events[e]]));
 
   return (
@@ -87,7 +89,7 @@ export function SlideForm({ slide, index, count, language, occasion, voice, onCh
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {SLIDE_TYPES.map((t) => (
+              {types.map((t) => (
                 <SelectItem key={t} value={t}>
                   <span className="flex flex-col">
                     <span>{SLIDE_DEFS[t].label}</span>

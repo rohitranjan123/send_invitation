@@ -4,6 +4,7 @@ import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { RefCapture } from "@/components/site/RefCapture";
 import { StartModal } from "@/components/start/StartModal";
+import { TemplatePreviewHost } from "@/components/catalog/TemplatePreview";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 const geistSans = Geist({
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <StartModal />
         </Suspense>
+        <TemplatePreviewHost />
       </body>
     </html>
   );

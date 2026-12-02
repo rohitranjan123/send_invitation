@@ -38,6 +38,7 @@ const STAGE_LABEL: Record<string, string> = {
  */
 export function ExportPanel({
   templateId,
+  formats,
   project,
   music,
   format = "mp4",
@@ -45,6 +46,8 @@ export function ExportPanel({
   draftId,
 }: {
   templateId: string;
+  /** What the design comes as. */
+  formats?: ("video" | "pdf" | "website")[];
   project: Project;
   music: MusicSettings | null;
   format?: "mp4" | "pdf" | "website";
@@ -128,6 +131,7 @@ export function ExportPanel({
           ← Back to your {kind}
         </button>
         <CheckoutView
+          formats={formats}
           templateId={templateId}
           format="website"
           eventCount={events}
@@ -148,6 +152,7 @@ export function ExportPanel({
     if (!unlocked) {
       return (
         <CheckoutView
+          formats={formats}
           templateId={templateId}
           format="website"
           eventCount={events}
@@ -174,6 +179,7 @@ export function ExportPanel({
   if (view === "checkout" && !unlocked) {
     return (
       <CheckoutView
+        formats={formats}
         templateId={templateId}
         format={format === "pdf" ? "pdf" : "video"}
         eventCount={events}
@@ -297,7 +303,7 @@ export function ExportPanel({
       )}
 
       {unlocked && websiteOrder && <PublishLive templateId={templateId} orderId={websiteOrder.id} orderIds={orderState.orders.map((o) => o.id)} project={project} music={music} />}
-      {unlocked && !websiteOrder && (
+      {unlocked && !websiteOrder && (formats ?? []).includes("website") && (
         <section aria-labelledby="site-upsell" className="flex flex-col gap-2 rounded-xl bg-gradient-to-br from-[#7a1230] to-[#4f0b1f] p-4 text-amber-50">
           <h3 id="site-upsell" className="font-medium">
             Add a website invite

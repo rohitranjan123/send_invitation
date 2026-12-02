@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { OCCASION_IDS } from "./occasions";
 import { photoItemSchema } from "./photos";
-import { SLIDE_TYPES, slideSchema, type Project } from "./slides";
+import { CORE_SLIDE_TYPES, SLIDE_TYPES, slideSchema, type Project, type SlideType } from "./slides";
 
 /**
  * Template schema.
@@ -280,15 +280,28 @@ export const templateSchema = z.object({
   /** Frames that neighbouring slides overlap for a cross-fade. */
   transitionFrames: z.number().int().nonnegative().default(18),
   /** Video, PDF or both. */
-  formats: z.array(z.enum(["video", "pdf"])).default(["video", "pdf"]),
+  formats: z.array(z.enum(["video", "pdf", "website"])).default(["video", "website"]),
   /** Occasions this design suits; the first is the default. */
   occasions: z.array(z.enum(OCCASION_IDS)).min(1).default(["wedding"]),
   /** Theme fields shared by every slide (colours). */
   fields: z.array(fieldSchema),
   /** One layout per slide type. */
-  layouts: z.object(Object.fromEntries(SLIDE_TYPES.map((t) => [t, layoutSchema])) as Record<(typeof SLIDE_TYPES)[number], typeof layoutSchema>),
+  layouts: z.object({
+    ...(Object.fromEntries(CORE_SLIDE_TYPES.map((t) => [t, layoutSchema])) as Record<(typeof CORE_SLIDE_TYPES)[number], typeof layoutSchema>),
+    ...(Object.fromEntries(SLIDE_TYPES.filter((t) => !(CORE_SLIDE_TYPES as readonly string[]).includes(t)).map((t) => [t, layoutSchema.optional()])) as Record<
+      Exclude<(typeof SLIDE_TYPES)[number], (typeof CORE_SLIDE_TYPES)[number]>,
+      z.ZodOptional<typeof layoutSchema>
+    >),
+  }),
   /** The slides a new invite starts with. */
   defaultSlides: z.array(slideSchema).min(1),
+  /** Catalogue details, for the templates page filters and badges. */
+  tradition: z.enum(["hindu", "muslim", "sikh", "christian", "jain", "general"]).default("general"),
+  style: z.array(z.enum(["elegant", "minimal", "floral", "royal", "traditional", "modern", "playful", "illustrated"])).default(["elegant"]),
+  /** Hand-picked for the home page and the "Featured" badge. */
+  featured: z.boolean().default(false),
+  /** When it joined the catalogue (YYYY-MM-DD); "New" for 30 days. */
+  addedAt: z.string().default("2026-11-01"),
   /** Track the template starts with; users can change or remove it. */
   defaultMusic: z.object({ trackId: z.string(), start: z.number().min(0).default(0) }).optional(),
 });
@@ -312,4 +325,9 @@ export type InvitationProps = {
 /** Default values of the template's own fields (colours). */
 export function themeDefaults(template: Template): FieldValues {
   return Object.fromEntries(template.fields.map((f) => [f.key, f.default]));
+}
+
+/** Slide types a template can draw (PDF cards add their own pages). */
+export function slideTypesOf(template: Template): SlideType[] {
+  return SLIDE_TYPES.filter((t) => !!template.layouts[t]);
 }

@@ -18,7 +18,8 @@
     "api": "tsx watch --clear-screen=false src/server/main.ts",
     "api:start": "tsx src/server/main.ts",
     "e2e": "node tests/e2e/full-journey.mjs",
-    "sanity": "tsx tests/sanity/pricing.ts"
+    "sanity": "tsx tests/sanity/pricing.ts",
+    "thumbs": "tsx scripts/thumbs.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
