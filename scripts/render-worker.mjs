@@ -44,7 +44,7 @@ async function loop() {
     }
     const id = path.basename(file, ".json");
     const jobPath = path.join(QUEUE, file);
-    const { props, format = "mp4" } = JSON.parse(readFileSync(jobPath, "utf8"));
+    const { props, format = "mp4", opts = {} } = JSON.parse(readFileSync(jobPath, "utf8"));
     unlinkSync(jobPath);
     // Report straight away, so the job is never invisible between queue and first progress
     writeStatus(id, { stage: "preparing", progress: 0, templateId: props.template.id, format });
@@ -61,7 +61,7 @@ async function loop() {
         if (u.stage === "rendering" && now - last < 300) return;
         last = now;
         writeStatus(id, { stage: u.stage, progress: u.progress, templateId: props.template.id, format });
-      });
+      }, opts);
       console.log(`[worker] done ${id}`);
     } catch (err) {
       console.error(`[worker] failed ${id}`, err);

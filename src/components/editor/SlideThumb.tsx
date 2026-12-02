@@ -11,13 +11,13 @@ import type { Project, Slide } from "@/remotion/slides";
  * A still of one slide, rendered live from the template (no image files).
  * Shows the frame where the slide's entrance animations have settled.
  */
-function SlideThumbInner({ template, project, slide, watermark, mapQr }: { template: Template; project: Project; slide: Slide; watermark?: boolean; mapQr?: "on" | "preview" | null }) {
+function SlideThumbInner({ template, project, slide, watermark, mapQr, fingerprint }: { template: Template; project: Project; slide: Slide; watermark?: boolean; mapQr?: "on" | "preview" | null; fingerprint?: string }) {
   const single: Project = { ...project, slides: [slide] };
   const duration = slideDuration(template, slide);
   return (
     <Thumbnail
       component={InvitationComposition}
-      inputProps={{ template, project: single, watermark, mapQr }}
+      inputProps={{ template, project: single, watermark, mapQr, fingerprint }}
       compositionWidth={template.width}
       compositionHeight={template.height}
       durationInFrames={duration}

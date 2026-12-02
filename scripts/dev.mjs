@@ -1,5 +1,10 @@
 /** `npm run dev`: the Next.js site, the Fastify API and the render worker, side by side. */
 import { spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
+
+// Shared by the site and the renderer: lets server-side renders fetch full-quality
+// art, while browsers get preview quality (src/proxy.ts).
+process.env.RENDER_KEY ??= randomBytes(16).toString("hex");
 
 const procs = [
   spawn("npx", ["next", "dev"], { stdio: "inherit" }),

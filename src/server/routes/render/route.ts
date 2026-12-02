@@ -91,10 +91,14 @@ export async function POST(request: Request) {
       project,
       music,
       watermark: !clean,
+      // Paid files carry the order's invisible fingerprint, so a leaked copy can be traced.
+      ...(clean && order ? { fingerprint: order.id } : {}),
       // Map QR: in paid files only with the add-on (or Event pack); free previews show it, labelled as an add-on.
       mapQr: clean ? (orderUnlocks(order, template.id, "mapQr") ? "on" : null) : "preview",
     },
-    parsed.data.format,
+    // A free preview is never the print-ready (selectable, editable) PDF: it would let the watermark be lifted out.
+    clean ? parsed.data.format : parsed.data.format === "pdf-vector" ? "pdf" : parsed.data.format,
+    { quality: clean ? "full" : "preview" },
   );
   return Response.json({ jobId: job.id, edits }, { status: 202 });
 }

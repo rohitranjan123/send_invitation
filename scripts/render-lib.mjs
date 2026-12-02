@@ -44,7 +44,8 @@ export async function ensureBundle(onProgress = () => {}) {
  * @param {string} outPath     where to write the MP4
  * @param {(u: {stage: string, progress: number}) => void} onProgress
  */
-export async function renderInvitation(inputProps, outPath, onProgress) {
+export async function renderInvitation(inputProps, outPath, onProgress, opts = {}) {
+  const preview = opts.quality === "preview";
   const serveUrl = await ensureBundle(onProgress);
 
   // First run only: Remotion fetches Chrome Headless Shell (~90 MB) into node_modules.
@@ -63,7 +64,9 @@ export async function renderInvitation(inputProps, outPath, onProgress) {
     composition,
     serveUrl,
     codec: "h264",
-    crf: 20,
+    // Free previews: 540p and heavier compression (poor material for AI clean-up); paid: full HD.
+    crf: preview ? 30 : 20,
+    ...(preview ? { scale: 0.5 } : {}),
     pixelFormat: "yuv420p",
     outputLocation: outPath,
     inputProps,
@@ -72,7 +75,13 @@ export async function renderInvitation(inputProps, outPath, onProgress) {
     onProgress: ({ progress }) => onProgress({ stage: "rendering", progress: progress * 0.92 }),
   });
 
-  // A lighter copy that fits WhatsApp's limits and loads fast on phones
+  // A lighter copy that fits WhatsApp's limits and loads fast on phones (paid files; a preview is already small)
+  if (preview) {
+    const { copyFileSync } = await import("node:fs");
+    copyFileSync(outPath, outPath.replace(/\.mp4$/, "-whatsapp.mp4"));
+    onProgress({ stage: "done", progress: 1 });
+    return;
+  }
   onProgress({ stage: "compressing", progress: 0.95 });
   const { ffmpeg } = await import("./music/ffmpeg.mjs");
   ffmpeg([
@@ -91,7 +100,8 @@ export async function renderInvitation(inputProps, outPath, onProgress) {
  * Render an invite as a PDF: one page per slide, each a print-quality JPEG
  * of the moment the slide is fully drawn.
  */
-export async function renderPdf(inputProps, outPath, onProgress) {
+export async function renderPdf(inputProps, outPath, onProgress, opts = {}) {
+  const preview = opts.quality === "preview";
   const { renderStill } = await import("@remotion/renderer");
   const { PDFDocument } = await import("pdf-lib");
   const { readFileSync, unlinkSync, writeFileSync } = await import("node:fs");
@@ -113,8 +123,9 @@ export async function renderPdf(inputProps, outPath, onProgress) {
       output: still,
       frame: Math.round(composition.durationInFrames * 0.82),
       imageFormat: "jpeg",
-      jpegQuality: 92,
-      scale: 1.5, // 1620 x 2880 px per page
+      // Paid: print quality. Free preview: screen quality only.
+      jpegQuality: preview ? 70 : 92,
+      scale: preview ? 0.75 : 1.5,
       logLevel,
     });
     const img = await pdf.embedJpg(readFileSync(still));
@@ -166,6 +177,8 @@ export async function renderVectorPdf(inputProps, outPath, onProgress) {
   try {
     const page = await browser.newPage();
     await page.setViewport({ width: inputProps.template.width, height: inputProps.template.height });
+    // Full-quality art for paid print files (browsers get preview quality; see src/proxy.ts).
+    if (process.env.RENDER_KEY) await page.setExtraHTTPHeaders({ "x-render-key": process.env.RENDER_KEY });
     const appUrl = process.env.APP_URL ?? "http://localhost:3000";
     onProgress({ stage: "rendering", progress: 0.2 });
     await page.goto(`${appUrl}/print/${id}`, { waitUntil: "networkidle0", timeout: 120000 });

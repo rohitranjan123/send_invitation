@@ -9,6 +9,7 @@ import { UserPhotoLayer } from "./UserPhotoLayer";
 import { QrCode } from "./QrCode";
 import { directionsUrl } from "./maps";
 import { Watermark } from "./Watermark";
+import { Fingerprint } from "./Fingerprint";
 import {
   BackgroundLayerView,
   ImageLayerView,
@@ -124,7 +125,7 @@ const MapQrCard: React.FC<{ url: string; preview: boolean }> = ({ url, preview }
   );
 };
 
-export const InvitationComposition: React.FC<InvitationProps> = ({ template, project, music, watermark, guestName, mapQr }) => {
+export const InvitationComposition: React.FC<InvitationProps> = ({ template, project, music, watermark, guestName, mapQr, fingerprint }) => {
   // Build and resolve scenes once per edit, not every frame.
   const { scenes, fontSet, dir } = useMemo(() => buildScenes(template, project), [template, project]);
   useMemo(() => ensureFonts(fontSet), [fontSet]);
@@ -167,6 +168,7 @@ export const InvitationComposition: React.FC<InvitationProps> = ({ template, pro
         ))}
         {guestName && <GuestGreeting name={guestName} />}
         {watermark && <Watermark />}
+        {!watermark && fingerprint && <Fingerprint id={fingerprint} />}
       </AbsoluteFill>
     </TypographyContext.Provider>
   );

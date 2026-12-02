@@ -38,6 +38,10 @@ const LIMITS: Record<string, number> = {
   "/api/done-for-you": 10,
   "/api/invites/:slug/rsvp": 20,
   "/api/invites/:slug/album": 60,
+  // Whole designs: enough to browse and edit, too few to copy the catalogue.
+  "/api/templates/:id": 40,
+  "/api/templates": 30,
+  "/api/contact": 5,
 };
 
 /** "invites/[slug]/rsvp/route.ts" → "/api/invites/:slug/rsvp"; "[...file]" → "*". */

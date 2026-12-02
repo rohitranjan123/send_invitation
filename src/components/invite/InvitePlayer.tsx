@@ -8,11 +8,11 @@ import type { MusicSettings, Template } from "@/remotion/schema";
 import type { Project } from "@/remotion/slides";
 
 /** The paid invite, played live in the guest's browser (no watermark). */
-export default function InvitePlayer({ template, project, music, guestName }: { template: Template; project: Project; music: MusicSettings | null; guestName?: string }) {
+export default function InvitePlayer({ template, project, music, guestName, watermark = false }: { template: Template; project: Project; music: MusicSettings | null; guestName?: string; watermark?: boolean }) {
   const reduced = useReducedMotion();
   const common = {
     component: InvitationComposition,
-    inputProps: { template, project, music, guestName: guestName || undefined },
+    inputProps: { template, project, music, guestName: guestName || undefined, watermark },
     compositionWidth: template.width,
     compositionHeight: template.height,
     durationInFrames: totalDuration(template, project),

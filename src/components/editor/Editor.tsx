@@ -35,6 +35,7 @@ import { ExportPanel } from "./ExportPanel";
 import { SetupPanel } from "./SetupPanel";
 import { SlideForm } from "./SlideForm";
 import { SlideList } from "./SlideList";
+import { PreviewShield } from "./PreviewShield";
 import { SlidePhotos } from "./photos/SlidePhotos";
 import { useVoiceInput } from "./useVoiceInput";
 
@@ -585,12 +586,14 @@ export function Editor({
               </div>
             ) : isPdf ? (
               // PDF preview: exactly the still that becomes this page
-              <div className="overflow-hidden rounded-md bg-white shadow-2xl ring-1 ring-black/10">
+              <div className="relative overflow-hidden rounded-md bg-white shadow-2xl ring-1 ring-black/10">
+                {!paid && <PreviewShield />}
                 <SlideThumb template={template} project={deferredProject} slide={tab === "slides" ? activeSlide : deferredProject.slides[0]} watermark={!paid} mapQr={inputProps.mapQr} />
               </div>
             ) : (
-              <div className="overflow-hidden rounded-[28px] bg-black shadow-2xl ring-8 ring-stone-900">
+              <div className="relative overflow-hidden rounded-[28px] bg-black shadow-2xl ring-8 ring-stone-900">
                 <PreviewPlayer playerRef={playerRef} inputProps={inputProps} loop={loop} />
+                {!paid && <PreviewShield />}
               </div>
             )}
           </div>
@@ -645,8 +648,9 @@ export function Editor({
                   <SlideThumb template={template} project={deferredProject} slide={tab === "slides" ? activeSlide : deferredProject.slides[0]} watermark={!paid} mapQr={inputProps.mapQr} />
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-[24px] bg-black ring-4 ring-stone-700">
+                <div className="relative overflow-hidden rounded-[24px] bg-black ring-4 ring-stone-700">
                   <PreviewPlayer playerRef={mobilePlayerRef} inputProps={inputProps} loop={loop} />
+                  {!paid && <PreviewShield />}
                 </div>
               ))}
           </div>

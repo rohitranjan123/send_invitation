@@ -45,10 +45,11 @@ export function workerIsRunning(): boolean {
   }
 }
 
-export function enqueueRender(props: InvitationProps, format: ExportFormat = "mp4"): RenderJob {
+/** quality "preview": free watermarked files are made smaller (540p video, lighter PDF), so they're poor material for clean-up tools. */
+export function enqueueRender(props: InvitationProps, format: ExportFormat = "mp4", opts: { quality?: "preview" | "full" } = {}): RenderJob {
   mkdirSync(QUEUE, { recursive: true });
   const id = randomUUID();
-  writeFileSync(path.join(QUEUE, `${id}.json`), JSON.stringify({ props, format }));
+  writeFileSync(path.join(QUEUE, `${id}.json`), JSON.stringify({ props, format, opts }));
   return { id, templateId: props.template.id, stage: "queued", progress: 0, format };
 }
 

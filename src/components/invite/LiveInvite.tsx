@@ -312,7 +312,7 @@ export function LiveInvite({
         <Parallax speed={0.45} className="absolute inset-0">
           {/* "cover" the screen with the 9:16 design */}
           <div className="absolute top-1/2 left-1/2 w-[max(100%,calc(100svh*0.5625))] -translate-x-1/2 -translate-y-1/2 opacity-60 blur-[3px]">
-            {firstSlide && <SlideThumb template={template} project={project} slide={firstSlide} />}
+            {firstSlide && <SlideThumb template={template} project={project} slide={firstSlide} watermark={preview} />}
           </div>
         </Parallax>
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-[#fbf7f1]" aria-hidden />
@@ -351,7 +351,7 @@ export function LiveInvite({
               Our invitation
             </h2>
             <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-[28px] bg-black shadow-[0_30px_60px_-20px_rgba(60,20,10,0.5)] ring-8 ring-stone-900">
-              <InvitePlayer template={template} project={project} music={null} guestName={guest} />
+              <InvitePlayer template={template} project={project} music={null} guestName={guest} watermark={preview} />
             </div>
           </section>
         </Reveal>
